@@ -1,39 +1,50 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Marco legal</title>
 <style>
-@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
 * { box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
-.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
-.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
-.brand span { color: #5b7a80; font-size: 8pt; }
-h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
-h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
-h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 8px; }
-ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
-th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
-td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
-tr:nth-child(even) td { background: #f6fbfb; }
-table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
 tr { break-inside: avoid; }
 table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
-figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; }
-figure.bg { background: #f6fcfc; padding: 10px; }
-figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
-.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
 .pb { break-before: page; }
-.muted { color: #5b7a80; }
-.small { font-size: 8.4pt; }
-</style></head><body>
-<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
-<h1>Marco legal de los datos de salud</h1>
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+</style></head><body data-dv-header="Marco legal" data-dv-form="MediQs · Marco legal · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>MARCO LEGAL – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Introducción</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Ley 25.326 — Protección de los Datos Personales</span><span class="p" data-k="t1">3</span></div><div class="e l1"><span class="n">3</span><span class="t">Ley 26.529 — Derechos del Paciente, Historia Clínica y Consentimiento Informado</span><span class="p" data-k="t2">3</span></div><div class="e l1"><span class="n">4</span><span class="t">Autenticación del paciente</span><span class="p" data-k="t3">4</span></div><div class="e l1"><span class="n">5</span><span class="t">Otras normas relacionadas</span><span class="p" data-k="t4">4</span></div></div><h1 class="n" id="t0"><span class="num">1</span> Introducción</h1>
 <p>MediQs gestiona información de salud de pacientes, por lo que su diseño tiene que respetar la normativa
 argentina sobre datos personales y sobre derechos del paciente. Este documento resume qué exige cada ley y cómo
 lo resuelve el sistema en su versión actual.</p>
 
-<h2>Ley 25.326 — Protección de los Datos Personales</h2>
+<h1 class="n" id="t1"><span class="num">2</span> Ley 25.326 — Protección de los Datos Personales</h1>
 <p>Los datos referidos a la salud son <b>datos sensibles</b> (art. 2). La ley exige que el tratamiento tenga una
 finalidad determinada y legítima (art. 4), que se recolecten sólo los datos necesarios, que haya consentimiento
 informado del titular (art. 5 y 6), que el responsable adopte medidas de seguridad y confidencialidad (art. 9 y
@@ -41,18 +52,18 @@ informado del titular (art. 5 y 6), que el responsable adopte medidas de segurid
 salud pueden tratar datos de sus pacientes respetando el secreto profesional (art. 8).</p>
 <table class=""><thead><tr><th>Exigencia</th><th>Cómo la resuelve MediQs</th></tr></thead><tbody><tr><td>Finalidad y minimización</td><td>Sólo se piden los datos necesarios para la atención quirúrgica. La pantalla de la sala de espera muestra <b>únicamente el código de seguimiento</b> (ej. CAT-01), el quirófano o la sala y la etapa: nunca nombre, apellido, DNI ni procedimiento.</td></tr><tr><td>Consentimiento informado</td><td>El ítem «Consentimiento firmado» forma parte del checklist preoperatorio y debe estar verificado para que la cirugía avance.</td></tr><tr><td>Seguridad (art. 9)</td><td>Contraseñas con hash bcrypt, JWT con vencimiento de 7 días, límite de intentos de inicio de sesión, cabeceras seguras, CORS restringido y HTTPS en el despliegue.</td></tr><tr><td>Confidencialidad (art. 10)</td><td>Control de acceso por rol validado en el backend: la recepción no ve la historia clínica; el paciente sólo accede a su propia información; los eventos en tiempo real no llevan datos personales.</td></tr><tr><td>Derecho de acceso (art. 14)</td><td>El paciente consulta sus datos, cirugías, controles y mensajes desde su portal web o la app.</td></tr><tr><td>Rectificación y supresión (art. 16)</td><td>El personal autorizado corrige los datos de la ficha; la baja es lógica para no perder la historia clínica que la Ley 26.529 obliga a conservar.</td></tr></tbody></table>
 
-<h2>Ley 26.529 — Derechos del Paciente, Historia Clínica y Consentimiento Informado</h2>
+<h1 class="n" id="t2"><span class="num">3</span> Ley 26.529 — Derechos del Paciente, Historia Clínica y Consentimiento Informado</h1>
 <p>Reconoce al paciente el derecho a la <b>confidencialidad</b> y a la <b>información sanitaria</b> (art. 2), define la
 historia clínica como documento obligatorio, cronológico, foliado y completo (art. 12 y 15), establece su
 <b>integridad e inviolabilidad</b> (art. 16 y 18), y le da al paciente la titularidad y el derecho a acceder a ella
 (art. 14 y 19). También regula el consentimiento informado (art. 5 a 7).</p>
 <table class=""><thead><tr><th>Exigencia</th><th>Cómo la resuelve MediQs</th></tr></thead><tbody><tr><td>Historia cronológica y completa</td><td>La historia clínica consolidada ordena cirugías, cambios de estado, checklist, controles, síntomas, alertas y mensajes con fecha y hora.</td></tr><tr><td>Integridad y trazabilidad</td><td>Cada cambio queda registrado con usuario y fecha: historial de estados, marcas del checklist, controles postoperatorios y validación de alertas por el médico. Los pacientes no se borran físicamente.</td></tr><tr><td>Confidencialidad</td><td>Sólo el personal clínico accede a la historia; la pantalla pública no expone datos del paciente.</td></tr><tr><td>Información al paciente</td><td>El paciente recibe indicaciones, mensajes de su médico y notificaciones de cada etapa, y consulta su evolución desde su portal.</td></tr><tr><td>Decisión profesional</td><td>Las alertas de complicaciones las genera el sistema pero las valida un médico: el sistema no diagnostica ni decide por el profesional.</td></tr></tbody></table>
 
-<h2>Autenticación del paciente</h2>
+<h1 class="n" id="t3"><span class="num">4</span> Autenticación del paciente</h1>
 <p>El paciente ingresa con el <b>email registrado en su ficha + su DNI</b>, en la app y en la web («Soy paciente»).
 Es un mecanismo simple, pensado para una persona con nivel tecnológico medio (buyer persona), acompañado de
 límite de intentos y sesión con vencimiento. Como mejora prevista fuera del MVP se contempla agregar un código de
 verificación enviado por email en el primer ingreso.</p>
 
-<h2>Otras normas relacionadas</h2>
+<h1 class="n" id="t4"><span class="num">5</span> Otras normas relacionadas</h1>
 <ul><li><b>Ley 27.706</b> — Programa Federal de Historia Clínica Electrónica: marco para la futura interoperabilidad (fuera del alcance del MVP).</li><li><b>Ley 25.506</b> — Firma Digital: aplicable si en el futuro se firma digitalmente el consentimiento (fuera del MVP).</li><li><b>Disposiciones de la Agencia de Acceso a la Información Pública</b>: registro de bases de datos por parte de la institución que adopte el sistema.</li></ul></body></html>

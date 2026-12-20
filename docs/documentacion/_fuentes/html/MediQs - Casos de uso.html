@@ -1,56 +1,67 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Casos de uso</title>
 <style>
-@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
 * { box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
-.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
-.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
-.brand span { color: #5b7a80; font-size: 8pt; }
-h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
-h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
-h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 8px; }
-ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
-th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
-td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
-tr:nth-child(even) td { background: #f6fbfb; }
-table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
 tr { break-inside: avoid; }
 table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
-figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; }
-figure.bg { background: #f6fcfc; padding: 10px; }
-figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
-.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
 .pb { break-before: page; }
-.muted { color: #5b7a80; }
-.small { font-size: 8.4pt; }
-</style></head><body>
-<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+</style></head><body data-dv-header="Casos de uso" data-dv-form="MediQs · Casos de uso · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>CASOS DE USO – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Introducción</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Diagrama de casos de uso</span><span class="p" data-k="t1">4</span></div><div class="e l1"><span class="n">3</span><span class="t">Listado de casos de uso</span><span class="p" data-k="t2">5</span></div><div class="e l1"><span class="n">4</span><span class="t">Especificación — CU-01 Iniciar sesión</span><span class="p" data-k="t3">5</span></div><div class="e l1"><span class="n">5</span><span class="t">Especificación — CU-06 Actualizar estado de cirugía</span><span class="p" data-k="t4">6</span></div><div class="e l1"><span class="n">6</span><span class="t">Especificación — CU-11 Validar alertas de complicaciones</span><span class="p" data-k="t5">6</span></div><div class="e l1"><span class="n">7</span><span class="t">Especificación — CU-14 Ver pantalla de sala</span><span class="p" data-k="t6">7</span></div></div><h1 class="n" id="t0"><span class="num">1</span> Introducción</h1>
 
-<h1>Casos de uso</h1>
 <p>Actores del sistema: Administrador, Jefe de quirófano, Médico, Enfermero, Recepcionista y Administrativo
 (agrupados como <i>Personal del hospital</i>), Paciente y Familiar. Los permisos se derivan de los roles
 definidos en el sistema (matriz <code>PERMISSIONS</code> del backend). El Familiar no tiene cuenta: sólo
 consulta la pantalla pública de la sala de espera con el código de seguimiento que se le entrega.</p>
-<div class="pb"></div>
+<h1 class="n pb" id="t1"><span class="num">2</span> Diagrama de casos de uso</h1>
 <figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/casos_de_uso.png" style="width:100%"><figcaption>Figura 1. Diagrama de casos de uso de MediQs.</figcaption></figure>
 <p class="small muted">La flecha hueca indica generalización: cada rol del personal hereda los casos CU-01 y CU-08
 del actor <i>Personal del hospital</i>. El detalle completo de actores por caso de uso está en el listado.</p>
 <div class="pb"></div>
-<h2>Listado de casos de uso</h2>
+<h1 class="n" id="t2"><span class="num">3</span> Listado de casos de uso</h1>
 <table class="ids"><thead><tr><th>ID</th><th>Caso de uso</th><th>Actor(es)</th></tr></thead><tbody><tr><td>CU-01</td><td>Iniciar sesión</td><td>Personal del hospital (email + contraseña); Paciente (email de su ficha + DNI)</td></tr><tr><td>CU-02</td><td>Gestionar pacientes</td><td>Administrador, Administrativo, Recepcionista, Jefe de quirófano</td></tr><tr><td>CU-03</td><td>Programar cirugías</td><td>Administrador, Administrativo, Jefe de quirófano</td></tr><tr><td>CU-04</td><td>Gestionar turnos y quirófanos</td><td>Administrador, Administrativo, Jefe de quirófano</td></tr><tr><td>CU-05</td><td>Gestionar usuarios y roles</td><td>Administrador</td></tr><tr><td>CU-06</td><td>Actualizar estado de cirugía</td><td>Jefe de quirófano, Enfermero (y Administrador)</td></tr><tr><td>CU-07</td><td>Completar checklist preoperatorio</td><td>Jefe de quirófano, Médico, Enfermero, Administrativo (y Administrador)</td></tr><tr><td>CU-08</td><td>Ver seguimiento en tiempo real</td><td>Todo el personal del hospital</td></tr><tr><td>CU-09</td><td>Consultar historia clínica</td><td>Médico, Enfermero, Jefe de quirófano, Administrativo, Administrador (no Recepcionista)</td></tr><tr><td>CU-10</td><td>Cargar control postoperatorio</td><td>Médico, Enfermero, Jefe de quirófano (y Administrador)</td></tr><tr><td>CU-11</td><td>Validar alertas de complicaciones</td><td>Médico (exclusivamente)</td></tr><tr><td>CU-12</td><td>Enviar mensajes al paciente</td><td>Médico (y Administrador)</td></tr><tr><td>CU-13</td><td>Responder consultas del paciente</td><td>Recepcionista, Administrativo (y Administrador)</td></tr><tr><td>CU-14</td><td>Ver pantalla de sala (código de seguimiento)</td><td>Familiar (sin cuenta)</td></tr><tr><td>CU-15</td><td>Consultar mi seguimiento y recibir notificaciones</td><td>Paciente</td></tr><tr><td>CU-16</td><td>Registrar síntomas postoperatorios</td><td>Paciente</td></tr><tr><td>CU-17</td><td>Enviar consulta a recepción</td><td>Paciente</td></tr></tbody></table>
 
-<h2>Especificación — CU-01 Iniciar sesión</h2>
+<h1 class="n" id="t3"><span class="num">4</span> Especificación — CU-01 Iniciar sesión</h1>
 <table class="spec"><tbody><tr><td>ID</td><td>CU-01</td></tr><tr><td>Actores</td><td>Personal del hospital, Paciente</td></tr><tr><td>Precondiciones</td><td>Personal: cuenta creada por el Administrador y activa. Paciente: ficha cargada con email y DNI.</td></tr><tr><td>Flujo principal</td><td>1. El usuario abre <i>/auth</i> (web) o la pestaña Ingresar (app).<br>2. Personal: ingresa email y contraseña. Paciente: elige «Soy paciente» e ingresa el email de su ficha y su DNI (con o sin puntos).<br>3. El sistema valida las credenciales (contraseña con bcrypt, o email + DNI contra la ficha).<br>4. Si el paciente no tenía cuenta, se le crea una con rol paciente vinculada a su ficha.<br>5. Se emite un JWT de 7 días y se redirige al inicio según el rol.</td></tr><tr><td>Flujos alternativos</td><td>3a. Credenciales incorrectas: mensaje genérico «Email o DNI incorrectos» / «Credenciales inválidas».<br>3b. Más de 10 intentos en 15 minutos: se bloquea temporalmente (429).<br>3c. Cuenta desactivada: se rechaza el ingreso.</td></tr><tr><td>Postcondiciones</td><td>El usuario queda autenticado y sólo ve las secciones permitidas por su rol.</td></tr></tbody></table>
 
-<h2>Especificación — CU-06 Actualizar estado de cirugía</h2>
+<h1 class="n" id="t4"><span class="num">5</span> Especificación — CU-06 Actualizar estado de cirugía</h1>
 <table class="spec"><tbody><tr><td>ID</td><td>CU-06</td></tr><tr><td>Actor</td><td>Jefe de quirófano, Enfermero</td></tr><tr><td>Precondiciones</td><td>Existe una cirugía registrada, el usuario tiene permiso para cambiar estados y el checklist preoperatorio está completo.</td></tr><tr><td>Flujo principal</td><td>1. Abre el detalle de la cirugía.<br>2. Selecciona el siguiente estado del flujo (programada → en quirófano → esperando en sala → postoperatorio → alta).<br>3. El sistema valida el permiso, la transición y el checklist, y persiste el cambio.<br>4. Se registra en el historial (estado, usuario, fecha).<br>5. Se emite un evento en tiempo real (Socket.IO) y se actualizan todas las vistas conectadas, incluida la pantalla de sala.</td></tr><tr><td>Flujos alternativos</td><td>3a. Sin permiso: la operación se rechaza (403).<br>3b. Checklist incompleto o transición inválida: se rechaza (409) indicando el motivo.<br>3c. Pase a «esperando en sala» sin número de sala: se pide el dato.</td></tr><tr><td>Postcondiciones</td><td>La cirugía queda en el nuevo estado y el cambio queda registrado; el paciente recibe una notificación push.</td></tr></tbody></table>
 
-<h2>Especificación — CU-11 Validar alertas de complicaciones</h2>
+<h1 class="n" id="t5"><span class="num">6</span> Especificación — CU-11 Validar alertas de complicaciones</h1>
 <table class="spec"><tbody><tr><td>ID</td><td>CU-11</td></tr><tr><td>Actor</td><td>Médico (único rol con el permiso <i>alertas:validar</i>)</td></tr><tr><td>Precondiciones</td><td>El sistema generó una alerta pendiente porque el paciente reportó dolor ≥ 8/10, fiebre o sangrado, o porque un control postoperatorio quedó «con complicaciones».</td></tr><tr><td>Flujo principal</td><td>1. El médico abre la pantalla Alertas (o la pestaña Alertas de la historia clínica).<br>2. Revisa el motivo, el paciente y la cirugía asociada.<br>3. Escribe una observación obligatoria con lo que decidió.<br>4. Confirma la alerta (requiere intervención: llamar al paciente, adelantar el control, etc.) o la descarta.<br>5. El sistema guarda la decisión con el médico, la fecha y la observación, y actualiza el panel en tiempo real.</td></tr><tr><td>Flujos alternativos</td><td>4a. Usuario sin rol médico: el sistema no ofrece la acción y la API la rechaza (403).<br>4b. La alerta ya fue validada por otro médico: se informa (409).</td></tr><tr><td>Postcondiciones</td><td>La alerta queda confirmada o descartada, con trazabilidad completa. El sistema no diagnostica: la decisión clínica es siempre del médico.</td></tr></tbody></table>
 
-<h2>Especificación — CU-14 Ver pantalla de sala</h2>
+<h1 class="n" id="t6"><span class="num">7</span> Especificación — CU-14 Ver pantalla de sala</h1>
 <table class="spec"><tbody><tr><td>ID</td><td>CU-14</td></tr><tr><td>Actor</td><td>Familiar (sin cuenta)</td></tr><tr><td>Precondiciones</td><td>Al ingresar el paciente, el familiar recibe un comprobante con el código de seguimiento de la cirugía (ej. CAT-01).</td></tr><tr><td>Flujo principal</td><td>1. El familiar mira el televisor de la sala de espera (<i>/board</i>) o abre la app sin iniciar sesión.<br>2. Busca su código de seguimiento.<br>3. Ve el quirófano o la sala y la etapa: En espera de ingreso, Cirugía en curso o En recuperación.<br>4. La pantalla se actualiza sola en tiempo real (y cada 30 segundos como respaldo).</td></tr><tr><td>Flujos alternativos</td><td>3a. El paciente pasó a postoperatorio, recibió el alta o se canceló la cirugía: la fila deja de mostrarse.</td></tr><tr><td>Postcondiciones</td><td>El familiar conoce el avance sin consultar al personal. Por privacidad nunca se muestran nombre, apellido, DNI ni procedimiento (Ley 25.326).</td></tr></tbody></table>
 </body></html>

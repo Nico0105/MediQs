@@ -78,7 +78,7 @@ gantt = f"""<style>
  <p class="legend small muted" style="margin-top:6px"><span style="background:#2f8f6b"></span>Completado<span style="background:#3b9bd1"></span>En curso<span style="background:#b9c3c6"></span>Pendiente<span style="background:none;border-left:1.5px dashed #b4233a;border-radius:0;width:0"></span> Hoy (20/12/2026)</p>
 </div>"""
 hitos = [
- ("Propuesta PL04 v1.0","13/05/2026","Documento «SSC PROYECTO»"),
+ ("Propuesta PL04 v1.0","13/05/2026","Primera versión de la propuesta"),
  ("Esquema inicial de base de datos","16/06/2026","Migración 20260616024457_init"),
  ("Módulo de cuidado del paciente y notificaciones","29/07/2026","Migración 20260729120000_patient_care_and_notifications"),
  ("Entrega de viabilidad, casos de uso, componentes y FODA","15/09/2026","Carpeta «Mediqus - Tesis»"),
@@ -93,6 +93,7 @@ body = f"""<h1>Diagrama de Gantt</h1>
 commits y migraciones del repositorio. Todo el trabajo queda cerrado antes de la <b>entrega final del 21/12/2026</b>:
 correcciones de la versión 1.2, ejecución de los casos de prueba, despliegue en Render y documentación final.
 La generación del APK de Android (perfil ya configurado en <i>eas.json</i>) queda fuera de esta entrega.</p>
+<h2 class="pb">Cronograma</h2>
 {gantt}
 <h2 class="pb">Hitos</h2>
 {table(["Hito","Fecha","Evidencia"], hitos)}"""

@@ -1,19 +1,48 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Análisis de Viabilidad</title><style>
-@page { size: Letter; margin: 0.95in 0.95in 0.9in 0.95in; }
-body { font-family: Carlito, Calibri, sans-serif; font-size: 10.5pt; line-height: 1.62; color: #222; margin: 0; }
-h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4px; }
-.sub { font-style: italic; color: #666; margin: 0 0 16px; }
-h2 { font-size: 13.5pt; font-weight: 700; margin: 18px 0 6px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 10px; }
-ul { margin: 0 0 10px; padding-left: 22px; } li { margin: 2px 0; text-align: justify; }
-table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 9.6pt; }
-th, td { border: 1px solid #bbb; padding: 4px 7px; text-align: left; vertical-align: top; }
-th { background: #eee; }
-</style></head><body data-header="MediQs — Análisis de Viabilidad">
-<h1>Análisis de Viabilidad</h1>
-<p class="sub">Proyecto MediQs — Escuela Da Vinci, Carrera Analista de Sistemas · Versión 1.2 (diciembre de 2026)</p>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Analisis de Viabilidad</title>
+<style>
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
+* { box-sizing: border-box; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+</style></head><body data-dv-header="Análisis de Viabilidad" data-dv-form="MediQs · Analisis de Viabilidad · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>ANALISIS DE VIABILIDAD – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Factibilidad Técnica</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Factibilidad Operativa</span><span class="p" data-k="t1">3</span></div><div class="e l1"><span class="n">3</span><span class="t">Factibilidad Temporal</span><span class="p" data-k="t2">4</span></div><div class="e l1"><span class="n">4</span><span class="t">Factibilidad Financiera</span><span class="p" data-k="t3">4</span></div><div class="e l1"><span class="n">5</span><span class="t">Factibilidad Legal</span><span class="p" data-k="t4">4</span></div><div class="e l1"><span class="n">6</span><span class="t">Conclusión General</span><span class="p" data-k="t5">5</span></div></div>
 
-<h2>Factibilidad Técnica</h2>
+
+<h1 class="n" id="t0"><span class="num">1</span> Factibilidad Técnica</h1>
 <p>MediQs está construido con herramientas que ya venía usando en la carrera y en proyectos propios: React para
 el panel web, React Native con Expo para la app del paciente, Node.js con Express para el servidor, PostgreSQL
 como base de datos y Prisma para trabajar con ella desde TypeScript. Lo que no conocía al empezar fue lo que más
@@ -25,10 +54,9 @@ es que la información de MediQs está muy relacionada entre sí (un paciente ti
 su historial de estados, su checklist, sus controles y sus alertas) y necesitaba poder decir con certeza quién
 cambió qué y cuándo. Una base relacional resuelve eso de forma natural. El precio es tener que mantener un
 servidor, algo que con un servicio como Render resulta manejable.</p>
-<p>Para que los cambios de estado se vean al instante en la propuesta original había pensado en Pusher. Al
-implementarlo usé <b>Socket.IO</b> dentro del mismo servidor Express, porque no depende de un servicio pago, los
-datos no salen de la infraestructura del proyecto y queda todo en un mismo lugar. Hoy Socket.IO es el único
-mecanismo de tiempo real del sistema.</p>
+<p>Para que los cambios de estado se vean al instante uso <b>Socket.IO</b> dentro del mismo servidor Express: no
+depende de un servicio pago, los datos no salen de la infraestructura del proyecto y queda todo en un mismo lugar.
+Es el único mecanismo de tiempo real del sistema.</p>
 <p>Tampoco armé una aplicación distinta para cada tipo de usuario. Las diferencias entre un médico, una
 recepcionista o un jefe de quirófano no están en las pantallas sino en lo que cada uno puede ver o modificar,
 por eso hay una sola aplicación web para el personal y una matriz de permisos por rol que el servidor revisa en
@@ -36,7 +64,7 @@ cada pedido. El paciente tiene su portal (web y app) y el familiar no necesita c
 de espera, que muestra <b>sólo el código de seguimiento</b> de la cirugía (por ejemplo CAT-01), dónde está el
 paciente y en qué etapa, sin ningún dato personal.</p>
 
-<h2>Factibilidad Operativa</h2>
+<h1 class="n" id="t1"><span class="num">2</span> Factibilidad Operativa</h1>
 <p>El sistema no necesita equipamiento especial: alcanza con las computadoras que ya tiene la clínica, un
 televisor para la sala de espera y el celular del paciente. Las tareas nuevas son pocas y simples: cargar al
 paciente y su cirugía, tildar el checklist y tocar el botón del siguiente estado cuando el paciente entra o sale
@@ -48,7 +76,7 @@ enfermero a cargo) y con una carga inicial de datos asistida. Además, como se t
 rol ve sólo lo que necesita y las alertas de complicaciones postoperatorias las valida siempre un médico,
 que las confirma o las descarta dejando su observación.</p>
 
-<h2>Factibilidad Temporal</h2>
+<h1 class="n" id="t2"><span class="num">3</span> Factibilidad Temporal</h1>
 <p>Al ser una sola persona, el mayor peligro es que el proyecto crezca más rápido de lo que puedo terminarlo.
 Para evitarlo definí un MVP cerrado y dejé por escrito qué queda afuera:</p>
 <ul>
@@ -62,7 +90,7 @@ firma digital del consentimiento y varias sedes por institución.</li>
 <p>Con ese límite, el cronograma del diagrama de Gantt muestra que el MVP está terminado, probado y desplegado en
 Render antes de la entrega final del 21 de diciembre de 2026. Generar el APK de Android queda para después de esa fecha.</p>
 
-<h2>Factibilidad Financiera</h2>
+<h1 class="n" id="t3"><span class="num">4</span> Factibilidad Financiera</h1>
 <p>Desarrollar MediQs prácticamente no tuvo costo: todas las herramientas son gratuitas o de código abierto
 (React, Node.js, Express, PostgreSQL, Prisma, Socket.IO, Git y GitHub). Para la demo, el sistema corre en los
 planes gratuitos de Render; Firebase Cloud Messaging y Brevo también tienen planes gratuitos que alcanzan para el
@@ -73,13 +101,13 @@ Para la clínica es más fácil pagar un abono que hacer una inversión grande a
 ingreso previsible. Cuando se implemente el cobro (por ejemplo con Mercado Pago) habrá que descontar la comisión
 por cada pago al calcular la ganancia real.</p>
 
-<h2>Factibilidad Legal</h2>
+<h1 class="n" id="t4"><span class="num">5</span> Factibilidad Legal</h1>
 <p>Como se manejan datos de salud, el sistema tiene que cumplir la Ley 25.326 de Protección de Datos Personales
 (los datos de salud son sensibles) y la Ley 26.529 de Derechos del Paciente e Historia Clínica. MediQs lo resuelve
 mostrando sólo el código en la pantalla pública, limitando el acceso por rol, guardando quién y cuándo hace cada
 cambio y dejando que el paciente vea su propia información. El detalle está en el documento «Marco legal».</p>
 
-<h2>Conclusión General</h2>
+<h1 class="n" id="t5"><span class="num">6</span> Conclusión General</h1>
 <p>MediQs es viable. Las decisiones que tomé (servidor propio con base relacional, Socket.IO para el tiempo real,
 permisos por rol en lugar de aplicaciones separadas y una pantalla de sala que no expone datos personales)
 priorizan que el sistema sea simple de mantener y confiable con la información. Lo que más va a definir el éxito

@@ -1,45 +1,57 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - DER</title>
 <style>
-@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
 * { box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
-.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
-.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
-.brand span { color: #5b7a80; font-size: 8pt; }
-h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
-h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
-h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 8px; }
-ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
-th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
-td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
-tr:nth-child(even) td { background: #f6fbfb; }
-table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
 tr { break-inside: avoid; }
 table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
-figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; }
-figure.bg { background: #f6fcfc; padding: 10px; }
-figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
-.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
 .pb { break-before: page; }
-.muted { color: #5b7a80; }
-.small { font-size: 8.4pt; }
-@page { size: Letter landscape; margin: 0.6in 0.7in; }</style></head><body>
-<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
-<h1>DER — Diagrama entidad-relación</h1>
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+@page { size: Letter landscape; margin: 1.15in 0.9in 1.05in 0.9in; } .cover{height:4.9in} .cover .lines{top:0.9in} .cover .rule{top:2.95in} .cover .ver{top:3.2in} figure img{max-height:5.0in;width:auto!important;max-width:100%}</style></head><body data-dv-header="DER" data-dv-form="MediQs · DER · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>DER – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Introducción</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Diagrama entidad-relación</span><span class="p" data-k="t1">4</span></div><div class="e l1"><span class="n">3</span><span class="t">Diccionario de entidades</span><span class="p" data-k="t2">5</span></div><div class="e l1"><span class="n">4</span><span class="t">Enumeraciones</span><span class="p" data-k="t3">6</span></div><div class="e l1"><span class="n">5</span><span class="t">Correspondencia de atributos</span><span class="p" data-k="t4">6</span></div></div><h1 class="n" id="t0"><span class="num">1</span> Introducción</h1>
 <p>Modelo de datos de MediQs sobre PostgreSQL, construido a partir del esquema de Prisma
 (<code>backend/prisma/schema.prisma</code>), que es la fuente de verdad. Las entidades, atributos y tipos se
 muestran en español; las tablas de correspondencia de abajo indican el nombre exacto que tiene cada uno en el
 código. PK: clave primaria; FK: clave foránea; UQ: valor único. La pata de gallo indica el lado «muchos»; el
 círculo indica que la relación es opcional. Tipos: Texto, Entero, Booleano y FechaHora; el signo «?» marca un
 atributo opcional.</p>
+<h1 class="n pb" id="t1"><span class="num">2</span> Diagrama entidad-relación</h1>
 <figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/der.png" style="width:100%"><figcaption>Figura 1. Diagrama entidad-relación de MediQs.</figcaption></figure>
-<h2>Diccionario de entidades</h2>
+<h1 class="n" id="t2"><span class="num">3</span> Diccionario de entidades</h1>
 <table class="ids"><thead><tr><th>Entidad</th><th>Descripción</th><th>Modelo en el código</th></tr></thead><tbody><tr><td>Usuario</td><td>Cuenta de acceso (personal o paciente). Email único, contraseña con hash, estado activo.</td><td><code>User</code></td></tr><tr><td>RolUsuario</td><td>Roles de cada usuario (un usuario puede tener varios). Enumeración Rol.</td><td><code>UserRole</code></td></tr><tr><td>Paciente</td><td>Ficha del paciente. DNI único, baja lógica (eliminado_en) y vínculo opcional a su cuenta (id_usuario).</td><td><code>Patient</code></td></tr><tr><td>Quirófano</td><td>Quirófanos (código, nombre, piso, activo).</td><td><code>OperatingRoom</code></td></tr><tr><td>Cirugía</td><td>Cirugía con código de seguimiento público, estado, horarios, quirófano y sala de espera.</td><td><code>Surgery</code></td></tr><tr><td>HistorialEstado</td><td>Historial de cambios de estado: quién, cuándo y nota.</td><td><code>SurgeryStatusHistory</code></td></tr><tr><td>ContadorCódigos</td><td>Último número usado por prefijo para generar códigos correlativos (CAT-01, CAT-02…).</td><td><code>SurgeryCodeCounter</code></td></tr><tr><td>Turno</td><td>Turnos (consulta, prequirúrgica, control, estudio) y su estado.</td><td><code>Appointment</code></td></tr><tr><td>PlantillaChecklist</td><td>Plantilla configurable del checklist preoperatorio.</td><td><code>ChecklistTemplate</code></td></tr><tr><td>ItemChecklist</td><td>Ítem del checklist de una cirugía: verificación del personal y marca propia del paciente.</td><td><code>SurgeryChecklistItem</code></td></tr><tr><td>ReporteSíntomas</td><td>Reporte de síntomas del paciente (lista de síntomas, dolor 0–10, observaciones).</td><td><code>SymptomReport</code></td></tr><tr><td>ControlPostoperatorio</td><td>Control postoperatorio del equipo (estado, evolución, medicación, cumplimiento).</td><td><code>PostopRecord</code></td></tr><tr><td>AlertaClínica</td><td>Alerta de posible complicación generada por un síntoma o un control; estado pendiente / confirmada / descartada y médico que la validó.</td><td><code>ClinicalAlert</code></td></tr><tr><td>MensajePaciente</td><td>Mensaje del médico al paciente y resultado del envío por email.</td><td><code>PatientMessage</code></td></tr><tr><td>ConsultaPaciente</td><td>Consulta del paciente a recepción, urgencia, vencimiento y respuesta.</td><td><code>PatientInquiry</code></td></tr><tr><td>TokenDispositivo</td><td>Tokens de dispositivos para notificaciones push.</td><td><code>FcmToken</code></td></tr><tr><td>RegistroEmail</td><td>Auditoría de emails enviados, fallidos u omitidos.</td><td><code>EmailLog</code></td></tr></tbody></table>
-<h2>Enumeraciones</h2>
+<h1 class="n" id="t3"><span class="num">4</span> Enumeraciones</h1>
 <table class="ids"><thead><tr><th>Enumeración</th><th>Nombre en el código</th></tr></thead><tbody><tr><td>Rol</td><td><code>AppRole</code></td></tr><tr><td>EstadoCirugía</td><td><code>SurgeryStatus</code></td></tr><tr><td>TipoAlerta</td><td><code>AlertType</code></td></tr><tr><td>EstadoAlerta</td><td><code>AlertStatus</code></td></tr><tr><td>UrgenciaConsulta</td><td><code>InquiryUrgency</code></td></tr><tr><td>EstadoConsulta</td><td><code>InquiryStatus</code></td></tr></tbody></table>
-<h2>Correspondencia de atributos</h2>
+<h1 class="n" id="t4"><span class="num">5</span> Correspondencia de atributos</h1>
 <p class="small muted">Los atributos <i>id</i>, <i>email</i>, <i>token</i> y <i>error</i> se llaman igual en el código.</p>
 <table class="ids"><thead><tr><th>Atributo</th><th>En el código</th><th>Atributo</th><th>En el código</th></tr></thead><tbody><tr><td>activo</td><td><code>active</code></td><td>marcado_paciente_en</td><td><code>patientCheckedAt</code></td></tr><tr><td>actualizado_en</td><td><code>updatedAt</code></td><td>medicación</td><td><code>medication</code></td></tr><tr><td>alergias</td><td><code>allergies</code></td><td>mensaje</td><td><code>message</code></td></tr><tr><td>apellido</td><td><code>lastName</code></td><td>nivel_dolor</td><td><code>painLevel</code></td></tr><tr><td>asunto</td><td><code>subject</code></td><td>nombre</td><td><code>firstName</code></td></tr><tr><td>cambiado_por</td><td><code>changedBy</code></td><td>nombre</td><td><code>name</code></td></tr><tr><td>cirujano</td><td><code>surgeonName</code></td><td>nombre_completo</td><td><code>fullName</code></td></tr><tr><td>creado_en</td><td><code>createdAt</code></td><td>nota</td><td><code>note</code></td></tr><tr><td>creado_por</td><td><code>createdBy</code></td><td>nota_validación</td><td><code>reviewNote</code></td></tr><tr><td>cuerpo</td><td><code>body</code></td><td>notas</td><td><code>notes</code></td></tr><tr><td>cumplimiento</td><td><code>compliance</code></td><td>observaciones</td><td><code>observations</code></td></tr><tr><td>código</td><td><code>code</code></td><td>orden</td><td><code>order</code></td></tr><tr><td>código_seguimiento</td><td><code>publicCode</code></td><td>piso</td><td><code>floor</code></td></tr><tr><td>descripción</td><td><code>label</code></td><td>plataforma</td><td><code>platform</code></td></tr><tr><td>destinatario</td><td><code>to</code></td><td>prefijo</td><td><code>prefix</code></td></tr><tr><td>dirección</td><td><code>address</code></td><td>prioridad</td><td><code>priority</code></td></tr><tr><td>dni</td><td><code>documentId</code></td><td>procedimiento</td><td><code>procedure</code></td></tr><tr><td>eliminado_en</td><td><code>deletedAt</code></td><td>reportado_en</td><td><code>reportedAt</code></td></tr><tr><td>estado</td><td><code>status</code></td><td>respondido_en</td><td><code>answeredAt</code></td></tr><tr><td>estado_email</td><td><code>emailStatus</code></td><td>respondido_por</td><td><code>answeredById</code></td></tr><tr><td>evolución</td><td><code>evolution</code></td><td>respuesta</td><td><code>reply</code></td></tr><tr><td>fecha_nacimiento</td><td><code>birthDate</code></td><td>rol</td><td><code>role</code></td></tr><tr><td>fecha_programada</td><td><code>scheduledAt</code></td><td>sala_espera</td><td><code>waitingRoom</code></td></tr><tr><td>fin</td><td><code>endedAt</code></td><td>síntomas</td><td><code>symptoms</code></td></tr><tr><td>grupo_sanguíneo</td><td><code>bloodType</code></td><td>teléfono</td><td><code>phone</code></td></tr><tr><td>hash_contraseña</td><td><code>passwordHash</code></td><td>tipo</td><td><code>type</code></td></tr><tr><td>id_autor</td><td><code>authorId</code></td><td>urgencia</td><td><code>urgency</code></td></tr><tr><td>id_cirugía</td><td><code>surgeryId</code></td><td>validado_en</td><td><code>reviewedAt</code></td></tr><tr><td>id_control_postop</td><td><code>postopRecordId</code></td><td>validado_por</td><td><code>reviewedById</code></td></tr><tr><td>id_paciente</td><td><code>patientId</code></td><td>vence_en</td><td><code>dueAt</code></td></tr><tr><td>id_quirófano</td><td><code>operatingRoomId</code></td><td>verificado</td><td><code>checked</code></td></tr><tr><td>id_reporte_síntomas</td><td><code>symptomReportId</code></td><td>verificado_en</td><td><code>checkedAt</code></td></tr><tr><td>id_usuario</td><td><code>userId</code></td><td>verificado_por</td><td><code>checkedBy</code></td></tr><tr><td>inicio</td><td><code>startedAt</code></td><td>último</td><td><code>last</code></td></tr><tr><td>marcado_paciente</td><td><code>patientChecked</code></td><td></td><td></td></tr></tbody></table></body></html>

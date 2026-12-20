@@ -48,7 +48,7 @@ migraciones de la base y vuelve a publicar el sistema.</p>
 {table(["Decisión","Alternativa considerada","Motivo"],[
  ("Un único servidor Express (monolito modular)","Microservicios","Menor complejidad de despliegue y de pruebas para el alcance del MVP; los módulos ya están separados por recurso."),
  ("PostgreSQL + Prisma","MongoDB","Los datos son relacionales (paciente → cirugías → checklist, controles, alertas); Prisma da tipos y migraciones versionadas."),
- ("Socket.IO para tiempo real","Pusher","Corre dentro del mismo servidor, sin costo ni dependencia de un servicio externo, y reconecta solo."),
+ ("Socket.IO para tiempo real","Servicio externo de tiempo real (de pago)","Corre dentro del mismo servidor, sin costo ni dependencia de un servicio externo, y reconecta solo."),
  ("JWT con vencimiento de 7 días","Sesiones en servidor","API sin estado, igual para la web y para la app móvil."),
  ("Web y API en el mismo origen","Sitio estático separado","Un solo servicio en Render, sin CORS para la web y con WebSocket por el mismo HTTPS."),
  ("React Native + Expo","App nativa por plataforma","Un único código para Android e iOS, con la misma lógica de API que la web."),

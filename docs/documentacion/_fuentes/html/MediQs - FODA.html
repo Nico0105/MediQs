@@ -1,20 +1,46 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - FODA</title><style>
-@page { size: 960pt 540pt; margin: 0; }
-html { height:538pt; overflow:hidden; }
-body { margin:0; width:960pt; height:538pt; background:#0f1d29; font-family: Carlito, Calibri, sans-serif; position:relative; overflow:hidden; }
-.c1 { position:absolute; right:-120pt; top:-40pt; width:420pt; height:420pt; border-radius:50%; background:#16293a; }
-.c2 { position:absolute; left:-160pt; bottom:-200pt; width:420pt; height:420pt; border-radius:50%; background:#16293a; }
-h1 { position:absolute; left:58pt; top:30pt; margin:0; color:white; font-size:38pt; letter-spacing:-1pt; }
-.grid { position:absolute; left:50pt; top:124pt; width:860pt; display:grid; grid-template-columns:1fr 1fr; gap:22pt 26pt; }
-.card { background:#f4f6f8; border-radius:8pt; padding:22pt 34pt 18pt 38pt; height:177pt; box-sizing:border-box; }
-.h { display:flex; align-items:center; gap:22pt; font-size:21pt; color:#1d2b3a; letter-spacing:-0.5pt; margin-bottom:12pt; }
-.h span { width:34pt; height:34pt; border-radius:50%; display:inline-block; }
-.card p { margin:0; color:#4b5563; font-size:12.6pt; line-height:1.45; }
-</style></head><body><div class="c1"></div><div class="c2"></div>
-<h1>Análisis FODA</h1>
-<div class="grid">
-<div class="card"><div class="h"><span style="background:#6a9a77"></span>Fortalezas</div><p>Seguimiento del proceso quirúrgico completo y en tiempo real (Socket.IO), con pantalla de sala que protege la privacidad mostrando sólo el código de seguimiento. Alertas de complicaciones validadas por el médico, control de acceso por roles y TypeScript en todas las capas.</p></div>
-<div class="card"><div class="h"><span style="background:#e08a46"></span>Oportunidades</div><p>Creciente digitalización de la salud privada y demanda de mejor comunicación con pacientes y familias. Pocas soluciones cubren el proceso quirúrgico integral (pre, intra y postoperatorio) e incluyen a los familiares.</p></div>
-<div class="card"><div class="h"><span style="background:#d9ad33"></span>Debilidades</div><p>Proyecto desarrollado por una sola persona para un alcance amplio. Todavía no hay pruebas automatizadas ni APK publicado, y la adopción depende de que el personal actualice los estados en el momento.</p></div>
-<div class="card"><div class="h"><span style="background:#c4513a"></span>Amenazas</div><p>Competidores consolidados (Walkway, AgendaPro, GNU Health, Torin). Exigencias de la Ley 25.326 y la Ley 26.529 sobre datos de salud, y resistencia al cambio en las instituciones.</p></div>
-</div></body></html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - FODA</title>
+<style>
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
+* { box-sizing: border-box; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+@page { size: Letter landscape; margin: 1.15in 0.9in 1.05in 0.9in; } .cover{height:4.9in} .cover .lines{top:0.9in} .cover .rule{top:2.95in} .cover .ver{top:3.2in} figure img{max-height:5.0in;width:auto!important;max-width:100%}</style></head><body data-dv-header="Análisis FODA" data-dv-form="MediQs · FODA · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>FODA – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Matriz FODA</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Estrategias que surgen del análisis</span><span class="p" data-k="t1">4</span></div></div>
+<h1 class="n" id="t0"><span class="num">1</span> Matriz FODA</h1>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/foda.png" style="width:86%"><figcaption>Figura 1. Análisis FODA de MediQs.</figcaption></figure>
+<h1 class="n" id="t1"><span class="num">2</span> Estrategias que surgen del análisis</h1>
+<table class=""><thead><tr><th>Cruce</th><th>Estrategia</th></tr></thead><tbody><tr><td>Fortalezas + Oportunidades</td><td>Ofrecer a clínicas especializadas una solución que cubre las tres etapas de la cirugía e incluye a los familiares, algo que la competencia no tiene.</td></tr><tr><td>Debilidades + Oportunidades</td><td>Mantener el MVP cerrado y sumar funciones (reportes, medicación, integraciones) recién cuando haya clínicas usando el sistema.</td></tr><tr><td>Fortalezas + Amenazas</td><td>Usar la pantalla con código de seguimiento, el control de acceso por rol y la trazabilidad como argumento de cumplimiento de las leyes 25.326 y 26.529.</td></tr><tr><td>Debilidades + Amenazas</td><td>Acompañar la puesta en marcha con una regla clara de quién cambia cada estado y una carga inicial asistida, para bajar la resistencia al cambio.</td></tr></tbody></table></body></html>

@@ -95,5 +95,6 @@ body = f"""<h1>Casos de prueba</h1>
 <p>Casos funcionales para ejecutar sobre los datos del seed (usuarios demo y paciente Juan Pérez, cirugía FAC-01).
 Cada caso indica el requisito que cubre (documento «Requisitos funcionales y no funcionales»). La columna
 «Resultado» se completa al ejecutarlos.</p>
+<h2>Casos de prueba funcionales</h2>
 {table(["ID","Caso / pasos","Resultado esperado","Req.","Resultado"], [r+("",) for r in cp], "ids")}"""
 write("MediQs - Casos de prueba", ficha("MediQs - Casos de prueba", body))

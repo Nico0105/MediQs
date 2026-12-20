@@ -26,7 +26,7 @@ body = f"""
 (agrupados como <i>Personal del hospital</i>), Paciente y Familiar. Los permisos se derivan de los roles
 definidos en el sistema (matriz <code>PERMISSIONS</code> del backend). El Familiar no tiene cuenta: sólo
 consulta la pantalla pública de la sala de espera con el código de seguimiento que se le entrega.</p>
-<div class="pb"></div>
+<h2 class="pb">Diagrama de casos de uso</h2>
 {fig("casos_de_uso.png","Figura 1. Diagrama de casos de uso de MediQs.")}
 <p class="small muted">La flecha hueca indica generalización: cada rol del personal hereda los casos CU-01 y CU-08
 del actor <i>Personal del hospital</i>. El detalle completo de actores por caso de uso está en el listado.</p>
@@ -87,6 +87,7 @@ misma API REST. El servidor agrupa las rutas por recurso, una capa de seguridad 
 manejo de errores) y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y
 recordatorios), que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (notificaciones
 push) y Brevo (envío de emails). En Render, el mismo servidor publica también la aplicación web.</p>
+<h2>Diagrama de componentes</h2>
 {fig("componentes.png","Figura 1. Diagrama de componentes.", width="88%")}
 <h2>Interfaces</h2>
 {table(["Interfaz","Origen → destino","Uso"],[

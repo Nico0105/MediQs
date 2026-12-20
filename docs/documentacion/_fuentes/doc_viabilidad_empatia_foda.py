@@ -1,23 +1,9 @@
 from comun import *
+os.makedirs(BASE+"/graficos", exist_ok=True)
 
 # ===================================================== Análisis de Viabilidad
-# Formato del original: Calibri (Carlito), carta, encabezado "MediQs — Análisis
-# de Viabilidad  Página N", título grande y subtítulo en itálica.
-VIAB_CSS = """
-@page { size: Letter; margin: 0.95in 0.95in 0.9in 0.95in; }
-body { font-family: Carlito, Calibri, sans-serif; font-size: 10.5pt; line-height: 1.62; color: #222; margin: 0; }
-h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4px; }
-.sub { font-style: italic; color: #666; margin: 0 0 16px; }
-h2 { font-size: 13.5pt; font-weight: 700; margin: 18px 0 6px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 10px; }
-ul { margin: 0 0 10px; padding-left: 22px; } li { margin: 2px 0; text-align: justify; }
-table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 9.6pt; }
-th, td { border: 1px solid #bbb; padding: 4px 7px; text-align: left; vertical-align: top; }
-th { background: #eee; }
-"""
 viab = """
 <h1>Análisis de Viabilidad</h1>
-<p class="sub">Proyecto MediQs — Escuela Da Vinci, Carrera Analista de Sistemas · Versión 1.2 (diciembre de 2026)</p>
 
 <h2>Factibilidad Técnica</h2>
 <p>MediQs está construido con herramientas que ya venía usando en la carrera y en proyectos propios: React para
@@ -31,10 +17,9 @@ es que la información de MediQs está muy relacionada entre sí (un paciente ti
 su historial de estados, su checklist, sus controles y sus alertas) y necesitaba poder decir con certeza quién
 cambió qué y cuándo. Una base relacional resuelve eso de forma natural. El precio es tener que mantener un
 servidor, algo que con un servicio como Render resulta manejable.</p>
-<p>Para que los cambios de estado se vean al instante en la propuesta original había pensado en Pusher. Al
-implementarlo usé <b>Socket.IO</b> dentro del mismo servidor Express, porque no depende de un servicio pago, los
-datos no salen de la infraestructura del proyecto y queda todo en un mismo lugar. Hoy Socket.IO es el único
-mecanismo de tiempo real del sistema.</p>
+<p>Para que los cambios de estado se vean al instante uso <b>Socket.IO</b> dentro del mismo servidor Express: no
+depende de un servicio pago, los datos no salen de la infraestructura del proyecto y queda todo en un mismo lugar.
+Es el único mecanismo de tiempo real del sistema.</p>
 <p>Tampoco armé una aplicación distinta para cada tipo de usuario. Las diferencias entre un médico, una
 recepcionista o un jefe de quirófano no están en las pantallas sino en lo que cada uno puede ver o modificar,
 por eso hay una sola aplicación web para el personal y una matriz de permisos por rol que el servidor revisa en
@@ -92,9 +77,7 @@ priorizan que el sistema sea simple de mantener y confiable con la información.
 no es la tecnología sino respetar el MVP y que la clínica adopte la costumbre de actualizar los estados en el
 momento.</p>
 """
-open(BASE+"/html/MediQs - Analisis de Viabilidad.html","w").write(
- f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Análisis de Viabilidad</title><style>{VIAB_CSS}</style></head>'
- f'<body data-header="MediQs — Análisis de Viabilidad">{viab}</body></html>')
+write("MediQs - Analisis de Viabilidad", ficha("MediQs - Analisis de Viabilidad", viab, header="Análisis de Viabilidad"))
 
 # ===================================================== Mapa de empatía (estilo Canva)
 person_svg = """<svg width="120" height="140" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
@@ -139,7 +122,7 @@ svg.lines {{ position:absolute; left:0; top:0; }}
 <div class="q" style="left:480pt;top:452pt;width:170pt">¿A qué aspira?</div>
 <div class="b" style="left:408pt;top:478pt;width:330pt">{bl(["Busca el código de seguimiento de su familiar en la pantalla de la sala y ve en vivo en qué etapa está.","Siente tranquilidad al seguir el avance por etapas.","Reduce la necesidad de preguntar al personal.","Se entera a tiempo, sin depender de un aviso verbal."])}</div>
 </body></html>"""
-open(BASE+"/html/MediQs - Mapa de Empatia.html","w").write(emp)
+open(BASE+"/graficos/mapa_empatia.html","w").write(emp)
 
 # ===================================================== FODA (estilo diapositiva)
 def card(color, title, text):
@@ -164,4 +147,31 @@ h1 {{ position:absolute; left:58pt; top:30pt; margin:0; color:white; font-size:3
 {card("#d9ad33","Debilidades","Proyecto desarrollado por una sola persona para un alcance amplio. Todavía no hay pruebas automatizadas ni APK publicado, y la adopción depende de que el personal actualice los estados en el momento.")}
 {card("#c4513a","Amenazas","Competidores consolidados (Walkway, AgendaPro, GNU Health, Torin). Exigencias de la Ley 25.326 y la Ley 26.529 sobre datos de salud, y resistencia al cambio en las instituciones.")}
 </div></body></html>"""
-open(BASE+"/html/MediQs - FODA.html","w").write(foda)
+open(BASE+"/graficos/foda.html","w").write(foda)
+
+body = f"""<h1>Mapa de Empatía</h1>
+<h2>Introducción</h2>
+<p>El mapa de empatía se construyó desde la mirada del <b>familiar que espera en la sala</b> mientras operan a su
+ser querido, que es el usuario que más sufre la falta de información en el proceso actual. Sirvió para decidir
+qué tiene que mostrar la pantalla de la sala de espera y por qué muestra el código de seguimiento en lugar del
+nombre del paciente.</p>
+<h2>Mapa de empatía del familiar</h2>
+{fig("mapa_empatia.png","Figura 1. Mapa de empatía del familiar en la sala de espera.", width="88%")}
+<h2>Conclusiones</h2>
+{ul(["El dolor principal es la <b>incertidumbre</b>: no saber en qué etapa está la cirugía.",
+ "La solución tiene que informar <b>sin depender del personal</b>, que está ocupado.",
+ "La información tiene que ser pública para la sala pero <b>sin datos personales</b>: por eso se muestra el código de seguimiento (por ejemplo CAT-01) que recibe el familiar al ingresar.",
+ "La etapa tiene que actualizarse <b>en tiempo real</b> (Socket.IO) para que la pantalla sea confiable."])}"""
+write("MediQs - Mapa de Empatia", ficha("MediQs - Mapa de Empatia", body, landscape=True, header="Mapa de Empatía"))
+
+body = f"""<h1>Análisis FODA</h1>
+<h2>Matriz FODA</h2>
+{fig("foda.png","Figura 1. Análisis FODA de MediQs.", width="86%")}
+<h2>Estrategias que surgen del análisis</h2>
+{table(["Cruce","Estrategia"],[
+ ("Fortalezas + Oportunidades","Ofrecer a clínicas especializadas una solución que cubre las tres etapas de la cirugía e incluye a los familiares, algo que la competencia no tiene."),
+ ("Debilidades + Oportunidades","Mantener el MVP cerrado y sumar funciones (reportes, medicación, integraciones) recién cuando haya clínicas usando el sistema."),
+ ("Fortalezas + Amenazas","Usar la pantalla con código de seguimiento, el control de acceso por rol y la trazabilidad como argumento de cumplimiento de las leyes 25.326 y 26.529."),
+ ("Debilidades + Amenazas","Acompañar la puesta en marcha con una regla clara de quién cambia cada estado y una carga inicial asistida, para bajar la resistencia al cambio."),
+])}"""
+write("MediQs - FODA", ficha("MediQs - FODA", body, landscape=True, header="Análisis FODA"))

@@ -112,6 +112,7 @@ muestran en español; las tablas de correspondencia de abajo indican el nombre e
 código. PK: clave primaria; FK: clave foránea; UQ: valor único. La pata de gallo indica el lado «muchos»; el
 círculo indica que la relación es opcional. Tipos: Texto, Entero, Booleano y FechaHora; el signo «?» marca un
 atributo opcional.</p>
+<h2 class="pb">Diagrama entidad-relación</h2>
 {fig("der.png","Figura 1. Diagrama entidad-relación de MediQs.")}
 <h2>Diccionario de entidades</h2>
 {table(["Entidad","Descripción","Modelo en el código"], dic, "ids")}
@@ -128,6 +129,7 @@ body = f"""<h1>Diagrama de clases</h1>
 que usan (Socket.IO para tiempo real, Firebase Cloud Messaging para push y Brevo para emails). En rojo se
 destaca <b>AlertaClínica</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
 exclusivamente un usuario con rol médico.</p>
+<h2 class="pb">Diagrama de clases</h2>
 {fig("clases.png","Figura 1. Diagrama de clases del dominio.")}
 <p class="small muted">Los nombres se muestran en español; su equivalente en el código figura en el documento DER (por ejemplo, Cirugía = <code>Surgery</code>, AlertaClínica = <code>ClinicalAlert</code>).</p>
 <h2>Reglas de negocio representadas</h2>

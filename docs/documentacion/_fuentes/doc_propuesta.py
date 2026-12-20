@@ -1,243 +1,259 @@
 from comun import *
 
-cover = f"""
-<table style="margin-bottom:22px"><tbody><tr>
-<td style="width:50%"><b>Escuela Da Vinci</b><br>Carrera Analista de Sistemas</td>
-<td><b>Propuesta de Proyecto (PL04)</b><br>Seminario de Sistemas — Trabajo Final de Carrera</td></tr></tbody></table>
-<h1 style="font-size:26pt;margin-top:30px">MediQs</h1>
-<p style="font-size:12pt;color:#5b7a80;margin-top:-4px">Sistema de Seguimiento de Cirugías Especializadas</p>
-<p><b>Autor:</b> Nicolás Gabriel Escolar<br><b>Versión:</b> 1.2 — 20/12/2026</p>
-<h3>Historial de versiones</h3>
-{table(["Versión","Fecha","Cambios"],[
- ("1.0","13/05/2026","Propuesta inicial (nombre provisorio SSC)."),
+# Propuesta de Proyecto PL04 v1.2: misma estructura y formato que la v1.1
+# (Formulario de Propuesta de Proyecto versión 2018.06, Escuela Da Vinci),
+# con las correcciones de la devolución del 17/11 aplicadas.
+
+hist = "<h4 style='font-size:11pt;margin-top:0.4in'>Historial de versiones</h4>" + table(["Versión","Fecha","Cambios"],[
+ ("1.0","13/05/2026","Propuesta inicial."),
  ("1.1","17/11/2026","Amplía el alcance (web, app del paciente y pantalla para familiares), completa la tecnología y compara cuatro competidores."),
- ("1.2","20/12/2026","Correcciones de la devolución: nombre único <b>MediQs</b>; tiempo real unificado en <b>Socket.IO</b>; definición de la pantalla de sala (código de seguimiento) y de la autenticación del paciente; marco legal (leyes 25.326 y 26.529); validación médica de las alertas; MVP acotado; viabilidad reescrita; RF/RNF, DER, clases y Gantt agregados y subidos también como archivos."),
-], "ids")}
-<h3>Índice</h3>
-<ol class="small">
-<li>Introducción (objetivo, equipo, mapa de empatía, buyer persona, entrevista)</li>
-<li>Análisis del contexto (benchmark, competencia, cuadro comparativo)</li>
-<li>Exploración de ideas</li><li>SCAMPER</li><li>Validación de la propuesta (viabilidad y reflexión)</li>
-<li>Documento de alcance (idea, flujo, roles, pantalla de sala, autenticación, alertas)</li>
-<li>Tecnologías y APIs</li><li>Alcance del proyecto y MVP</li><li>Marco legal</li>
-<li>Requisitos, modelos y planificación (RF/RNF, casos de uso, DER, clases, componentes, arquitectura, Gantt)</li>
-</ol>
-<div class="pb"></div>"""
+ ("1.2","20/12/2026","Correcciones de la devolución: nombre único MediQs; tiempo real unificado en Socket.IO; qué muestra la pantalla de la sala (código de seguimiento) y cómo se autentica el paciente; marco legal (leyes 25.326 y 26.529); quién valida las alertas postoperatorias; MVP acotado; viabilidad reescrita; RF/RNF, DER, clases y Gantt agregados y subidos también como archivos."),
+], "ids")
 
-body = cover + f"""
-<h2>1. Introducción</h2>
-<p>En las clínicas privadas, sobre todo en las especializadas (por ejemplo, oftalmológicas), el proceso quirúrgico
-se sigue con papel, llamados y mensajes sueltos. Eso trae varios problemas: no hay un seguimiento continuo del
-paciente antes y después de la cirugía, la comunicación entre el equipo y el paciente es escasa, el control
-postoperatorio depende de que el paciente llame y, durante la operación, los familiares no saben qué está
-pasando y tienen que preguntar una y otra vez al personal.</p>
-<p>Esto afecta la experiencia del paciente y de su familia, la eficiencia del personal y, lo más importante, la
-detección a tiempo de complicaciones. MediQs nace para ordenar ese circuito en un solo sistema.</p>
+def bt(t): return f'<p style="margin:12pt 0 4pt"><b>{t}</b></p>'
 
-<h3>1.1 Objetivo del documento</h3>
-<p>Definir la problemática y la solución propuesta para el proyecto MediQs, que se desarrolla durante el Seminario
-de la carrera Analista de Sistemas en la Escuela Da Vinci, junto con su alcance, tecnología, marco legal y
-planificación.</p>
+tec = """<table class="tec"><tbody>
+<tr><td rowspan="2"><b>Lenguaje de programación</b></td><td>Web / Aplicación de escritorio</td><td>TypeScript</td></tr>
+<tr><td>Aplicación mobile</td><td>TypeScript</td></tr>
+<tr><td colspan="2"><b>Frameworks</b></td><td>React + Vite + Tailwind CSS (aplicación web), React Native + Expo (aplicación mobile), Express.js sobre Node.js (servidor)</td></tr>
+<tr><td colspan="2"><b>Base de datos</b></td><td>PostgreSQL</td></tr>
+<tr><td colspan="2"><b>Sistema operativo</b></td><td>Windows 11 (desarrollo), Linux (servidor en Render), Android (aplicación mobile)</td></tr>
+<tr><td colspan="2"><b>API de autenticación</b></td><td>JSON Web Token (JWT). Personal: email y contraseña. Paciente: email y DNI</td></tr>
+<tr><td colspan="2"><b>Otras APIS</b></td><td>Socket.IO (actualizaciones en tiempo real), Firebase Cloud Messaging (notificaciones push), Brevo (envío de emails)</td></tr>
+<tr><td colspan="2"><b>ORM</b></td><td>Prisma ORM</td></tr>
+<tr><td colspan="2"><b>Despliegue</b></td><td>Render: un servicio web (API REST, Socket.IO y aplicación web) y una base PostgreSQL administrada</td></tr>
+</tbody></table>
+<style>table.tec{width:88%;margin:8pt auto 12pt} table.tec td:nth-child(1){width:24%}</style>"""
 
-<h3>1.2 Descripción del equipo</h3>
-<p><b>Integrante:</b> Nicolás Gabriel Escolar.</p>
-<p><b>Experiencia:</b> desarrollo full stack con React, Node.js, Express, PostgreSQL y React Native; APIs REST,
-autenticación con JWT y sistemas administrativos.</p>
-<p><b>Necesidades de capacitación:</b> seguridad y protección de datos aplicadas a sistemas de salud; comunicación en
-tiempo real con <b>Socket.IO</b>; notificaciones push con Firebase Cloud Messaging; despliegue en la nube (Render);
-diseño de interfaces accesibles.</p>
+body = f"""<h1>Propuesta de Proyecto</h1>
 
-<h3>1.3 Mapa de empatía</h3>
-<p>Se construyó desde la mirada del familiar que espera en la sala (ver archivo «MediQs - Mapa de Empatia»).
-Piensa y siente ansiedad por no saber cómo evoluciona la cirugía; oye comentarios de otros familiares y llamados
-por altavoz; ve una sala sin información clara y personal ocupado; pregunta varias veces en recepción. Le duele la
-incertidumbre y aspira a seguir el avance en vivo, buscando el código de seguimiento de su familiar en la pantalla
-de la sala, sin depender de un aviso verbal.</p>
+<h2>Introducción</h2>
+<p>Las clínicas privadas especializadas tienen varias dificultades para gestionar y seguir el proceso quirúrgico.
+Hoy gran parte de la comunicación entre pacientes, familiares y personal médico depende de llamadas telefónicas,
+registros manuales o información repartida en distintos lugares, lo que genera demoras, falta de visibilidad y una
+mala experiencia para todos los involucrados.</p>
+<p>Además, los pacientes suelen llegar a la cirugía con dudas y vuelven a su casa con poco seguimiento posterior.
+Los familiares, por su parte, no tienen forma de saber en qué etapa está la intervención, lo que aumenta la ansiedad
+y los lleva a consultar una y otra vez al personal de la institución.</p>
+<p>Estos problemas afectan tanto la calidad del servicio como la eficiencia de la clínica. En este contexto surge
+<b>MediQs (Sistema de Seguimiento de Cirugías Especializadas)</b>, una solución que centraliza la información, mejora
+la comunicación y acompaña al paciente en todas las etapas del proceso quirúrgico.</p>
 
-<h3>1.4 Buyer persona</h3>
-{spec([("Nombre","Laura Gómez, 42 años, empleada administrativa. Nivel tecnológico medio."),
- ("Contexto","Paciente que debe someterse a una cirugía programada. Busca información clara, acompañamiento y seguridad durante todo el proceso. No se lleva muy bien con la tecnología."),
- ("Objetivos","Comprender el proceso quirúrgico, seguir correctamente las indicaciones, reducir la ansiedad y saber en qué etapa está su cirugía."),
- ("Problemas","Falta de información clara, incertidumbre durante la cirugía, dificultad para seguir indicaciones y escaso seguimiento posterior."),
- ("Necesidades","Recordatorios automáticos, seguimiento continuo, aviso al médico ante posibles complicaciones y acceso simple (email + DNI, sin contraseñas que recordar).")])}
+<h3>Objetivo del Documento</h3>
+<p>Este documento define la solución propuesta para los problemas detectados en la gestión y el seguimiento
+quirúrgico de clínicas privadas especializadas. También establece el alcance del proyecto MediQs, su tecnología, el
+marco legal que debe respetar y su planificación. El proyecto se desarrolla durante el Seminario de Sistemas de la
+carrera Analista de Sistemas de la Escuela Da Vinci.</p>
 
-<h3>1.5 Entrevista a la jefa de quirófano</h3>
-<p><b>Objetivo:</b> comprender las problemáticas actuales en la gestión y el seguimiento del proceso quirúrgico.</p>
-{spec([("¿Cuáles son las principales dificultades?","La falta de un sistema centralizado para ver el estado de cada paciente en tiempo real. Dependemos de la comunicación verbal o de registros manuales, lo que genera demoras y errores, y el seguimiento postoperatorio no es constante."),
- ("¿Cómo es la comunicación con pacientes y familiares?","Limitada: presencial o telefónica. Los familiares no tienen información en tiempo real, lo que genera ansiedad y muchas consultas al personal."),
- ("¿Qué funcionalidades considera clave?","Ver el estado de las cirugías en tiempo real, una pantalla informativa en la sala de espera, notificaciones automáticas al paciente, registro digital del seguimiento postoperatorio y alertas ante posibles complicaciones que lleguen al médico.")])}
+<h3>Descripción del equipo</h3>
+<p><b>Integrante:</b> Nicolas Gabriel Escolar</p>
+<p><b>Experiencia y conocimientos sobre la temática y la tecnología relacionada con el proyecto:</b><br>
+Tiene conocimientos de análisis y desarrollo de sistemas, relevamiento de requerimientos, modelado de procesos y
+gestión de proyectos de software. Tiene experiencia en desarrollo web con React en el frontend y Node.js en el
+backend, y en bases de datos relacionales como PostgreSQL. También trabajó con integración de APIs, desarrollo de
+aplicaciones móviles con React Native y control de versiones con Git y GitHub.</p>
+<p><b>Necesidades requeridas de capacitación:</b><br>
+Profundizar en arquitecturas para sistemas de salud, comunicación en tiempo real con <b>Socket.IO</b>, notificaciones
+móviles con Firebase Cloud Messaging, seguridad y protección de datos aplicadas a sistemas médicos, y despliegue en
+entornos productivos (Render).</p>
 
-<h2>2. Análisis del contexto</h2>
-<h3>2.1 Benchmark del sector</h3>
-{table(["Sistema","Seguimiento del paciente","Tiempo real","Familiares","Enfoque"],[
- ("Walkway","Sí","Limitado","No","Paciente"),("AgendaPro","Básico","No","No","Gestión de turnos"),
- ("GNU Health","Sí","No","No","Hospital general"),("Torin","No","Sí","No","Quirófano"),
- ("<b>MediQs</b>","<b>Completo (pre, intra y post)</b>","<b>Sí (Socket.IO)</b>","<b>Sí, pantalla de sala con código</b>","<b>Integral quirúrgico</b>")])}
-<h3>2.2 Análisis de competencia</h3>
-<p>Las herramientas que usan hoy las clínicas se concentran en una sola parte del problema: AgendaPro resuelve
-turnos y administración, GNU Health es un sistema hospitalario general (amplio pero complejo para una clínica
-chica), Torin controla el quirófano por dentro y Walkway acompaña al paciente sin información en tiempo real.
-Ninguna une las etapas pre, intra y postoperatoria ni incluye a los familiares.</p>
-<p>MediQs apunta a clínicas privadas especializadas y centros quirúrgicos ambulatorios con muchas cirugías
-programadas. Sus usuarios directos son jefes de quirófano, médicos, enfermeros, recepcionistas, administrativos,
-pacientes y familiares. Su diferencial es combinar seguimiento completo del paciente, estados en tiempo real,
-comunicación automática y una pantalla de sala que informa sin exponer datos personales.</p>
-<h3>2.3 Cuadro comparativo</h3>
-{table(["Aplicación del mercado","Funcionalidad presente","Funcionalidad de MediQs","Justificación de la diferencia"],[
- ("Walkway","Seguimiento de pacientes","Seguimiento integral + tiempo real","MediQs suma comunicación con familiares y alertas validadas por el médico."),
- ("AgendaPro","Gestión administrativa y turnos","Gestión quirúrgica especializada","MediQs se enfoca en el proceso quirúrgico, no sólo en la agenda."),
- ("GNU Health","Gestión hospitalaria general","Seguimiento quirúrgico integral","MediQs es más simple de adoptar y prioriza la experiencia del paciente y el tiempo real."),
- ("Torin","Monitoreo de quirófano","Monitoreo + seguimiento postoperatorio","MediQs cubre todas las etapas, incluido el postoperatorio en el hogar.")])}
+<h2>Descripción del Proyecto</h2>
+<h3>Nombre</h3>
+<p><b>MediQs (Sistema de Seguimiento de Cirugías Especializadas)</b>. Es el único nombre del proyecto: se usa en la
+documentación, en el código y en las pantallas del sistema.</p>
 
-<h2>3. Exploración de ideas</h2>
-<h3>3.1 Brainstorming</h3>
-{ul(["App de seguimiento completo del paciente (pre, durante y post cirugía).","Checklist preoperatorio con validación del personal.","Recordatorios automáticos.","Registro diario de síntomas.","Alertas ante posibles complicaciones, revisadas por el médico.","Estado de la cirugía en tiempo real (Socket.IO).","Pantalla en la sala de espera con el código de seguimiento y la etapa de cada cirugía.","Notificaciones al paciente (Firebase Cloud Messaging).","Panel web para el equipo con control de pacientes.","Control de adherencia a la medicación (futuro)."])}
-<h3>3.2 Selección de idea</h3>
-<p>Un sistema web y móvil para gestionar y seguir el proceso quirúrgico completo del paciente (preoperatorio, día
-de la cirugía y postoperatorio), con una pantalla en la sala de espera donde los familiares siguen en tiempo real
-la etapa de la cirugía mediante un código de seguimiento.</p>
+<h3>Alcance</h3>
+{bt("Funcionalidades de la aplicación Web o Desktop y Mobile")}
+<p>El proyecto consiste en una plataforma formada por una aplicación web, una aplicación móvil y una pantalla
+informativa para la sala de espera, pensada para seguir de forma completa a los pacientes de cirugías programadas en
+clínicas privadas especializadas.</p>
+<p>La solución permite gestionar y monitorear todas las etapas del proceso quirúrgico, desde la preparación previa
+hasta el seguimiento postoperatorio, y facilita la comunicación entre pacientes, familiares y personal médico.</p>
 
-<h2>4. SCAMPER</h2>
-{table(["Técnica","Aplicación en MediQs"],[
- ("S — Sustituir","Llamados y mensajes por notificaciones automáticas y por la pantalla de la sala."),
- ("C — Combinar","Seguimiento médico con acompañamiento al paciente y a sus familiares."),
- ("A — Adaptar","Las apps de seguimiento continuo de salud, llevadas al contexto quirúrgico."),
- ("M — Modificar","Lenguaje y diseño accesibles; acceso del paciente con email + DNI."),
- ("P — Proponer otro uso","Usar los datos para organizar mejor el día del quirófano (tablero, demoras)."),
- ("E — Eliminar","Procesos manuales en papel y consultas repetidas en recepción."),
- ("R — Reorganizar","El sistema guía al paciente y avisa al médico sólo cuando detecta una posible complicación.")], "ids")}
+{bt("Funcionalidades de la Aplicación Web")}
+<p>La aplicación web está destinada al personal de la clínica (administrador, jefe de quirófano, médico, enfermero,
+recepcionista y administrativo). Lo que cada uno puede ver o hacer depende de los permisos de su rol. Sus
+funcionalidades son:</p>
+{ul(["Gestión de pacientes.","Gestión de turnos quirúrgicos y de quirófanos.",
+ "Registro y administración de cirugías programadas, cada una con su código de seguimiento (por ejemplo CAT-01).",
+ "Cambio de estado de la cirugía: <b>Programada → En quirófano → Esperando en sala → Postoperatorio → Alta</b>. Una cirugía sólo puede pasar a <b>Cancelada</b> mientras está programada.",
+ "Checklist preoperatorio obligatorio: la cirugía no avanza hasta completarlo.",
+ "Actualización de estados en tiempo real.","Tablero del día con todas las cirugías y su estado.",
+ "Gestión de usuarios y roles.","Historia clínica del paciente.","Seguimiento postoperatorio (controles del equipo).",
+ "Alertas de posibles complicaciones, que valida el médico.","Mensajes al paciente y respuesta a sus consultas."])}
 
-<h2>5. Validación de la propuesta</h2>
-<h3>5.1 Viabilidad</h3>
-<p>El proyecto es viable en lo técnico, operativo, temporal, financiero y legal; el análisis completo está en el
-archivo «MediQs - Analisis de Viabilidad». En pocas palabras: uso tecnologías que ya domino y que son gratuitas;
-lo nuevo que tuve que aprender (tiempo real, push y seguridad de datos de salud) ya está funcionando; la clínica no
-necesita equipamiento especial; el mayor riesgo es el tamaño del alcance para una sola persona, y por eso el MVP
-está cerrado y lo demás quedó documentado como trabajo futuro.</p>
-<h3>5.2 Reflexión</h3>
-<p>El análisis muestra que el problema principal no es médico sino de información y comunicación. MediQs lo
-ataca centralizando los datos, automatizando avisos y siguiendo al paciente después de la cirugía. Incluir a los
-familiares con una pantalla en la sala, en lugar de una app más, simplifica el acceso, baja la ansiedad y reduce
-las consultas al personal, sin exponer datos del paciente.</p>
+{bt("Funcionalidades de la Aplicación Mobile")}
+<p>La aplicación móvil está orientada a los pacientes y permite:</p>
+{ul(["Recibir instrucciones preoperatorias.","Ver la información de su cirugía y su estado actual.",
+ "Recibir recordatorios automáticos con notificaciones push (48 y 24 horas antes).","Ver el checklist de preparación quirúrgica y marcar lo que ya hizo.",
+ "Registrar síntomas durante el postoperatorio.","Leer los mensajes y recomendaciones del médico.",
+ "Enviar consultas a recepción.","Consultar la pantalla de la sala de espera buscando un código de seguimiento, sin iniciar sesión."])}
 
-<h2>6. Documento de alcance</h2>
-<h3>6.1 Idea central</h3>
-<p>Sistema web y móvil para gestionar y seguir el proceso quirúrgico completo del paciente, complementado con una
-pantalla informativa en la sala de espera para los familiares.</p>
-<h3>6.2 Flujo del sistema</h3>
-{table(["Etapa","Qué pasa en MediQs"],[
- ("Preoperatorio","Se carga al paciente y se programa la cirugía (se genera su código de seguimiento, ej. CAT-01). El paciente recibe email de confirmación con indicaciones y recordatorios 48 h y 24 h antes. El personal completa el checklist preoperatorio (ayuno, estudios, consentimiento firmado, etc.) y el paciente puede marcar «Lo hice» desde la app."),
- ("Día de la cirugía","Estados: <b>programada → en quirófano → esperando en sala (N) → postoperatorio → alta</b> (cancelada sólo desde programada). No se puede avanzar sin el checklist completo. Cada cambio se registra con usuario y hora y se ve al instante en el panel, en la pantalla de la sala y en el celular del paciente."),
- ("Postoperatorio","El paciente registra síntomas y nivel de dolor; el equipo carga controles. Si el paciente reporta dolor ≥ 8/10, fiebre o sangrado, o un control queda con complicaciones, se genera una alerta que <b>valida el médico</b>.")])}
-{fig("estados.png","Figura 1. Estados de una cirugía.", width="92%")}
-<h3>6.3 Roles del sistema</h3>
-{table(["Rol","Qué hace"],[
- ("Administrador","Gestiona usuarios y roles; tiene acceso a la gestión administrativa."),
- ("Jefe/a de quirófano","Coordina el quirófano: programa cirugías, cambia estados, configura el checklist y carga controles."),
- ("Médico/a","Consulta la historia clínica, carga controles, envía mensajes al paciente y <b>valida las alertas de complicaciones</b>."),
- ("Enfermero/a","Cambia estados, marca el checklist y carga controles."),
- ("Recepcionista","Registra pacientes y responde las consultas que envían desde la app. No ve la historia clínica."),
- ("Administrativo/a","Gestiona pacientes, turnos, cirugías y quirófanos."),
- ("Paciente","Ve su cirugía, su checklist, indicaciones y mensajes; registra síntomas; envía consultas."),
- ("Familiar","No tiene cuenta: sigue la cirugía en la pantalla de la sala con el código de seguimiento.")], "ids")}
+{bt("Pantalla Informativa para Familiares")}
+<p>En la sala de espera hay una pantalla donde los familiares ven en tiempo real la etapa de cada cirugía del día.
+La pantalla muestra el <b>código de seguimiento</b> y nunca el nombre del paciente. El detalle está en el punto
+«Pantalla de la sala de espera».</p>
 
-<h3>6.4 Pantalla de la sala de espera: qué muestra</h3>
-<p><b>Definición:</b> la pantalla muestra el <b>código de seguimiento</b> de cada cirugía, <b>no el nombre del paciente</b>.
-El código (tres letras del procedimiento y un número, por ejemplo <b>CAT-01</b>) se le entrega impreso al familiar
-en el comprobante de ingreso. Por cada cirugía del día en curso se ve: código, ubicación (quirófano o «Sala N») y
-etapa («En espera de ingreso», «Cirugía en curso» o «En recuperación»). Nunca se muestran nombre, apellido, DNI ni
-procedimiento. Cuando el paciente pasa a postoperatorio, recibe el alta o se cancela la cirugía, la fila
-desaparece. Se eligió el código en lugar del nombre para cumplir el principio de minimización de la Ley 25.326 y la
-confidencialidad de la Ley 26.529: cualquier persona en la sala puede ver la pantalla. La misma vista está en la app
-sin iniciar sesión, con un buscador por código.</p>
+{bt("Entradas del Sistema")}
+{ul(["Datos de pacientes.","Datos de cirugías, turnos y quirófanos.","Estados del proceso quirúrgico.","Checklist preoperatorio.",
+ "Síntomas postoperatorios y controles del equipo.","Validación de alertas por parte del médico.","Mensajes y consultas.","Información administrativa y médica."])}
 
-<h3>6.5 Autenticación del paciente</h3>
-<p>El paciente se autentica con el <b>email registrado en su ficha + su DNI</b> (con o sin puntos), tanto en la app
-móvil como en la web (opción «Soy paciente»). Se eligió así porque el buyer persona tiene un nivel tecnológico medio
-y no queremos que tenga que recordar una contraseña. En el primer ingreso el sistema le crea automáticamente su
-cuenta con rol paciente vinculada a su ficha. Medidas de seguridad: mensaje de error genérico (no revela si existe
-el DNI), límite de 10 intentos cada 15 minutos, sesión JWT de 7 días guardada en almacenamiento seguro del celular, y
-acceso únicamente a su propia información. El personal del hospital, en cambio, ingresa con email y contraseña
-creados por el administrador.</p>
+{bt("Salidas del Sistema")}
+{ul(["Notificaciones push y emails automáticos.","Alertas de posibles complicaciones para el médico.","Actualización en tiempo real de los estados quirúrgicos.",
+ "Historia clínica del paciente.","Pantalla de la sala de espera con códigos de seguimiento.","Tablero del día para el personal médico y administrativo."])}
 
-<h3>6.6 Alertas de complicaciones postoperatorias: quién las valida</h3>
-<p>El sistema <b>genera</b> la alerta automáticamente y el <b>médico la valida</b>. Disparadores: el paciente reporta dolor
-≥ 8/10, fiebre o sangrado, o un control postoperatorio queda «con complicaciones». La alerta nace «pendiente» y
-aparece en la pantalla Alertas y en la historia clínica del paciente, con aviso en tiempo real. Sólo el rol médico
-puede validarla: la <b>confirma</b> (requiere intervención: llamar al paciente, adelantar el control, indicar una
-consulta) o la <b>descarta</b>, escribiendo siempre una observación. Queda registrado qué médico la validó y cuándo.
-El resto del personal clínico la ve pero no puede validarla. El sistema no diagnostica: sólo avisa.</p>
+{table(["Nombre de la funcionalidad","Descripción de la funcionalidad","Tipificación de la funcionalidad (*ABM, reporte, lógica de negocio)","Aplica a Web, Mobile o ambas"],[
+ ("Gestión de Pacientes","Permite registrar, modificar, consultar y dar de baja pacientes del sistema.","ABM","Web"),
+ ("Gestión de Cirugías","Permite crear y administrar cirugías programadas asociadas a pacientes, con su código de seguimiento.","ABM","Web"),
+ ("Gestión de Turnos y Quirófanos","Administración de fechas, horarios y quirófanos de las intervenciones.","ABM","Web"),
+ ("Gestión de Usuarios","Administración de usuarios, roles y permisos del sistema.","ABM","Web"),
+ ("Checklist Preoperatorio","Verifica que el paciente cumplió los requisitos previos; sin checklist completo la cirugía no avanza.","Lógica de Negocio","Web y Mobile"),
+ ("Envío de Instrucciones","Envía al paciente las indicaciones preoperatorias por email y en la app.","Lógica de Negocio","Web y Mobile"),
+ ("Notificaciones Automáticas","Envía recordatorios, cambios de estado e información relevante por push y email.","Lógica de Negocio","Web y Mobile"),
+ ("Actualización de Estado de Cirugía","Permite cambiar la etapa de la cirugía siguiendo el flujo de estados permitido.","Lógica de Negocio","Web"),
+ ("Seguimiento en Tiempo Real","Sincroniza y muestra al instante los cambios de estado (Socket.IO).","Lógica de Negocio","Ambas"),
+ ("Pantalla Informativa para Familiares","Muestra el código de seguimiento, la ubicación y la etapa de cada cirugía del día.","Reporte","Ambas"),
+ ("Registro de Síntomas Postoperatorios","Permite al paciente registrar síntomas y nivel de dolor después de la cirugía.","ABM","Mobile y Web (portal del paciente)"),
+ ("Seguimiento Postoperatorio","Permite al personal cargar controles y consultar la evolución del paciente.","Lógica de Negocio","Web"),
+ ("Generación y Validación de Alertas","Detecta posibles complicaciones según los síntomas o controles; el médico confirma o descarta la alerta.","Lógica de Negocio","Ambas"),
+ ("Mensajes y Consultas","Mensajes del médico al paciente y consultas del paciente a recepción.","Lógica de Negocio","Ambas"),
+ ("Historia Clínica del Paciente","Consulta de cirugías, controles, síntomas y alertas del paciente en orden cronológico.","Reporte","Web"),
+ ("Tablero de Cirugías","Vista general de las cirugías del día y sus estados actuales.","Reporte","Web"),
+])}
+<p class="small">* Por cada funcionalidad mencionada anteriormente identificar si la misma corresponde a reportes, lógica de negocio o Altas Bajas y/o Modificaciones.</p>
 
-<h2>7. Tecnologías y APIs</h2>
-{table(["Tecnología","Implementación"],[
- ("Lenguaje","TypeScript (web, backend y app móvil)"),
- ("Aplicación web (frontend)","React + Vite + Tailwind CSS"),
- ("Aplicación móvil","React Native + Expo (Android)"),
- ("Servidor (backend)","Node.js + Express"),
- ("Base de datos y ORM","PostgreSQL + Prisma ORM"),
- ("Autenticación","JWT (personal: email + contraseña; paciente: email + DNI)"),
- ("Tiempo real","<b>Socket.IO</b> (panel interno y pantalla de sala). No se usa Pusher."),
- ("Notificaciones push","Firebase Cloud Messaging"),
- ("Emails","Brevo API"),
- ("Despliegue","Render: un web service (API REST, Socket.IO y aplicación web) + PostgreSQL administrado"),
- ("Control de versiones","Git + GitHub")], "ids")}
-<h3>7.1 Diferencial del proyecto</h3>
-{ul(["Seguimiento completo del paciente en las tres etapas.","Información en tiempo real para el equipo, el paciente y la familia.","Pantalla de sala que informa sin exponer datos personales.","Alertas de complicaciones que llegan al médico para su validación.","Enfoque en clínicas especializadas y menor carga operativa."])}
+<h3>Tecnología</h3>
+{tec}
+<p>Para el tiempo real se usa <b>únicamente Socket.IO</b>, integrado en el mismo servidor Express: lo usan el panel del personal, la pantalla de la sala de espera y el portal del paciente.</p>
 
-<h2>8. Alcance del proyecto</h2>
-<h3>8.1 Funcionalidades del sistema</h3>
-{table(["Funcionalidad","Descripción","Tipo","Aplica a"],[
- ("Gestión de pacientes","Alta, edición, búsqueda y baja lógica.","ABM","Web"),
- ("Gestión de cirugías y quirófanos","Programación, código de seguimiento y quirófanos.","ABM","Web"),
- ("Gestión de turnos","Agenda semanal y lista.","ABM","Web"),
- ("Estados en tiempo real","Flujo validado con checklist obligatorio.","Lógica de negocio","Ambas"),
- ("Checklist preoperatorio","Plantilla configurable; verificación del personal y marca del paciente.","Lógica de negocio","Ambas"),
- ("Pantalla de sala","Código de seguimiento, ubicación y etapa.","Reporte","Ambas"),
- ("Registro de síntomas","Síntomas, dolor 0–10 y observaciones.","ABM","Ambas"),
- ("Alertas de complicaciones","Generación automática y validación médica.","Lógica de negocio","Web"),
- ("Seguimiento postoperatorio","Controles del equipo e indicaciones.","Lógica de negocio","Ambas"),
- ("Historia clínica","Vista consolidada y cronológica.","Reporte","Web"),
- ("Notificaciones","Push y emails automáticos con recordatorios.","Lógica de negocio","Ambas"),
- ("Mensajes y consultas","Mensajes del médico; consultas del paciente a recepción.","Lógica de negocio","Ambas"),
- ("Usuarios, roles y permisos","Administración de accesos por rol.","ABM","Web")])}
-<h3>8.2 MVP (acotado)</h3>
+<h3>Necesidades a satisfacer / Oportunidad a ofrecer</h3>
+<p>Muchas clínicas privadas especializadas tienen problemas para seguir al paciente durante las etapas
+preoperatoria, intraoperatoria y postoperatoria. La información suele estar repartida en distintos medios, lo que
+genera falta de coordinación, estados que no se actualizan a tiempo y una mala experiencia para pacientes y
+familiares.</p>
+<p>Además, los familiares no tienen información en tiempo real sobre la cirugía, lo que aumenta la incertidumbre y
+las consultas constantes al personal.</p>
+<p>MediQs es una oportunidad para digitalizar y centralizar la gestión del proceso quirúrgico, con seguimiento
+continuo, notificaciones automáticas y estados visibles en tiempo real, mejorando la comunicación y ordenando los
+procesos internos de la institución.</p>
+
+<h3>Beneficios esperados</h3>
+<p>Con MediQs la información de los pacientes y de las cirugías queda en una sola plataforma, organizada y disponible
+para el personal autorizado según su rol. La comunicación entre la clínica, los pacientes y sus familiares mejora
+gracias a las notificaciones automáticas y a las actualizaciones en tiempo real.</p>
+<p>Uno de los principales beneficios es bajar la incertidumbre de los familiares durante la cirugía, ya que pueden
+seguir la etapa en la pantalla de la sala con el código de seguimiento. Esto también reduce las consultas al
+personal, que puede dedicarse a tareas de mayor valor.</p>
+<p>El sistema también facilita el seguimiento postoperatorio con el registro de síntomas y las alertas de posibles
+complicaciones, que llegan al médico para que las revise. Así los problemas se detectan antes y el paciente recibe
+una mejor atención.</p>
+<p>Por último, MediQs aporta eficiencia, trazabilidad (queda registrado quién hizo cada cambio y cuándo) y una gestión
+más ordenada del proceso quirúrgico, con beneficios para la institución y para todas las personas involucradas.</p>
+
+<h3>Investigación de mercado</h3>
+<p>El software está dirigido al sector de la salud privada, en especial a clínicas especializadas, centros
+quirúrgicos ambulatorios e instituciones que realizan muchas cirugías programadas. En este mercado crece la
+necesidad de digitalizar procesos y de mejorar la comunicación entre pacientes, familiares y profesionales. Muchas
+instituciones usan sistemas de gestión administrativa o clínica general, pero pocos siguen al paciente durante todo
+el proceso quirúrgico. Los pacientes, a su vez, piden información más accesible y canales de comunicación más
+simples.</p>
+<p>MediQs aprovecha esta oportunidad con una plataforma que integra preparación preoperatoria, estados de la cirugía
+en tiempo real, información para familiares y seguimiento postoperatorio en una sola solución.</p>
+{table(["Nombre de la aplicación del mercado","Funcionalidad de la aplicación presente en el mercado","Funcionalidad aplicación propuesta","Justificación de las diferencias entre las funcionalidades"],[
+ ("Walkway","Seguimiento básico del paciente y gestión de tratamientos.","Seguimiento completo preoperatorio, intraoperatorio y postoperatorio.","MediQs incorpora el proceso quirúrgico completo y no sólo el seguimiento general del paciente."),
+ ("AgendaPro","Gestión de turnos y administración de pacientes.","Gestión de cirugías, seguimiento en tiempo real y comunicación automatizada.","AgendaPro se enfoca en la administración de turnos; MediQs suma el seguimiento especializado de la cirugía."),
+ ("GNU Health","Gestión hospitalaria integral e historial clínico.","Gestión quirúrgica especializada con pantalla para familiares.","MediQs se enfoca en la experiencia quirúrgica y en la comunicación en tiempo real, y es más simple de adoptar para una clínica chica."),
+ ("Torin","Monitoreo y control de quirófanos.","Seguimiento integral del paciente y estados visibles para familiares.","Torin está orientado al control interno del quirófano; MediQs también contempla al paciente y a sus familiares."),
+])}
+
+<h3>Pantalla de la sala de espera: qué muestra</h3>
+<p>La pantalla muestra el <b>código de seguimiento</b> de cada cirugía y <b>no el nombre del paciente</b>. El código tiene
+tres letras del procedimiento y un número (por ejemplo <b>CAT-01</b>) y se le entrega al familiar en el comprobante de
+ingreso. Por cada cirugía del día se ve:</p>
+{table(["Dato","Ejemplo"],[("Código de seguimiento","CAT-01"),("Ubicación","Quirófano 2 o «Sala 3»"),("Etapa","En espera de ingreso · Cirugía en curso · En recuperación")])}
+<p>Nunca se muestran nombre, apellido, DNI ni procedimiento. Cuando el paciente pasa a postoperatorio, recibe el alta o
+la cirugía se cancela, la fila desaparece. Se eligió el código porque cualquier persona en la sala puede ver la
+pantalla, y así se cumple la minimización de datos de la Ley 25.326 y la confidencialidad de la Ley 26.529. La misma
+vista está en la app, sin iniciar sesión, con un buscador por código.</p>
+
+<h3>Autenticación del paciente</h3>
+<p>El paciente ingresa con el <b>email registrado en su ficha y su DNI</b>, tanto en la app como en la web (opción «Soy
+paciente»). Se eligió así para que no tenga que recordar una contraseña. En el primer ingreso el sistema le crea su
+cuenta con rol paciente, vinculada a su ficha. Medidas de seguridad:</p>
+{ul(["Mensaje de error genérico, que no revela si el email o el DNI existen.","Límite de 10 intentos de ingreso cada 15 minutos.",
+ "Sesión JWT de 7 días, guardada en el almacenamiento seguro del celular.","Acceso únicamente a su propia información."])}
+<p>El personal de la clínica, en cambio, ingresa con email y contraseña creados por el administrador.</p>
+
+<h3>Alertas de complicaciones postoperatorias: quién las valida</h3>
+<p>El sistema <b>genera</b> la alerta y el <b>médico la valida</b>. La alerta se genera cuando el paciente reporta dolor de 8
+o más sobre 10, fiebre o sangrado, o cuando un control postoperatorio queda «con complicaciones». Nace como pendiente
+y aparece en la pantalla Alertas y en la historia clínica, con aviso en tiempo real.</p>
+<p>Sólo el rol médico puede validarla: la <b>confirma</b> (hace falta intervenir: llamar al paciente, adelantar el
+control o indicar una consulta) o la <b>descarta</b>, y en los dos casos escribe una observación. Queda registrado qué
+médico la validó y cuándo. El resto del personal la ve pero no puede validarla. El sistema no diagnostica: sólo
+avisa.</p>
+
+<h3>MVP</h3>
+<p>Al ser un proyecto de una sola persona, el MVP queda cerrado en lo siguiente. Todo lo que está en la columna
+derecha queda como trabajo futuro y no forma parte de la entrega del 21/12/2026.</p>
 {table(["Dentro del MVP","Fuera del MVP (trabajo futuro)"],[
  ("Gestión de pacientes, cirugías, turnos y quirófanos","Recordatorios de medicación y control de adherencia"),
  ("Estados en tiempo real con checklist obligatorio","Exportación de la historia clínica en PDF"),
  ("Pantalla de sala con código de seguimiento","Reportes y métricas de gestión"),
- ("Portal del paciente (web y app) con registro de síntomas","Integración con obras sociales y sistemas hospitalarios (HCE)"),
- ("Alertas de complicaciones validadas por el médico","Cobro de suscripciones (Mercado Pago)"),
- ("Notificaciones push y emails; mensajes y consultas","Firma digital del consentimiento, multi-sede, código de verificación por email")])}
+ ("Portal del paciente (web y app) con registro de síntomas","Integración con obras sociales y sistemas hospitalarios"),
+ ("Alertas de complicaciones validadas por el médico","Cobro de suscripciones"),
+ ("Notificaciones push y emails; mensajes y consultas","Firma digital del consentimiento y varias sedes por institución"),
+])}
 
-<h2>9. Marco legal</h2>
-<p>MediQs trata datos de salud, que la <b>Ley 25.326</b> de Protección de Datos Personales considera sensibles, y
-gestiona información de la historia clínica alcanzada por la <b>Ley 26.529</b> de Derechos del Paciente. Medidas
-adoptadas: minimización (la pantalla pública sólo muestra el código), control de acceso por rol, contraseñas con
-hash y sesiones con vencimiento, HTTPS, trazabilidad de quién y cuándo modifica cada dato, baja lógica para conservar
-la historia, acceso del paciente a su propia información y verificación del consentimiento firmado en el checklist.
-El detalle está en el archivo «MediQs - Marco legal».</p>
+<h2>Marco Legal</h2>
+<p>MediQs trata datos de salud, que la <b>Ley 25.326</b> de Protección de los Datos Personales considera datos sensibles,
+y maneja información de la historia clínica alcanzada por la <b>Ley 26.529</b> de Derechos del Paciente, Historia Clínica
+y Consentimiento Informado.</p>
+{table(["Exigencia","Cómo la cumple MediQs"],[
+ ("Minimización y confidencialidad","La pantalla pública sólo muestra el código de seguimiento."),
+ ("Seguridad de los datos (Ley 25.326, art. 9)","Acceso por rol, contraseñas con hash, sesiones con vencimiento, HTTPS y límite de intentos de ingreso."),
+ ("Integridad y trazabilidad de la historia clínica (Ley 26.529)","Cada cambio de estado, control y validación de alerta guarda usuario y fecha; las bajas son lógicas."),
+ ("Derecho de acceso del titular","El paciente ve su propia información en el portal web y en la app."),
+ ("Consentimiento informado","El consentimiento firmado es un ítem obligatorio del checklist preoperatorio."),
+])}
+<p>El detalle está en el documento «MediQs - Marco legal».</p>
 
-<h2>10. Requisitos, modelos y planificación</h2>
-<p>Los siguientes entregables forman parte de esta propuesta. Están incluidos abajo y además se suben como archivos
-independientes (PDF y PNG/SVG en la carpeta <i>diagramas</i>):</p>
+<h2>Viabilidad</h2>
+<p>El análisis completo está en el documento «MediQs - Analisis de Viabilidad». En resumen: las herramientas que
+uso las conozco y son gratuitas; lo que tuve que aprender (tiempo real, notificaciones push y seguridad de datos de
+salud) ya funciona en el sistema; la clínica no necesita equipos especiales; y el riesgo más grande, que el alcance
+crezca más de lo que una persona puede terminar, lo controlé cerrando el MVP. El sistema ya está desplegado en Render
+(https://mediqs-s71i.onrender.com).</p>
+
+<h2>Requisitos, Modelos y Planificación</h2>
+<p>Los siguientes entregables forman parte de esta propuesta. Los diagramas están incluidos abajo y además se suben
+como archivos independientes (PDF, y PNG/SVG en la carpeta <i>Diagramas</i>).</p>
 {table(["Entregable","Archivo"],[
  ("Requisitos funcionales y no funcionales","MediQs - Requisitos funcionales y no funcionales.pdf"),
- ("Casos de uso","MediQs - Casos de uso.pdf · diagramas/casos_de_uso.png"),
- ("DER","MediQs - DER.pdf · diagramas/der.png"),
- ("Diagrama de clases","MediQs - Diagrama de clases.pdf · diagramas/clases.png"),
- ("Diagrama de componentes","MediQs - Diagrama de componentes.pdf · diagramas/componentes.png"),
- ("Diseño de arquitectura","MediQs - Diseño de arquitectura.pdf · diagramas/arquitectura.png · diagramas/capas.png"),
- ("Diagrama de Gantt","MediQs - Diagrama de Gantt.pdf · diagramas/gantt.png"),
- ("Análisis de viabilidad, FODA, mapa de empatía, marco legal","PDF homónimos")])}
-<div class="pb"></div>
-{fig("casos_de_uso.png","Figura 2. Diagrama de casos de uso.")}
-<div class="pb"></div>
-{fig("der.png","Figura 3. DER.")}
+ ("Casos de uso","MediQs - Casos de uso.pdf · casos_de_uso.png"),
+ ("DER","MediQs - DER.pdf · der.png"),
+ ("Diagrama de clases","MediQs - Diagrama de clases.pdf · clases.png"),
+ ("Diagrama de componentes","MediQs - Diagrama de componentes.pdf · componentes.png"),
+ ("Diseño de arquitectura","MediQs - Diseño de arquitectura.pdf · arquitectura.png · capas.png"),
+ ("Diagrama de estados de la cirugía","estados.png"),
+ ("Diagrama de Gantt","MediQs - Diagrama de Gantt.pdf · gantt.png"),
+ ("Análisis de viabilidad, FODA, mapa de empatía y marco legal","PDF con el mismo nombre"),
+], "ids")}
+<h3>Estados de la cirugía</h3>
+{fig("estados.png","Figura 1. Estados de una cirugía.", width="92%")}
+<h3>Casos de uso</h3>
+{fig("casos_de_uso.png","Figura 2. Diagrama de casos de uso.", width="88%")}
+<h3>DER</h3>
+{fig("der.png","Figura 3. Diagrama entidad-relación.")}
+<h3>Diagrama de clases</h3>
 {fig("clases.png","Figura 4. Diagrama de clases.")}
-<div class="pb"></div>
+<h3>Diagrama de componentes</h3>
 {fig("componentes.png","Figura 5. Diagrama de componentes.", width="85%")}
-<div class="pb"></div>
+<h3>Arquitectura</h3>
 {fig("arquitectura.png","Figura 6. Arquitectura y despliegue.")}
-{fig("gantt.png","Figura 7. Diagrama de Gantt.")}
+<h3>Diagrama de Gantt</h3>
+{fig("gantt.png","Figura 7. Diagrama de Gantt (entrega final: 21/12/2026).")}
 """
-write("MediQs - Propuesta de Proyecto PL04 v1.2", ficha("MediQs - Propuesta de Proyecto PL04 v1.2", body))
+write("MediQs - Propuesta de Proyecto PL04 v1.2", ficha("MediQs - Propuesta de Proyecto PL04 v1.2", body,
+      header="Propuesta de Proyecto", form="Formulario de Propuesta de Proyecto versión 2018.06",
+      cover_kind="Propuesta de Proyecto", hist=hist))

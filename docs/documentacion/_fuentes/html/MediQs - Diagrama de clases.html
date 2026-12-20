@@ -1,39 +1,51 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Diagrama de clases</title>
 <style>
-@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+@page { size: Letter; margin: 1.18in 1in 1.12in 1in; }
 * { box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
-.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
-.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
-.brand span { color: #5b7a80; font-size: 8pt; }
-h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
-h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
-h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
-p { text-align: justify; margin: 0 0 8px; }
-ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
-th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
-td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
-tr:nth-child(even) td { background: #f6fbfb; }
-table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10pt; color: #000; line-height: 1.5; margin: 0; }
+.cover { height: 7.6in; position: relative; break-after: page; }
+.cover .lines { position: absolute; top: 1.9in; right: 0.55in; text-align: right; font-size: 15pt; line-height: 1.5; width: 5.6in; }
+.cover .rule { position: absolute; top: 3.95in; right: 0.55in; width: 3.75in; height: 4.5pt; background: #ffa0a0; }
+.cover .ver { position: absolute; top: 4.25in; right: 0.55in; width: 3.75in; text-align: center; font-weight: bold; font-size: 11pt; }
+.toc { break-after: page; padding-left: 0.3in; }
+.toc h4 { font-size: 14pt; font-weight: bold; margin: 0.1in 0 0.25in; }
+.toc .e { display: flex; font-size: 9pt; margin: 0 0 9pt; }
+.toc .e .n { width: 0.45in; flex: none; }
+.toc .e.l1 { font-variant: small-caps; font-size: 10pt; margin-top: 14pt; }
+.toc .e.l1 .t { flex: 1; } .toc .e.l2 { padding-left: 0; } .toc .e.l2 .n { padding-left: 0; }
+.toc .e.l2 .t { padding-left: 0.25in; flex: 1; }
+.toc .e .p { width: 0.4in; text-align: right; }
+.toc .hist { margin-top: 0.35in; }
+h1.n { font-size: 14pt; font-weight: bold; font-variant: small-caps; margin: 22pt 0 10pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h2.n { font-size: 12pt; font-weight: bold; margin: 16pt 0 8pt; padding: 0 0 3pt 0.08in; border-bottom: 0.75pt solid #000; break-after: avoid; }
+h1.n .num, h2.n .num { display: inline-block; min-width: 0.32in; }
+h3 { font-size: 10.5pt; font-weight: bold; margin: 12pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 0 0 9pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 0.42in; } li { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 1.45; }
+th { background: #d9d9d9; color: #000; font-weight: bold; text-align: center; padding: 4pt 5pt; border: 0.75pt solid #000; }
+td { border: 0.75pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.spec td:first-child { background: #d9d9d9; font-weight: bold; width: 32%; }
 tr { break-inside: avoid; }
 table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
-figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; }
-figure.bg { background: #f6fcfc; padding: 10px; }
-figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
-.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+figcaption { font-style: italic; font-size: 8.5pt; margin-top: 4pt; }
+.note { border: 0.75pt solid #000; background: #f2f2f2; padding: 6pt 9pt; margin: 6pt 0 12pt; font-size: 9pt; }
 .pb { break-before: page; }
-.muted { color: #5b7a80; }
-.small { font-size: 8.4pt; }
-@page { size: Letter landscape; margin: 0.6in 0.7in; }</style></head><body>
-<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
-<h1>Diagrama de clases</h1>
+.muted { color: #444; }
+.small { font-size: 8.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
+@page { size: Letter landscape; margin: 1.15in 0.9in 1.05in 0.9in; } .cover{height:4.9in} .cover .lines{top:0.9in} .cover .rule{top:2.95in} .cover .ver{top:3.2in} figure img{max-height:5.0in;width:auto!important;max-width:100%}</style></head><body data-dv-header="Diagrama de clases" data-dv-form="MediQs · Diagrama de clases · Trabajo Final de Carrera, versión 1.2">
+<div class="cover"><div class="lines">CARRERA: ANALISIS DE SISTEMAS<br>DIAGRAMA DE CLASES – TRABAJO FINAL DE CARRERA<br>
+(MediQs - Sistema de Seguimiento de Cirugías especializadas)<br>(Escolar Nicolas)</div><div class="rule"></div>
+<div class="ver">Versión 1.2</div></div><div class="toc"><h4>Tabla de Contenidos</h4><div class="e l1"><span class="n">1</span><span class="t">Introducción</span><span class="p" data-k="t0">3</span></div><div class="e l1"><span class="n">2</span><span class="t">Diagrama de clases</span><span class="p" data-k="t1">4</span></div><div class="e l1"><span class="n">3</span><span class="t">Reglas de negocio representadas</span><span class="p" data-k="t2">5</span></div></div><h1 class="n" id="t0"><span class="num">1</span> Introducción</h1>
 <p>Clases del dominio de MediQs con sus atributos y operaciones principales, y el servicio de notificaciones
 que usan (Socket.IO para tiempo real, Firebase Cloud Messaging para push y Brevo para emails). En rojo se
 destaca <b>AlertaClínica</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
 exclusivamente un usuario con rol médico.</p>
+<h1 class="n pb" id="t1"><span class="num">2</span> Diagrama de clases</h1>
 <figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/clases.png" style="width:100%"><figcaption>Figura 1. Diagrama de clases del dominio.</figcaption></figure>
 <p class="small muted">Los nombres se muestran en español; su equivalente en el código figura en el documento DER (por ejemplo, Cirugía = <code>Surgery</code>, AlertaClínica = <code>ClinicalAlert</code>).</p>
-<h2>Reglas de negocio representadas</h2>
+<h1 class="n" id="t2"><span class="num">3</span> Reglas de negocio representadas</h1>
 <ul><li><b>Cirugía.cambiarEstado</b>: sólo transiciones válidas; requiere checklist completo; «esperando en sala» exige número de sala.</li><li><b>Paciente.iniciarSesionPaciente</b>: email de la ficha + DNI; crea la cuenta con rol paciente en el primer ingreso.</li><li><b>AlertaClínica.validar</b>: sólo rol médico, con observación obligatoria; registra médico y fecha.</li><li><b>ItemChecklist</b>: se copia de la plantilla activa (snapshot); el personal verifica y el paciente puede marcar «Lo hice».</li></ul></body></html>
