@@ -5,36 +5,39 @@
 # En cada arranque aplica las migraciones y el seed (idempotente:
 # crea los usuarios demo de CREDENCIALES.md sin pisar datos).
 # ======================================================
-services:
-  - type: web
-    name: mediqs
-    runtime: node
-    plan: free
-    region: oregon
-    buildCommand: >-
-      cd frontend && npm ci && VITE_API_URL= npm run build &&
-      cd ../backend && npm ci --include=dev && npx prisma generate && npm run build
-    startCommand: cd backend && npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/server.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NODE_ENV
-        value: production
-      - key: TZ
-        value: America/Argentina/Buenos_Aires
-      - key: JWT_SECRET
-        generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mediqs-db
-          property: connectionString
-      - key: EMAIL_FROM_NAME
-        value: MediQs
-
-databases:
-  - name: mediqs-db
-    plan: free
-    region: oregon
-    databaseName: mediqs_db
-    user: mediqs_user
+projects:
+  - name: MediQs
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: mediqs
+            runtime: node
+            plan: free
+            region: oregon
+            buildCommand: >-
+              cd frontend && npm ci --include=dev && VITE_API_URL= npm run build &&
+              cd ../backend && npm ci --include=dev && npx prisma generate && npm run build
+            startCommand: cd backend && npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/server.js
+            healthCheckPath: /health
+            envVars:
+              - key: NODE_VERSION
+                value: "22"
+              - key: NODE_ENV
+                value: production
+              - key: TZ
+                value: America/Argentina/Buenos_Aires
+              - key: JWT_SECRET
+                generateValue: true
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: mediqs-db
+                  property: connectionString
+              - key: EMAIL_FROM_NAME
+                value: MediQs
+        databases:
+          - name: mediqs-db
+            plan: free
+            region: oregon
+            databaseName: mediqs_db
+            user: mediqs_user
