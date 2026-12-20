@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Análisis de viabilidad</title><style>
+@page { size: 960pt 540pt; margin: 0; }
+html { height: 538pt; overflow: hidden; }
+body { margin:0; width:960pt; height:538pt; background:#0f1d29; font-family: Carlito, Calibri, sans-serif; position:relative; overflow:hidden; color:#1d2b3a; }
+.c1 { position:absolute; right:-120pt; top:-40pt; width:420pt; height:420pt; border-radius:50%; background:#16293a; }
+.c2 { position:absolute; left:-160pt; bottom:-200pt; width:420pt; height:420pt; border-radius:50%; background:#16293a; }
+h1 { position:absolute; left:50pt; top:26pt; margin:0; color:white; font-size:34pt; letter-spacing:-1pt; }
+.sub { position:absolute; left:52pt; top:72pt; color:#9fb3c4; font-size:13pt; }
+.card { background:#f4f6f8; border-radius:8pt; box-sizing:border-box; }
+ul { margin:0; padding-left:15pt; } li { margin:0 0 2.5pt; }
+
+.grid { position:absolute; left:46pt; top:110pt; width:868pt; display:grid; grid-template-columns:repeat(5,1fr); gap:14pt; }
+.vb { padding:0 14pt 14pt; height:262pt; overflow:hidden; }
+.bar { height:8pt; margin:0 -14pt 12pt; border-radius:8pt 8pt 0 0; }
+.tt { font-size:17pt; font-weight:700; } .vd { font-size:12pt; font-weight:700; margin:4pt 0 8pt; }
+.vb p { margin:0; font-size:13.4pt; line-height:1.4; color:#4b5563; }
+.concl { position:absolute; left:46pt; top:396pt; width:868pt; padding:14pt 18pt; font-size:13pt; line-height:1.4; }
+</style></head><body><div class="c1"></div><div class="c2"></div><h1>Análisis de viabilidad</h1><div class="sub">Resumen de las cinco factibilidades evaluadas</div><div class="grid"><div class="card vb"><div class="bar" style="background:#6a9a77"></div><div class="tt">Técnica</div><div class="vd" style="color:#6a9a77">● Viable</div><p>Tecnologías conocidas y gratuitas. Tiempo real (Socket.IO), push y seguridad ya funcionan en el sistema.</p></div><div class="card vb"><div class="bar" style="background:#3b9bd1"></div><div class="tt">Operativa</div><div class="vd" style="color:#3b9bd1">● Viable</div><p>Usa las computadoras de la clínica, un televisor y el celular del paciente. Riesgo: que el personal no actualice los estados.</p></div><div class="card vb"><div class="bar" style="background:#d9ad33"></div><div class="tt">Temporal</div><div class="vd" style="color:#d9ad33">● Viable con MVP cerrado</div><p>Una sola persona: el MVP queda acotado y desplegado antes de la entrega del 21/12/2026.</p></div><div class="card vb"><div class="bar" style="background:#e08a46"></div><div class="tt">Financiera</div><div class="vd" style="color:#e08a46">● Viable</div><p>Desarrollo sin costo de licencias y demo en planes gratuitos. Modelo de suscripción mensual en tres planes.</p></div><div class="card vb"><div class="bar" style="background:#c4513a"></div><div class="tt">Legal</div><div class="vd" style="color:#c4513a">● Viable</div><p>Cumple las leyes 25.326 y 26.529: código en la pantalla pública, permisos por rol y trazabilidad.</p></div></div><div class="card concl"><b>Conclusión:</b> MediQs es viable. El éxito depende menos de la tecnología que de respetar el MVP y de que la clínica actualice los estados en el momento.</div></body></html>

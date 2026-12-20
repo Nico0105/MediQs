@@ -1,4 +1,8 @@
 from comun import *
+from textos import VIAB
+import re as _re
+# Viabilidad completa como sección 4 (factibilidades = subtítulos 4.x)
+VIAB_SEC = _re.sub(r'<h2>(.*?)</h2>', r'<h3>\1</h3>', _re.sub(r'<h1>.*?</h1>', '', VIAB))
 
 # Propuesta de Proyecto PL04 v1.2: misma estructura y formato que la v1.1
 # (Formulario de Propuesta de Proyecto versión 2018.06, Escuela Da Vinci),
@@ -218,17 +222,21 @@ y Consentimiento Informado.</p>
 ])}
 <p>El detalle está en el documento «MediQs - Marco legal».</p>
 
-<h2>Viabilidad</h2>
-<p>El análisis completo está en el documento «MediQs - Analisis de Viabilidad». En resumen: las herramientas que
-uso las conozco y son gratuitas; lo que tuve que aprender (tiempo real, notificaciones push y seguridad de datos de
-salud) ya funciona en el sistema; la clínica no necesita equipos especiales; y el riesgo más grande, que el alcance
-crezca más de lo que una persona puede terminar, lo controlé cerrando el MVP. El sistema ya está desplegado en Render
+<h2>Análisis de Viabilidad</h2>
+<p>Se evaluó la viabilidad del proyecto en cinco aspectos: técnico, operativo, temporal, financiero y legal. El mismo
+análisis está también en el documento «MediQs - Analisis de Viabilidad». El sistema ya está desplegado en Render
 (https://mediqs-s71i.onrender.com).</p>
+{fig("viabilidad.png","Figura 1. Resumen del análisis de viabilidad.", width="96%")}
+{VIAB_SEC}
 
 <h2>Requisitos, Modelos y Planificación</h2>
-<p>Los siguientes entregables forman parte de esta propuesta. Los diagramas están incluidos abajo y además se suben
+<p>Los siguientes entregables forman parte de esta propuesta. Los cuadros de análisis (buyer persona, benchmarking y SCAMPER) y los diagramas están incluidos abajo y además se suben
 como archivos independientes (PDF, y PNG/SVG en la carpeta <i>Diagramas</i>).</p>
 {table(["Entregable","Archivo"],[
+ ("Buyer persona","buyer_persona.png"),
+ ("Benchmarking","benchmarking.png"),
+ ("SCAMPER","scamper.png"),
+ ("Análisis de viabilidad","MediQs - Analisis de Viabilidad.pdf · viabilidad.png"),
  ("Requisitos funcionales y no funcionales","MediQs - Requisitos funcionales y no funcionales.pdf"),
  ("Casos de uso","MediQs - Casos de uso.pdf · casos_de_uso.png"),
  ("DER","MediQs - DER.pdf · der.png"),
@@ -237,22 +245,35 @@ como archivos independientes (PDF, y PNG/SVG en la carpeta <i>Diagramas</i>).</p
  ("Diseño de arquitectura","MediQs - Diseño de arquitectura.pdf · arquitectura.png · capas.png"),
  ("Diagrama de estados de la cirugía","estados.png"),
  ("Diagrama de Gantt","MediQs - Diagrama de Gantt.pdf · gantt.png"),
- ("Análisis de viabilidad, FODA, mapa de empatía y marco legal","PDF con el mismo nombre"),
+ ("FODA, mapa de empatía y marco legal","PDF con el mismo nombre · foda.png · mapa_empatia.png"),
 ], "ids")}
+<h3>Buyer persona</h3>
+{fig("buyer_persona.png","Figura 2. Buyer persona: paciente y director médico.", width="96%")}
+<h3>Benchmarking</h3>
+{fig("benchmarking.png","Figura 3. Cuadro de benchmarking de MediQs frente al mercado.", width="96%")}
+{table(["Aplicación","Seguimiento del paciente","Estados en tiempo real","Información para familiares","Proceso quirúrgico completo","Enfoque principal"],[
+ ("Walkway","Sí","Parcial","No","No","Seguimiento del paciente y tratamientos"),
+ ("AgendaPro","Parcial","No","No","No","Turnos y administración"),
+ ("GNU Health","Sí","No","No","No","Gestión hospitalaria general"),
+ ("Torin","No","Sí","No","No","Control interno del quirófano"),
+ ("<b>MediQs</b>","<b>Sí</b>","<b>Sí (Socket.IO)</b>","<b>Sí (pantalla con código)</b>","<b>Sí</b>","<b>Seguimiento quirúrgico integral</b>"),
+])}
+<h3>SCAMPER</h3>
+{fig("scamper.png","Figura 4. SCAMPER aplicado a MediQs.", width="96%")}
 <h3>Estados de la cirugía</h3>
-{fig("estados.png","Figura 1. Estados de una cirugía.", width="92%")}
+{fig("estados.png","Figura 5. Estados de una cirugía.", width="92%")}
 <h3>Casos de uso</h3>
-{fig("casos_de_uso.png","Figura 2. Diagrama de casos de uso.", width="88%")}
+{fig("casos_de_uso.png","Figura 6. Diagrama de casos de uso.", width="88%")}
 <h3>DER</h3>
-{fig("der.png","Figura 3. Diagrama entidad-relación.")}
+{fig("der.png","Figura 7. Diagrama entidad-relación.")}
 <h3>Diagrama de clases</h3>
-{fig("clases.png","Figura 4. Diagrama de clases.")}
+{fig("clases.png","Figura 8. Diagrama de clases.")}
 <h3>Diagrama de componentes</h3>
-{fig("componentes.png","Figura 5. Diagrama de componentes.", width="85%")}
+{fig("componentes.png","Figura 9. Diagrama de componentes.", width="85%")}
 <h3>Arquitectura</h3>
-{fig("arquitectura.png","Figura 6. Arquitectura y despliegue.")}
+{fig("arquitectura.png","Figura 10. Arquitectura y despliegue.")}
 <h3>Diagrama de Gantt</h3>
-{fig("gantt.png","Figura 7. Diagrama de Gantt (entrega final: 21/12/2026).")}
+{fig("gantt.png","Figura 11. Diagrama de Gantt (entrega final: 21/12/2026).")}
 """
 write("MediQs - Propuesta de Proyecto PL04 v1.2", ficha("MediQs - Propuesta de Proyecto PL04 v1.2", body,
       header="Propuesta de Proyecto", form="Formulario de Propuesta de Proyecto versión 2018.06",
