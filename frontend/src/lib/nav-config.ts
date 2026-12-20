@@ -6,6 +6,7 @@
 // ======================================================
 import {
   BellRing,
+  MessagesSquare,
   Siren,
   CalendarDays,
   House,
@@ -30,6 +31,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/patients", label: "Pacientes", icon: Users, permission: "panel:ver" },
   { to: "/appointments", label: "Agenda", icon: CalendarDays, permission: "panel:ver" },
   { to: "/alerts", label: "Alertas", icon: Siren, permission: "clinica:ver" },
+  { to: "/inquiries", label: "Consultas", icon: MessagesSquare, permission: "consultas:responder" },
   { to: "/emails", label: "Notificaciones", icon: BellRing, permission: "emails:ver" },
   { to: "/users", label: "Usuarios", icon: UserCog, permission: "usuarios:gestionar" },
   // Portal de autogestión (sólo cuentas con rol paciente).

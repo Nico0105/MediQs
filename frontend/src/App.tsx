@@ -26,6 +26,7 @@ const Appointments = lazy(() => import("./pages/Appointments"));
 const Users = lazy(() => import("./pages/Users"));
 const EmailLogs = lazy(() => import("./pages/EmailLogs"));
 const Alerts = lazy(() => import("./pages/Alerts"));
+const Inquiries = lazy(() => import("./pages/Inquiries"));
 const Board = lazy(() => import("./pages/Board"));
 
 /** Redirige la raíz a la pantalla de inicio del personal. */
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="/appointments" element={<RoleRoute permission="panel:ver"><Appointments /></RoleRoute>} />
           <Route path="/users" element={<RoleRoute permission="usuarios:gestionar"><Users /></RoleRoute>} />
           <Route path="/alerts" element={<RoleRoute permission="clinica:ver"><Alerts /></RoleRoute>} />
+          <Route path="/inquiries" element={<RoleRoute permission="consultas:responder"><Inquiries /></RoleRoute>} />
           <Route path="/emails" element={<RoleRoute permission="emails:ver"><EmailLogs /></RoleRoute>} />
         </Route>
 
