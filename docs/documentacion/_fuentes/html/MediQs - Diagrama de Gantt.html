@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Diagrama de Gantt</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
+.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
+.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
+.brand span { color: #5b7a80; font-size: 8pt; }
+h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
+h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
+th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
+td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6fbfb; }
+table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.bg { background: #f6fcfc; padding: 10px; }
+figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
+.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #5b7a80; }
+.small { font-size: 8.4pt; }
+@page { size: Letter landscape; margin: 0.6in 0.7in; }</style></head><body>
+<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+<h1>Diagrama de Gantt</h1>
+<p>Planificación del proyecto. Las tareas de diseño y desarrollo se ubicaron según las fechas reales de los
+commits y migraciones del repositorio; el cierre (APK, pruebas de aceptación y defensa) es estimado y se ajusta
+al calendario de la cátedra.</p>
+<style>
+#shot { font-size: 7.3pt; line-height: 1.15; background: white; padding: 6px 4px; }
+.g-head, .g-row { display: grid; grid-template-columns: 3.3in 1fr 0.8in; align-items: center; }
+.g-head .g-track { height: 18px; }
+.g-track { position: relative; height: 13px; border-left: 1px solid #d3e7e7; }
+.g-m { position: absolute; top: 2px; color: #5b7a80; font-weight: 600; transform: translateX(3px); }
+.g-row { border-bottom: 1px solid #eef5f5; }
+.g-name { padding: 2px 6px 2px 10px; }
+.g-date { color: #5b7a80; padding-left: 6px; font-size: 7pt; }
+.g-bar { position: absolute; top: 2px; height: 9px; border-radius: 3px; }
+.g-phase { font-weight: 700; color: #0a6a6e; padding: 5px 0 2px; border-bottom: 1px solid #d3e7e7; }
+.g-body { position: relative; }
+.g-lines .g-today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed #b4233a; }
+.g-lines { position: absolute; top: 0; bottom: 0; z-index: 2; left: 3.3in; right: 0.8in; pointer-events: none; }
+.g-lines div { position: absolute; top: 0; bottom: 0; border-left: 1px solid #f0f6f6; }
+.legend span { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin: 0 4px 0 12px; vertical-align: middle; }
+</style>
+<div id="shot" data-shot="gantt">
+ <div class="g-head"><div class="g-name"><b>MediQs — Planificación del Trabajo Final</b></div><div class="g-track"><div class="g-m" style="left:0.00%">Abr</div><div class="g-m" style="left:8.98%">May</div><div class="g-m" style="left:18.26%">Jun</div><div class="g-m" style="left:27.25%">Jul</div><div class="g-m" style="left:36.53%">Ago</div><div class="g-m" style="left:45.81%">Sep</div><div class="g-m" style="left:54.79%">Oct</div><div class="g-m" style="left:64.07%">Nov</div><div class="g-m" style="left:73.05%">Dic</div><div class="g-m" style="left:82.34%">Ene 27</div><div class="g-m" style="left:91.62%">Feb 27</div></div><div></div></div>
+ <div class="g-body">
+  <div class="g-lines"><div style="left:0.00%"></div><div style="left:8.98%"></div><div style="left:18.26%"></div><div style="left:27.25%"></div><div style="left:36.53%"></div><div style="left:45.81%"></div><div style="left:54.79%"></div><div style="left:64.07%"></div><div style="left:73.05%"></div><div style="left:82.34%"></div><div style="left:91.62%"></div><div class="g-today" style="left:78.74%"></div></div>
+  <div class="g-phase">Análisis</div><div class="g-row"><div class="g-name">Relevamiento y entrevista a jefa de quirófano</div><div class="g-track"><div class="g-bar" style="left:1.50%;width:5.39%;background:#2f8f6b"></div></div><div class="g-date">06/04 – 24/04</div></div><div class="g-row"><div class="g-name">Mapa de empatía, buyer persona y benchmarking</div><div class="g-track"><div class="g-bar" style="left:5.69%;width:5.39%;background:#2f8f6b"></div></div><div class="g-date">20/04 – 08/05</div></div><div class="g-row"><div class="g-name">Propuesta PL04 v1.0 (documento de alcance)</div><div class="g-track"><div class="g-bar" style="left:9.88%;width:2.69%;background:#2f8f6b"></div></div><div class="g-date">04/05 – 13/05</div></div><div class="g-phase">Diseño</div><div class="g-row"><div class="g-name">Modelo de datos, clases y arquitectura</div><div class="g-track"><div class="g-bar" style="left:12.87%;width:5.09%;background:#2f8f6b"></div></div><div class="g-date">14/05 – 31/05</div></div><div class="g-row"><div class="g-name">Prototipo de interfaz</div><div class="g-track"><div class="g-bar" style="left:16.17%;width:2.99%;background:#2f8f6b"></div></div><div class="g-date">25/05 – 04/06</div></div><div class="g-phase">Desarrollo núcleo</div><div class="g-row"><div class="g-name">Autenticación, usuarios, pacientes y cirugías</div><div class="g-track"><div class="g-bar" style="left:17.37%;width:4.79%;background:#2f8f6b"></div></div><div class="g-date">29/05 – 14/06</div></div><div class="g-row"><div class="g-name">Backend Express + PostgreSQL / Prisma</div><div class="g-track"><div class="g-bar" style="left:20.96%;width:1.80%;background:#2f8f6b"></div></div><div class="g-date">10/06 – 16/06</div></div><div class="g-row"><div class="g-name">Estados en tiempo real (Socket.IO) y pantalla de sala</div><div class="g-track"><div class="g-bar" style="left:22.75%;width:3.59%;background:#2f8f6b"></div></div><div class="g-date">16/06 – 28/06</div></div><div class="g-row"><div class="g-name">App móvil: base y tablero público</div><div class="g-track"><div class="g-bar" style="left:22.75%;width:4.19%;background:#2f8f6b"></div></div><div class="g-date">16/06 – 30/06</div></div><div class="g-phase">Cuidado del paciente</div><div class="g-row"><div class="g-name">Checklist, síntomas, postoperatorio y rol paciente</div><div class="g-track"><div class="g-bar" style="left:27.25%;width:8.38%;background:#2f8f6b"></div></div><div class="g-date">01/07 – 29/07</div></div><div class="g-row"><div class="g-name">Notificaciones push (FCM) y emails (Brevo)</div><div class="g-track"><div class="g-bar" style="left:31.44%;width:4.19%;background:#2f8f6b"></div></div><div class="g-date">15/07 – 29/07</div></div><div class="g-row"><div class="g-name">Auditoría técnica y rediseño del frontend</div><div class="g-track"><div class="g-bar" style="left:35.63%;width:6.29%;background:#2f8f6b"></div></div><div class="g-date">29/07 – 19/08</div></div><div class="g-phase">Documentación y ajustes</div><div class="g-row"><div class="g-name">Viabilidad, casos de uso, componentes y FODA</div><div class="g-track"><div class="g-bar" style="left:45.81%;width:4.19%;background:#2f8f6b"></div></div><div class="g-date">01/09 – 15/09</div></div><div class="g-row"><div class="g-name">Flujo de estados simplificado</div><div class="g-track"><div class="g-bar" style="left:45.81%;width:6.59%;background:#2f8f6b"></div></div><div class="g-date">01/09 – 23/09</div></div><div class="g-row"><div class="g-name">Recepción, mensajes y códigos de seguimiento</div><div class="g-track"><div class="g-bar" style="left:52.69%;width:5.69%;background:#2f8f6b"></div></div><div class="g-date">24/09 – 13/10</div></div><div class="g-row"><div class="g-name">Nombre MediQs y documentación del sistema</div><div class="g-track"><div class="g-bar" style="left:58.68%;width:8.38%;background:#2f8f6b"></div></div><div class="g-date">14/10 – 11/11</div></div><div class="g-row"><div class="g-name">App móvil: portal del paciente · PL04 v1.1</div><div class="g-track"><div class="g-bar" style="left:64.07%;width:4.79%;background:#2f8f6b"></div></div><div class="g-date">01/11 – 17/11</div></div><div class="g-phase">Cierre</div><div class="g-row"><div class="g-name">Correcciones PL04 v1.2 (alertas, sala, login, marco legal)</div><div class="g-track"><div class="g-bar" style="left:69.16%;width:9.58%;background:#2f8f6b"></div></div><div class="g-date">18/11 – 20/12</div></div><div class="g-row"><div class="g-name">Despliegue en Render</div><div class="g-track"><div class="g-bar" style="left:78.14%;width:1.20%;background:#3b9bd1"></div></div><div class="g-date">18/12 – 22/12</div></div><div class="g-row"><div class="g-name">APK Android (EAS Build)</div><div class="g-track"><div class="g-bar" style="left:79.34%;width:7.19%;background:#b9c3c6"></div></div><div class="g-date">22/12 – 15/01</div></div><div class="g-row"><div class="g-name">Pruebas de aceptación con casos de prueba</div><div class="g-track"><div class="g-bar" style="left:83.53%;width:7.19%;background:#b9c3c6"></div></div><div class="g-date">05/01 – 29/01</div></div><div class="g-row"><div class="g-name">Entrega final y defensa (estimado)</div><div class="g-track"><div class="g-bar" style="left:91.62%;width:7.49%;background:#b9c3c6"></div></div><div class="g-date">01/02 – 26/02</div></div>
+ </div>
+ <p class="legend small muted" style="margin-top:6px"><span style="background:#2f8f6b"></span>Completado<span style="background:#3b9bd1"></span>En curso<span style="background:#b9c3c6"></span>Pendiente<span style="background:none;border-left:1.5px dashed #b4233a;border-radius:0;width:0"></span> Hoy (20/12/2026)</p>
+</div>
+<h2 class="pb">Hitos</h2>
+<table class=""><thead><tr><th>Hito</th><th>Fecha</th><th>Evidencia</th></tr></thead><tbody><tr><td>Propuesta PL04 v1.0</td><td>13/05/2026</td><td>Documento «SSC PROYECTO»</td></tr><tr><td>Esquema inicial de base de datos</td><td>16/06/2026</td><td>Migración 20260616024457_init</td></tr><tr><td>Módulo de cuidado del paciente y notificaciones</td><td>29/07/2026</td><td>Migración 20260729120000_patient_care_and_notifications</td></tr><tr><td>Entrega de viabilidad, casos de uso, componentes y FODA</td><td>15/09/2026</td><td>Carpeta «Mediqus - Tesis»</td></tr><tr><td>Flujo de estados simplificado</td><td>23/09/2026</td><td>Migración 20260923120000_simplify_surgery_flow</td></tr><tr><td>Propuesta PL04 v1.1</td><td>17/11/2026</td><td>Devolución del profesor</td></tr><tr><td>Alertas clínicas validadas por el médico · PL04 v1.2</td><td>20/12/2026</td><td>Migración 20261220120000_clinical_alerts</td></tr><tr><td>Sistema desplegado en Render</td><td>Diciembre 2026</td><td>Web, API y base de datos en Render</td></tr></tbody></table></body></html>

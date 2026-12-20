@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Manual de usuario</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
+.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
+.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
+.brand span { color: #5b7a80; font-size: 8pt; }
+h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
+h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
+th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
+td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6fbfb; }
+table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.bg { background: #f6fcfc; padding: 10px; }
+figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
+.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #5b7a80; }
+.small { font-size: 8.4pt; }
+</style></head><body>
+<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+<h1>Manual de usuario</h1>
+<p>Cómo usar MediQs según tu rol: el personal del hospital trabaja en el panel web, el paciente sigue su cirugía
+desde el portal web o la app, y los familiares miran la pantalla de la sala de espera.</p>
+<h2>1. Acceso al sistema</h2>
+<ol><li>Abrí el sistema en el navegador (versión publicada en Render o, en desarrollo, http://localhost:3000).</li><li><b>Personal del hospital:</b> elegí «Personal del hospital» e ingresá tu email y contraseña. No hay registro público: las cuentas las crea el administrador.</li><li><b>Paciente:</b> elegí «Soy paciente» e ingresá el email que dejaste en la clínica y tu DNI (con o sin puntos). La primera vez se crea tu cuenta automáticamente.</li><li>Según tu rol, el sistema te lleva a Inicio (personal) o a Mi seguimiento (paciente). Para salir, abrí el menú de tu avatar y elegí cerrar sesión.</li></ol>
+<div class="note">Se permiten hasta 10 intentos de inicio de sesión cada 15 minutos. La sesión dura 7 días.</div>
+<h3>Usuarios de prueba (sólo demo)</h3>
+<table class=""><thead><tr><th>Rol</th><th>Email</th><th>Contraseña / DNI</th></tr></thead><tbody><tr><td>Administrador</td><td>admin@mediqs.local</td><td>Admin123!</td></tr><tr><td>Jefe/a de quirófano</td><td>jefe@mediqs.local</td><td>Jefe123!</td></tr><tr><td>Médico/a</td><td>medico@mediqs.local</td><td>Medico123!</td></tr><tr><td>Enfermero/a</td><td>enfermero@mediqs.local</td><td>Enfermero123!</td></tr><tr><td>Recepcionista</td><td>recepcion@mediqs.local</td><td>Recepcion123!</td></tr><tr><td>Administrativo/a</td><td>administrativo@mediqs.local</td><td>Administrativo123!</td></tr><tr><td>Paciente (Juan Pérez)</td><td>paciente@mediqs.local</td><td>DNI 30111222 (o contraseña Paciente123!)</td></tr></tbody></table>
+<h2>2. Qué puede hacer cada rol</h2>
+<table class=""><thead><tr><th>Acción</th><th>Admin</th><th>Jefe</th><th>Médico</th><th>Enferm.</th><th>Recep.</th><th>Adm.</th><th>Paciente</th></tr></thead><tbody><tr><td>Ver panel (Inicio, Cirugías, Pacientes, Agenda)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>Alta y edición de pacientes</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>Programar turnos, cirugías y quirófanos</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>Cambiar el estado de una cirugía</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Ver historia clínica y alertas, marcar checklist</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>Cargar controles postoperatorios</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td><b>Validar alertas de complicaciones</b></td><td>—</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Enviar mensajes al paciente</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Responder consultas del paciente</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>Gestionar usuarios y roles</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Portal propio (Mi seguimiento, app)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table>
+<h2>3. Inicio, pacientes y cirugías</h2>
+<p><b>Inicio:</b> cirugías de hoy, quirófanos ocupados y demoras, con el estado de cada quirófano. Se actualiza en tiempo real.</p>
+<p><b>Pacientes:</b> «Nuevo paciente» con nombre, apellido y DNI (obligatorios) y datos de contacto. Cargá el email: es el que el paciente usa para ingresar y a donde le llegan los avisos. La baja es lógica: la historia se conserva.</p>
+<p><b>Cirugías:</b> «Programar cirugía» con paciente, procedimiento, fecha, quirófano, cirujano y prioridad. El sistema genera el <b>código de seguimiento</b> (ej. CAT-01) que se imprime y se entrega al familiar. Para avanzar de etapa el checklist debe estar completo; al pasar a «Esperando en sala» hay que indicar el número de sala.</p>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/estados.png" style="width:85%"><figcaption>Figura 1. Etapas válidas de una cirugía.</figcaption></figure>
+<h2>4. Alertas clínicas</h2>
+<p>Cuando el paciente reporta dolor de 8 o más, fiebre o sangrado, o un control queda «con complicaciones», aparece una alerta en <b>Alertas</b> y en la pestaña Alertas de la historia clínica.</p>
+<ol><li>Si sos médico, abrí la alerta pendiente y revisá el paciente y la cirugía.</li><li>Escribí una observación (obligatoria) con lo que decidiste.</li><li>Tocá <b>Confirmar (requiere intervención)</b> o <b>Descartar</b>. Queda registrado tu nombre y la hora.</li><li>El resto del personal clínico ve la alerta y su resultado, pero no puede validarla.</li></ol>
+<h2>5. Agenda, notificaciones, consultas y usuarios</h2>
+<p><b>Agenda:</b> turnos por semana o en lista (consulta, prequirúrgica, control, estudio) y su estado.
+<b>Notificaciones:</b> auditoría de emails enviados, fallidos u omitidos. <b>Consultas:</b> recepción responde lo que el paciente envía desde la app (urgente 24 h, normal 48 h). <b>Usuarios:</b> el administrador crea cuentas, asigna roles, desactiva o resetea contraseñas.</p>
+<h2>6. Portal del paciente (web y app)</h2>
+<ul><li><b>Tu cirugía:</b> etapa actual, número de sala y checklist preoperatorio (podés marcar «Lo hice» en la app).</li><li><b>¿Cómo te sentís hoy?:</b> marcá síntomas, nivel de dolor 0–10 y observaciones. Si reportás dolor fuerte, fiebre o sangrado, tu médico recibe una alerta.</li><li><b>Indicaciones y mensajes:</b> controles de tu equipo y mensajes de tu médico; podés enviar consultas a recepción.</li><li>Recibís notificaciones push y emails con recordatorios 48 h y 24 h antes y en cada cambio de etapa.</li></ul>
+<h2>7. Pantalla de la sala de espera</h2>
+<p>Pensada para un televisor (<i>/board</i>, sin iniciar sesión) y disponible en la app sin sesión. Muestra las cirugías del día en curso con el <b>código de seguimiento</b>, el lugar (quirófano o «Sala N») y la etapa: En espera de ingreso, Cirugía en curso o En recuperación. <b>No muestra nombre, apellido, DNI ni procedimiento.</b> El familiar busca el código impreso en su comprobante. Se actualiza al instante y cada 30 segundos.</p>
+<h2>8. Problemas frecuentes</h2>
+<table class=""><thead><tr><th>Mensaje o situación</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«No se puede avanzar: falta completar el checklist…»</td><td>Marcá los ítems pendientes que indica el mensaje.</td></tr><tr><td>«Transición inválida…»</td><td>Seguí el orden: quirófano → sala → postoperatorio → alta.</td></tr><tr><td>«Email o DNI incorrectos» (paciente)</td><td>Verificá que el email sea el cargado en la ficha; si no, pedí a recepción que lo corrija.</td></tr><tr><td>«Demasiados intentos…»</td><td>Esperá 15 minutos.</td></tr><tr><td>No puedo validar una alerta</td><td>Sólo el rol médico puede validarlas.</td></tr><tr><td>No veo una sección del menú</td><td>Tu rol no tiene ese permiso; pedíselo al administrador.</td></tr></tbody></table>
+</body></html>

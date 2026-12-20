@@ -218,7 +218,7 @@ export default function SurgeryDetail() {
               {surgery.notes && <Detail label="Notas" value={surgery.notes} />}
             </dl>
             <p className="mt-8 text-sm text-slate-500">
-              La pantalla de sala de espera muestra el código, el nombre abreviado (ej. "Mateo R."), los horarios y el estado.
+              La pantalla de sala de espera muestra sólo el código de seguimiento, la ubicación y el estado (nunca el nombre del paciente).
               {canSeeClinical && (
                 <>
                   {" "}

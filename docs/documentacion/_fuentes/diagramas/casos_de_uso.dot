@@ -1,0 +1,45 @@
+digraph CU {
+  rankdir=LR; nodesep=0.2; ranksep=0.9; bgcolor="white"; pad=0.3;
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [color="#5b7a80", arrowhead=none, penwidth=0.9];
+  node [shape=box, style="filled", fillcolor="#16323a", fontcolor="white", color="#16323a", width=1.7, height=0.45];
+  personal [label="Personal del\nhospital", fillcolor="#0a6a6e", color="#0a6a6e"];
+  admin [label="Administrador"]; adm [label="Administrativo"]; recep [label="Recepcionista"];
+  jefe [label="Jefe de quirófano"]; enfermero [label="Enfermero"]; medico [label="Médico"];
+  paciente [label="Paciente"]; familiar [label="Familiar"];
+  subgraph cluster_sys {
+    label="MediQs — Seguimiento de Cirugías"; fontname="DejaVu Sans"; fontsize=13; fontcolor="#0a6a6e";
+    style="rounded"; color="#0a6a6e"; penwidth=1.2; bgcolor="#f7fbfb";
+    node [shape=ellipse, style="filled", fillcolor="#e9f3f4", color="#0a6a6e", fontcolor="#16323a", width=3.1, height=0.42];
+    cu01 [label="CU-01 Iniciar sesión"];
+    cu08 [label="CU-08 Ver seguimiento en tiempo real"];
+    cu05 [label="CU-05 Gestionar usuarios y roles"];
+    cu02 [label="CU-02 Gestionar pacientes"];
+    cu03 [label="CU-03 Programar cirugías"];
+    cu04 [label="CU-04 Gestionar turnos y quirófanos"];
+    cu13 [label="CU-13 Responder consultas del paciente"];
+    cu06 [label="CU-06 Actualizar estado de cirugía"];
+    cu07 [label="CU-07 Completar checklist preoperatorio"];
+    cu10 [label="CU-10 Cargar control postoperatorio"];
+    cu09 [label="CU-09 Consultar historia clínica"];
+    cu11 [label="CU-11 Validar alertas de complicaciones"];
+    cu12 [label="CU-12 Enviar mensajes al paciente"];
+    cu15 [label="CU-15 Consultar mi seguimiento y\nrecibir notificaciones"];
+    cu16 [label="CU-16 Registrar síntomas postoperatorios"];
+    cu17 [label="CU-17 Enviar consulta a recepción"];
+    cu14 [label="CU-14 Ver pantalla de sala (código)"];
+  }
+  // Generalización (la flecha hueca apunta al actor general)
+  edge [dir=back, arrowtail=onormal, color="#0a6a6e"];
+  personal -> {admin adm recep jefe enfermero medico};
+  edge [dir=forward, arrowhead=none, arrowtail=none, color="#5b7a80"];
+  personal -> {cu01 cu08} [constraint=false];
+  admin -> {cu05 cu02 cu03 cu04};
+  adm -> {cu02 cu03 cu04 cu13};
+  recep -> {cu02 cu13};
+  jefe -> {cu03 cu04 cu06 cu07 cu10};
+  enfermero -> {cu06 cu07 cu10};
+  medico -> {cu07 cu09 cu10 cu11 cu12};
+  cu01 -> paciente; cu15 -> paciente; cu16 -> paciente; cu17 -> paciente;
+  cu14 -> familiar;
+}

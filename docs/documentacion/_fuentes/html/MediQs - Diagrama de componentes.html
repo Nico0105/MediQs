@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Diagrama de componentes</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
+.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
+.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
+.brand span { color: #5b7a80; font-size: 8pt; }
+h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
+h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
+th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
+td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6fbfb; }
+table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.bg { background: #f6fcfc; padding: 10px; }
+figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
+.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #5b7a80; }
+.small { font-size: 8.4pt; }
+</style></head><body>
+<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+
+<h1>Diagrama de componentes</h1>
+<p>Componentes principales del frontend web, de la app móvil y del backend, y sus interfaces de comunicación.
+El frontend expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
+Notificaciones, Usuarios, Mi seguimiento y Sala de espera), un contenedor de navegación con rutas protegidas
+por permiso y un cliente de API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
+misma API REST. El backend agrupa las rutas por recurso, un middleware de autenticación, permisos y manejo de
+errores, y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y recordatorios),
+que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (push) y Brevo (emails).</p>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/componentes.png" style="width:88%"><figcaption>Figura 1. Diagrama de componentes.</figcaption></figure>
+<h2>Interfaces</h2>
+<table class=""><thead><tr><th>Interfaz</th><th>Origen → destino</th><th>Uso</th></tr></thead><tbody><tr><td>REST /api (JSON + JWT)</td><td>Web y app → Backend</td><td>Operaciones de negocio, autenticación y portal del paciente (/api/me).</td></tr><tr><td>WebSocket (Socket.IO)</td><td>Backend → Web</td><td>Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales.</td></tr><tr><td>REST pública /api/public/board</td><td>Pantalla de sala y app → Backend</td><td>Cirugías del día con código de seguimiento, ubicación y etapa (sin login).</td></tr><tr><td>Prisma / SQL</td><td>Backend → PostgreSQL</td><td>Persistencia con migraciones versionadas.</td></tr><tr><td>HTTPS FCM</td><td>Backend → Firebase</td><td>Notificaciones push al paciente (web y móvil).</td></tr><tr><td>HTTPS Brevo</td><td>Backend → Brevo</td><td>Emails transaccionales con auditoría en EmailLog.</td></tr></tbody></table>
+</body></html>

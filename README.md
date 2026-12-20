@@ -219,7 +219,6 @@ Detalle en [`docs/documentacion/MediQs - Marco legal.pdf`](docs/documentacion/).
 ## Documentación adicional
 - [`docs/documentacion/`](docs/documentacion/) — documentación académica en PDF (propuesta PL04, viabilidad, casos de uso, RF/RNF, DER, clases, componentes, Gantt, FODA, mapa de empatía, marco legal) y diagramas como archivos sueltos.
 - [`docs/NOTIFICACIONES.md`](docs/NOTIFICACIONES.md) — flujo completo de Socket.IO + FCM + Brevo y su configuración.
-- [`docs/ACTUALIZACION_ALCANCE.md`](docs/ACTUALIZACION_ALCANCE.md) — anexo con los cambios a reflejar en el documento de alcance (tecnologías, casos de uso, modelo de datos).
 - [`docs/AUDITORIA.md`](docs/AUDITORIA.md) — informe de auditoría técnica de la primera etapa.
 
 ## Próximos pasos sugeridos

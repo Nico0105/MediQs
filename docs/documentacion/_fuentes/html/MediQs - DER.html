@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - DER</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
+.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
+.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
+.brand span { color: #5b7a80; font-size: 8pt; }
+h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
+h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
+th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
+td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6fbfb; }
+table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.bg { background: #f6fcfc; padding: 10px; }
+figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
+.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #5b7a80; }
+.small { font-size: 8.4pt; }
+@page { size: Letter landscape; margin: 0.6in 0.7in; }</style></head><body>
+<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+<h1>DER — Diagrama entidad-relación</h1>
+<p>Modelo de datos de MediQs sobre PostgreSQL, generado a partir del esquema de Prisma
+(<code>backend/prisma/schema.prisma</code>), que es la fuente de verdad. PK: clave primaria; FK: clave foránea;
+UQ: valor único. La pata de gallo indica el lado «muchos»; el círculo indica que la relación es opcional.</p>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/der.png" style="width:100%"><figcaption>Figura 1. Diagrama entidad-relación de MediQs.</figcaption></figure>
+<h2>Diccionario de entidades</h2>
+<table class="ids"><thead><tr><th>Entidad</th><th>Descripción</th></tr></thead><tbody><tr><td>User</td><td>Cuenta de acceso (personal o paciente). Email único, contraseña con hash, estado activo.</td></tr><tr><td>UserRole</td><td>Roles de cada usuario (un usuario puede tener varios). Enum AppRole.</td></tr><tr><td>Patient</td><td>Ficha del paciente. DNI único, baja lógica (deletedAt) y vínculo opcional a su cuenta (userId).</td></tr><tr><td>OperatingRoom</td><td>Quirófanos (código, nombre, piso, activo).</td></tr><tr><td>Surgery</td><td>Cirugía con código de seguimiento público (publicCode), estado, horarios, quirófano y sala de espera.</td></tr><tr><td>SurgeryStatusHistory</td><td>Historial de cambios de estado: quién, cuándo y nota.</td></tr><tr><td>SurgeryCodeCounter</td><td>Último número usado por prefijo para generar códigos correlativos (CAT-01, CAT-02…).</td></tr><tr><td>Appointment</td><td>Turnos (consulta, prequirúrgica, control, estudio) y su estado.</td></tr><tr><td>ChecklistTemplate</td><td>Plantilla configurable del checklist preoperatorio.</td></tr><tr><td>SurgeryChecklistItem</td><td>Ítem del checklist de una cirugía: verificación del personal y marca propia del paciente.</td></tr><tr><td>SymptomReport</td><td>Reporte de síntomas del paciente (lista de síntomas, dolor 0–10, observaciones).</td></tr><tr><td>PostopRecord</td><td>Control postoperatorio del equipo (estado, evolución, medicación, cumplimiento).</td></tr><tr><td>ClinicalAlert</td><td>Alerta de posible complicación generada por un síntoma o control; estado pendiente / confirmada / descartada y médico que la validó.</td></tr><tr><td>PatientMessage</td><td>Mensaje del médico al paciente y resultado del envío por email.</td></tr><tr><td>PatientInquiry</td><td>Consulta del paciente a recepción, urgencia, vencimiento y respuesta.</td></tr><tr><td>FcmToken</td><td>Tokens de dispositivos para notificaciones push.</td></tr><tr><td>EmailLog</td><td>Auditoría de emails enviados, fallidos u omitidos.</td></tr></tbody></table></body></html>
