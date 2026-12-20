@@ -32,7 +32,7 @@ La matriz completa de permisos está en `backend/src/middleware/auth.ts`
 
 ## Datos de demostración
 
-Al iniciar, el servidor carga 11 pacientes de prueba con 14 cirugías de
+Al iniciar, el servidor carga 11 pacientes de prueba con 13 cirugías de
 **oftalmología** repartidas en todas las etapas. Todas tienen fecha desde el
 **21/12/2026** en adelante (el día de la presentación; si se reinician después,
 el día base pasa a ser el día del reinicio).
