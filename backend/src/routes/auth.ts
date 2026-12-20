@@ -10,7 +10,7 @@
 // ======================================================
 import { Router } from "express";
 import { z } from "zod";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { prisma } from "../lib/prisma.js";
 import { randomBytes } from "crypto";
 import { signToken, comparePassword, hashPassword } from "../lib/auth.js";
@@ -28,6 +28,14 @@ const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
   skipSuccessfulRequests: true,
+  // En Render hay Cloudflare adelante: CF-Connecting-IP trae la IP real del
+  // usuario (Cloudflare la pisa, no se puede falsificar). Sin ese encabezado
+  // (desarrollo local) se usa la IP de la conexión.
+  keyGenerator: (req) => {
+    const cf = req.headers["cf-connecting-ip"];
+    const ip = (typeof cf === "string" && cf) || req.ip || "desconocida";
+    return ipKeyGenerator(ip);
+  },
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: "Demasiados intentos de inicio de sesión. Probá de nuevo en unos minutos." },
