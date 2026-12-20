@@ -12,6 +12,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { createServer } from "http";
+import { existsSync } from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import { Server as SocketServer } from "socket.io";
 
 import { env } from "./config/env.js";
@@ -47,7 +50,21 @@ const io = new SocketServer(httpServer, {
 setIo(io);
 
 // --- Middlewares globales ---------------------------------------
-app.use(helmet());
+// CSP ajustada para la web servida desde este mismo backend: fuentes de
+// Google Fonts, WebSocket (Socket.IO) y APIs de Firebase para push web.
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      "default-src": ["'self'"],
+      "script-src": ["'self'", "https://www.gstatic.com"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "https://fonts.gstatic.com", "data:"],
+      "img-src": ["'self'", "data:", "blob:"],
+      "connect-src": ["'self'", "wss:", "ws:", "https://*.googleapis.com", "https://www.gstatic.com"],
+      "worker-src": ["'self'", "blob:"],
+    },
+  },
+}));
 app.use(cors({ origin: env.corsOrigins }));
 app.use(express.json({ limit: "1mb" }));
 
@@ -78,6 +95,19 @@ app.use("/api/email-logs", emailLogRoutes);
 
 /** 404 explícito para rutas de API inexistentes. */
 app.use("/api", (_req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
+
+// --- Frontend web (despliegue en un único servicio) --------------
+// Si existe el build de la web (frontend/dist), el backend lo sirve
+// en el mismo origen: así en Render hay un solo servicio y no hace
+// falta CORS. Cualquier ruta que no sea de la API devuelve index.html
+// (SPA con React Router).
+const webDist = process.env.WEB_DIST
+  ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../frontend/dist");
+if (existsSync(path.join(webDist, "index.html"))) {
+  app.use(express.static(webDist, { index: false, maxAge: "1h" }));
+  app.get("*", (_req, res) => res.sendFile(path.join(webDist, "index.html")));
+  console.log(`[web] Sirviendo el frontend desde ${webDist}`);
+}
 
 // El manejador de errores SIEMPRE se registra al final.
 app.use(errorHandler);

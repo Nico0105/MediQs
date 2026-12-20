@@ -12,6 +12,8 @@
 // ======================================================
 import { io, type Socket } from "socket.io-client";
 
+// En producción (Render) la web la sirve el mismo backend: VITE_API_URL=""
+// → URLs relativas al mismo origen. En desarrollo apunta al backend local.
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
 const TOKEN_KEY = "mediqs_token";
 
@@ -142,7 +144,7 @@ let socketInstance: Socket | null = null;
 
 export function getSocket(): Socket {
   if (!socketInstance) {
-    socketInstance = io(API_URL, { transports: ["websocket", "polling"] });
+    socketInstance = io(API_URL || window.location.origin, { transports: ["websocket", "polling"] });
   }
   return socketInstance;
 }
