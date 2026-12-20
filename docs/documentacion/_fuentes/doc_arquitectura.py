@@ -25,9 +25,9 @@ cambio a la rama del repositorio en GitHub, Render compila la aplicación web y 
 migraciones de la base y vuelve a publicar el sistema.</p>
 {fig("arquitectura.png","Figura 1. Arquitectura y despliegue de MediQs.")}
 {table(["Nodo","Tecnología","Responsabilidad"],[
- ("Navegador (personal y paciente)","React 18 + Vite + Tailwind CSS","Panel de gestión por rol y portal «Mi seguimiento» del paciente."),
+ ("Navegador del personal","React 18 + Vite + Tailwind CSS","Panel de gestión por rol. El paciente no usa la web."),
  ("Televisor de la sala de espera","Navegador en pantalla completa (/board)","Muestra código de seguimiento, ubicación y etapa. Sin inicio de sesión ni datos personales."),
- ("Celular","App React Native + Expo","Tablero público para familiares y portal del paciente con notificaciones push."),
+ ("Celular","App React Native + Expo","Tablero público para familiares y acceso del paciente (único canal para el paciente) con notificaciones push."),
  ("Web service «mediqs»","Node.js 22 + Express + TypeScript + Socket.IO","API REST, tiempo real, tareas programadas y publicación de la web."),
  ("Base «mediqs-db»","PostgreSQL administrado (Prisma ORM)","Persistencia de todos los datos, con migraciones versionadas."),
  ("Firebase Cloud Messaging","Servicio de Google","Entrega de notificaciones push a la web y a la app."),
@@ -74,9 +74,9 @@ migraciones de la base y vuelve a publicar el sistema.</p>
 ])}
 <h3>5.3 Ingreso del paciente</h3>
 {ol([
- "El paciente elige «Soy paciente» en la web o abre la app e ingresa su email y su DNI (<code>POST /api/auth/patient-login</code>).",
+ "El paciente abre la app e ingresa su email y su DNI (<code>POST /api/auth/patient-login</code>). La web no ofrece acceso de paciente.",
  "El servidor busca la ficha con ese email y DNI; en el primer ingreso crea la cuenta con rol paciente y la vincula a la ficha.",
- "Devuelve un JWT; la web lo guarda en el navegador y la app en el almacenamiento seguro del dispositivo (SecureStore).",
+ "Devuelve un JWT que la app guarda en el almacenamiento seguro del dispositivo (SecureStore).",
  "El paciente sólo puede consultar su propia información (rutas <code>/api/me</code>).",
 ])}
 

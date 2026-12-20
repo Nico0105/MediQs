@@ -41,7 +41,6 @@ VITE_API_URL=http://localhost:4000
 | `/appointments`          | Staff           | Turnos                                               |
 | `/emails`                | Roles ABM       | Auditoría de emails enviados (Brevo)                |
 | `/users`                 | Admin           | Gestión de usuarios y vínculo cuenta ↔ paciente      |
-| `/my-care`               | Rol paciente    | Portal del paciente: cirugías, checklist, síntomas   |
 | `/board`                 | Público         | Pantalla fullscreen para familiares                  |
 
 ## Flujo de uso
@@ -101,7 +100,6 @@ frontend/
         ├── Appointments.tsx       # Agenda y calendario semanal
         ├── EmailLogs.tsx          # Centro de notificaciones
         ├── Users.tsx              # Usuarios, roles y permisos
-        ├── MyCare.tsx             # Portal del paciente
         └── Board.tsx              # Pantalla pública de sala de espera
 ```
 

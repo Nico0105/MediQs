@@ -39,8 +39,8 @@ del actor <i>Personal del hospital</i>. El detalle completo de actores por caso 
  ("ID","CU-01"),
  ("Actores","Personal del hospital, Paciente"),
  ("Precondiciones","Personal: cuenta creada por el Administrador y activa. Paciente: ficha cargada con email y DNI."),
- ("Flujo principal","1. El usuario abre <i>/auth</i> (web) o la pestaña Ingresar (app).<br>2. Personal: ingresa email y contraseña. Paciente: elige «Soy paciente» e ingresa el email de su ficha y su DNI (con o sin puntos).<br>3. El sistema valida las credenciales (contraseña con bcrypt, o email + DNI contra la ficha).<br>4. Si el paciente no tenía cuenta, se le crea una con rol paciente vinculada a su ficha.<br>5. Se emite un JWT de 7 días y se redirige al inicio según el rol."),
- ("Flujos alternativos","3a. Credenciales incorrectas: mensaje genérico «Email o DNI incorrectos» / «Credenciales inválidas».<br>3b. Más de 10 intentos en 15 minutos: se bloquea temporalmente (429).<br>3c. Cuenta desactivada: se rechaza el ingreso."),
+ ("Flujo principal","1. Personal: abre <i>/auth</i> en la web. Paciente: abre la pestaña Ingresar de la app (la web no tiene acceso de paciente).<br>2. Personal: ingresa email y contraseña. Paciente: ingresa el email de su ficha y su DNI (con o sin puntos).<br>3. El sistema valida las credenciales (contraseña con bcrypt, o email + DNI contra la ficha).<br>4. Si el paciente no tenía cuenta, se le crea una con rol paciente vinculada a su ficha.<br>5. Se emite un JWT de 7 días y se redirige al inicio según el rol."),
+ ("Flujos alternativos","3a. Credenciales incorrectas: mensaje genérico «Email o DNI incorrectos» / «Credenciales inválidas».<br>3b. Más de 10 intentos en 15 minutos: se bloquea temporalmente (429).<br>3c. Cuenta desactivada: se rechaza el ingreso.<br>3d. Un usuario paciente intenta entrar a la web: se rechaza y se le indica que use la app."),
  ("Postcondiciones","El usuario queda autenticado y sólo ve las secciones permitidas por su rol."),
 ])}
 
@@ -81,7 +81,7 @@ body = f"""
 <h1>Diagrama de componentes</h1>
 <p>Componentes principales de la aplicación web, de la app móvil y del servidor, y sus interfaces de comunicación.
 La aplicación web expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
-Notificaciones, Usuarios, Mi seguimiento y Sala de espera), un contenedor de navegación con rutas protegidas
+Notificaciones, Usuarios y Sala de espera), un contenedor de navegación con rutas protegidas
 por permiso y un cliente de la API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
 misma API REST. El servidor agrupa las rutas por recurso, una capa de seguridad (autenticación, permisos por rol y
 manejo de errores) y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y
@@ -91,7 +91,7 @@ push) y Brevo (envío de emails). En Render, el mismo servidor publica también 
 {fig("componentes.png","Figura 1. Diagrama de componentes.", width="88%")}
 <h2>Interfaces</h2>
 {table(["Interfaz","Origen → destino","Uso"],[
- ("REST /api (JSON + JWT)","Web y app → Servidor","Operaciones de negocio, autenticación y portal del paciente (/api/me)."),
+ ("REST /api (JSON + JWT)","Web y app → Servidor","Operaciones de negocio, autenticación y datos del paciente para la app (/api/me)."),
  ("WebSocket (Socket.IO)","Servidor → Web","Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales."),
  ("REST pública /api/public/board","Pantalla de sala y app → Servidor","Cirugías del día con código de seguimiento, ubicación y etapa (sin login)."),
  ("Prisma / SQL","Servidor → PostgreSQL","Persistencia con migraciones versionadas."),

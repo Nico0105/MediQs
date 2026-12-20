@@ -18,6 +18,7 @@ import {
   type ReactNode,
 } from "react";
 import { auth, UNAUTHORIZED_EVENT, type User } from "./api-client";
+import { can } from "./permissions";
 import { registerWebPush } from "./push";
 
 interface AuthCtx {
@@ -26,8 +27,6 @@ interface AuthCtx {
   /** true mientras se restaura la sesión inicial (evita parpadeos de login). */
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  /** Login del paciente con email + DNI. */
-  patientLogin: (email: string, documentId: string) => Promise<void>;
   signOut: () => void;
 }
 
@@ -42,7 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     auth
       .me()
-      .then(setUser)
+      // La web es sólo para el personal: una sesión de paciente se descarta.
+      .then((u) => {
+        if (u && !can(u.roles, "panel:ver")) { auth.signOut(); return setUser(null); }
+        setUser(u);
+      })
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
@@ -62,12 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const logged = await auth.login(email, password);
-    setUser(logged);
-    void registerWebPush();
-  }, []);
-
-  const patientLogin = useCallback(async (email: string, documentId: string) => {
-    const logged = await auth.patientLogin(email, documentId);
+    if (!can(logged.roles, "panel:ver")) {
+      auth.signOut();
+      throw new Error("Los pacientes ingresan desde la app MediQs con su email y DNI.");
+    }
     setUser(logged);
     void registerWebPush();
   }, []);
@@ -80,8 +81,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // useMemo evita recrear el objeto en cada render y re-renderizar
   // innecesariamente a todos los consumidores del contexto.
   const value = useMemo<AuthCtx>(
-    () => ({ user, loading, login, patientLogin, signOut }),
-    [user, loading, login, patientLogin, signOut],
+    () => ({ user, loading, login, signOut }),
+    [user, loading, login, signOut],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

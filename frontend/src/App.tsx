@@ -4,7 +4,7 @@
 //   - /auth  → login (pública)
 //   - /board → pantalla para familiares (pública, sin cuenta)
 //   - panel interno (staff)   → protegido por sesión + permiso
-//   - /my-care (rol paciente) → portal de autogestión
+// El paciente no usa la web: ingresa sólo desde la app móvil.
 // ======================================================
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -26,10 +26,9 @@ const Appointments = lazy(() => import("./pages/Appointments"));
 const Users = lazy(() => import("./pages/Users"));
 const EmailLogs = lazy(() => import("./pages/EmailLogs"));
 const Alerts = lazy(() => import("./pages/Alerts"));
-const MyCare = lazy(() => import("./pages/MyCare"));
 const Board = lazy(() => import("./pages/Board"));
 
-/** Redirige la raíz según el rol: paciente → portal, staff → dashboard. */
+/** Redirige la raíz a la pantalla de inicio del personal. */
 function HomeRedirect() {
   const { user } = useAuth();
   return <Navigate to={homePathFor(user?.roles)} replace />;
@@ -63,9 +62,6 @@ export default function App() {
           <Route path="/users" element={<RoleRoute permission="usuarios:gestionar"><Users /></RoleRoute>} />
           <Route path="/alerts" element={<RoleRoute permission="clinica:ver"><Alerts /></RoleRoute>} />
           <Route path="/emails" element={<RoleRoute permission="emails:ver"><EmailLogs /></RoleRoute>} />
-
-          {/* Portal del paciente */}
-          <Route path="/my-care" element={<RoleRoute permission="portal:paciente"><MyCare /></RoleRoute>} />
         </Route>
 
         {/* Cualquier ruta desconocida vuelve al inicio */}

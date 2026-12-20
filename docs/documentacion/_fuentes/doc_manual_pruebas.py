@@ -3,12 +3,12 @@ from comun import *
 # ===================================================== Manual de usuario
 body = f"""<h1>Manual de usuario</h1>
 <p>Cómo usar MediQs según tu rol: el personal del hospital trabaja en el panel web, el paciente sigue su cirugía
-desde el portal web o la app, y los familiares miran la pantalla de la sala de espera.</p>
+desde la app móvil, y los familiares miran la pantalla de la sala de espera.</p>
 <h2>1. Acceso al sistema</h2>
 {ol(["Abrí el sistema en el navegador: versión publicada en Render (https://mediqs-s71i.onrender.com) o, en desarrollo, http://localhost:3000.",
- "<b>Personal del hospital:</b> elegí «Personal del hospital» e ingresá tu email y contraseña. No hay registro público: las cuentas las crea el administrador.",
- "<b>Paciente:</b> elegí «Soy paciente» e ingresá el email que dejaste en la clínica y tu DNI (con o sin puntos). La primera vez se crea tu cuenta automáticamente.",
- "Según tu rol, el sistema te lleva a Inicio (personal) o a Mi seguimiento (paciente). Para salir, abrí el menú de tu avatar y elegí cerrar sesión."])}
+ "<b>Personal del hospital:</b> ingresá tu email y contraseña. No hay registro público: las cuentas las crea el administrador.",
+ "<b>Paciente:</b> no usa la web. Ingresa desde la app móvil con el email que dejó en la clínica y su DNI (ver punto 6).",
+ "El sistema te lleva a Inicio con las secciones de tu rol. Para salir, abrí el menú de tu avatar y elegí cerrar sesión."])}
 <div class="note">Se permiten hasta 10 intentos de inicio de sesión cada 15 minutos. La sesión dura 7 días.</div>
 <h3>Usuarios de prueba (sólo demo)</h3>
 {table(["Rol","Email","Contraseña / DNI"],[
@@ -28,7 +28,7 @@ desde el portal web o la app, y los familiares miran la pantalla de la sala de e
  ("Enviar mensajes al paciente","✓","—","✓","—","—","—","—"),
  ("Responder consultas del paciente","✓","—","—","—","✓","✓","—"),
  ("Gestionar usuarios y roles","✓","—","—","—","—","—","—"),
- ("Portal propio (Mi seguimiento, app)","—","—","—","—","—","—","✓")])}
+ ("Seguimiento propio (sólo en la app)","—","—","—","—","—","—","✓")])}
 <h2>3. Inicio, pacientes y cirugías</h2>
 <p><b>Inicio:</b> cirugías de hoy, quirófanos ocupados y demoras, con el estado de cada quirófano. Se actualiza en tiempo real.</p>
 <p><b>Pacientes:</b> «Nuevo paciente» con nombre, apellido y DNI (obligatorios) y datos de contacto. Cargá el email: es el que el paciente usa para ingresar y a donde le llegan los avisos. La baja es lógica: la historia se conserva.</p>
@@ -40,8 +40,9 @@ desde el portal web o la app, y los familiares miran la pantalla de la sala de e
 <h2>5. Agenda, notificaciones, consultas y usuarios</h2>
 <p><b>Agenda:</b> turnos por semana o en lista (consulta, prequirúrgica, control, estudio) y su estado.
 <b>Notificaciones:</b> auditoría de emails enviados, fallidos u omitidos. <b>Consultas:</b> recepción responde lo que el paciente envía desde la app (urgente 24 h, normal 48 h). <b>Usuarios:</b> el administrador crea cuentas, asigna roles, desactiva o resetea contraseñas.</p>
-<h2>6. Portal del paciente (web y app)</h2>
-{ul(["<b>Tu cirugía:</b> etapa actual, número de sala y checklist preoperatorio (podés marcar «Lo hice» en la app).",
+<h2>6. App del paciente</h2>
+{ul(["<b>Ingreso:</b> en la pestaña Ingresar, el email que dejaste en la clínica y tu DNI (con o sin puntos). La primera vez se crea tu cuenta automáticamente.",
+ "<b>Tu cirugía:</b> etapa actual, número de sala y checklist preoperatorio (podés marcar «Lo hice» en la app).",
  "<b>¿Cómo te sentís hoy?:</b> marcá síntomas, nivel de dolor 0–10 y observaciones. Si reportás dolor fuerte, fiebre o sangrado, tu médico recibe una alerta.",
  "<b>Indicaciones y mensajes:</b> controles de tu equipo y mensajes de tu médico; podés enviar consultas a recepción.",
  "Recibís notificaciones push y emails con recordatorios 48 h y 24 h antes y en cada cambio de etapa."])}
@@ -62,9 +63,9 @@ write("MediQs - Manual de usuario", ficha("MediQs - Manual de usuario", body))
 cp = [
  ("CP-01","Ingresar con admin@mediqs.local / Admin123!.","Ingresa y ve Inicio con el menú completo.","W01"),
  ("CP-02","Ingresar con contraseña incorrecta.","«Credenciales inválidas»; no ingresa.","W01"),
- ("CP-03","«Soy paciente» con paciente@mediqs.local y DNI 30.111.222.","Ingresa a Mi seguimiento.","W02"),
- ("CP-04","«Soy paciente» con DNI equivocado.","«Email o DNI incorrectos» (401).","W02"),
- ("CP-05","Paciente nuevo (sin cuenta) ingresa con email + DNI.","Se crea la cuenta con rol paciente vinculada a la ficha.","W02"),
+ ("CP-03","Web: abrir /auth.","Sólo pide email y contraseña del personal; no hay acceso de paciente.","W02"),
+ ("CP-04","App: ingresar con paciente@mediqs.local y un DNI equivocado.","«Email o DNI incorrectos» (401).","M03"),
+ ("CP-05","App: paciente nuevo (sin cuenta) ingresa con email + DNI.","Se crea la cuenta con rol paciente vinculada a la ficha.","M03"),
  ("CP-06","11 intentos de login fallidos seguidos.","Desde el 11.º: «Demasiados intentos…» (429).","W03"),
  ("CP-07","Admin intenta desactivar su propia cuenta.","Se rechaza (400).","W07"),
  ("CP-08","Recepcionista abre la historia clínica.","Sin acceso (403).","W10"),

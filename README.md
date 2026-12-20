@@ -85,8 +85,8 @@ npm start                  # Expo; escanear el QR con Expo Go
 ```
 > Usa **Expo SDK 58** (Expo Go de Play Store / App Store). El celular y la PC tienen que estar
 > en la misma red Wi‑Fi; la app detecta sola la IP de la PC y se conecta al backend en el
-> puerto 4000. El paciente ingresa con el **email de su ficha + su DNI** (igual que en la
-> web, pestaña "Soy paciente").
+> puerto 4000. El paciente ingresa con el **email de su ficha + su DNI**. Es el único
+> canal del paciente: la web es sólo para el personal.
 > Detalle y solución de problemas: [`mediqs-mobile/README.md`](mediqs-mobile/README.md).
 
 ## Arquitectura
@@ -166,15 +166,15 @@ La matriz vive en un solo lugar: `backend/src/middleware/auth.ts` (`PERMISSIONS`
 su espejo para la interfaz en `frontend/src/lib/permissions.ts`. Usuarios de prueba
 de cada rol: [`CREDENCIALES.md`](CREDENCIALES.md).
 
-El **rol paciente** sólo accede a su portal (`/my-care` en web, la app móvil):
+El **rol paciente** usa sólo la app móvil (la web lo rechaza):
 ve sus datos, sus cirugías, su checklist (lectura), sus indicaciones y evolución,
 y registra síntomas. No administra pacientes ni edita cirugías.
 
 ### Autenticación
 
 - **Personal del hospital:** email + contraseña (cuentas creadas por el administrador; no hay registro público).
-- **Paciente:** **email registrado en su ficha + DNI**, tanto en la app móvil como en la web
-  (`/auth` → "Soy paciente"). En el primer ingreso se le crea la cuenta con rol `paciente`.
+- **Paciente:** **email registrado en su ficha + DNI**, sólo desde la app móvil (la web es
+  exclusiva del personal). En el primer ingreso se le crea la cuenta con rol `paciente`.
 - Todos: JWT de 7 días, límite de 10 intentos cada 15 minutos, contraseñas con bcrypt.
 
 ### Pantalla de la sala de espera (familiares)
@@ -211,8 +211,8 @@ Detalle en [`docs/documentacion/MediQs - Marco legal.pdf`](docs/documentacion/).
 - **Registro de síntomas** diario del paciente (web y mobile)
 - **Seguimiento postoperatorio** con controles clínicos e historial cronológico
 - **Historial clínico consolidado** con alertas automáticas **validadas por el médico**
-- **Mensajes del médico al paciente**: hilo individual en la historia de cada paciente; cada mensaje le llega por email y lo ve en su portal
-- **Portal del paciente** (web `/my-care` y app móvil con login JWT persistido)
+- **Mensajes del médico al paciente**: hilo individual en la historia de cada paciente; cada mensaje le llega por email y lo ve en la app
+- **App del paciente** (React Native + Expo, login con email + DNI y JWT persistido)
 - Dashboard, pantalla pública para familiares y actualización en tiempo real (Socket.IO)
 - **Notificaciones push** (FCM) y **emails automáticos** (Brevo) con recordatorios 48/24 h
 

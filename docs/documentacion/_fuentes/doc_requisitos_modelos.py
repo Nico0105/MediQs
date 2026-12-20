@@ -4,10 +4,10 @@ from comun import *
 W = [
  ("Autenticación y usuarios", [
   ("RF-W01","El sistema debe permitir al personal iniciar sesión con email y contraseña y emitir un token JWT con vigencia de 7 días.","Personal","A"),
-  ("RF-W02","El sistema debe permitir al paciente iniciar sesión en la web con el email registrado en su ficha y su DNI (pestaña «Soy paciente»), creando su cuenta en el primer ingreso.","Paciente","A"),
+  ("RF-W02","La web debe ser de uso exclusivo del personal: no debe ofrecer acceso de paciente y debe rechazar a un usuario con rol paciente indicándole que ingrese desde la app.","Sistema","A"),
   ("RF-W03","El sistema debe limitar los intentos de inicio de sesión a 10 cada 15 minutos por IP.","Sistema","A"),
   ("RF-W04","El sistema debe restaurar la sesión al recargar y cerrarla cuando el token vence o es inválido.","Todos","A"),
-  ("RF-W05","El sistema debe redirigir a cada usuario a su inicio según su rol (panel o portal del paciente) y mostrar en el menú sólo las secciones permitidas.","Todos","M"),
+  ("RF-W05","El sistema debe redirigir al personal a su inicio y mostrar en el menú sólo las secciones permitidas.","Todos","M"),
   ("RF-W06","El administrador debe poder crear usuarios con nombre, email, contraseña (mín. 8 caracteres) y uno o más roles; editar roles, activar/desactivar cuentas y resetear contraseñas.","usuarios:gestionar","A"),
   ("RF-W07","El sistema debe impedir que un administrador se desactive a sí mismo o se quite su rol de administrador.","Sistema","A"),
  ]),
@@ -38,9 +38,9 @@ W = [
   ("RF-W25","El sistema debe enviar push al paciente en cada cambio de estado y registrar cada email como enviado, fallido u omitido.","Sistema / emails:ver","M"),
   ("RF-W26","Recepción debe poder responder las consultas que el paciente envía desde la app, dentro del plazo según urgencia (24 h urgente, 48 h normal).","consultas:responder","M"),
  ]),
- ("Portal del paciente y pantalla de sala", [
-  ("RF-W27","El paciente debe poder ver sus datos, sus cirugías con su estado, su checklist (lectura), sus controles y los mensajes de su médico.","portal:paciente","A"),
-  ("RF-W28","El paciente debe poder registrar síntomas (al menos uno), nivel de dolor 0–10 y observaciones.","portal:paciente","A"),
+ ("Datos del paciente para la app y pantalla de sala", [
+  ("RF-W27","El servidor debe entregar al paciente autenticado desde la app sus datos, sus cirugías con su estado, su checklist (lectura), sus controles y los mensajes de su médico.","portal:paciente","A"),
+  ("RF-W28","El servidor debe permitir que el paciente registre desde la app síntomas (al menos uno), nivel de dolor 0–10 y observaciones.","portal:paciente","A"),
   ("RF-W29","El sistema debe garantizar que el paciente sólo acceda a su propia información.","Sistema","A"),
   ("RF-W30","El sistema debe ofrecer una pantalla pública sin login con las cirugías del día en curso mostrando únicamente el código de seguimiento, la ubicación y la etapa.","Público","A"),
   ("RF-W31","La pantalla de sala debe actualizarse en tiempo real y, como respaldo, cada 30 segundos.","Público","M"),

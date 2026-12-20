@@ -117,7 +117,7 @@ La pantalla muestra el <b>código de seguimiento</b> y nunca el nombre del pacie
  ("Actualización de Estado de Cirugía","Permite cambiar la etapa de la cirugía siguiendo el flujo de estados permitido.","Lógica de Negocio","Web"),
  ("Seguimiento en Tiempo Real","Sincroniza y muestra al instante los cambios de estado (Socket.IO).","Lógica de Negocio","Ambas"),
  ("Pantalla Informativa para Familiares","Muestra el código de seguimiento, la ubicación y la etapa de cada cirugía del día.","Reporte","Ambas"),
- ("Registro de Síntomas Postoperatorios","Permite al paciente registrar síntomas y nivel de dolor después de la cirugía.","ABM","Mobile y Web (portal del paciente)"),
+ ("Registro de Síntomas Postoperatorios","Permite al paciente registrar síntomas y nivel de dolor después de la cirugía.","ABM","Mobile"),
  ("Seguimiento Postoperatorio","Permite al personal cargar controles y consultar la evolución del paciente.","Lógica de Negocio","Web"),
  ("Generación y Validación de Alertas","Detecta posibles complicaciones según los síntomas o controles; el médico confirma o descarta la alerta.","Lógica de Negocio","Ambas"),
  ("Mensajes y Consultas","Mensajes del médico al paciente y consultas del paciente a recepción.","Lógica de Negocio","Ambas"),
@@ -128,7 +128,7 @@ La pantalla muestra el <b>código de seguimiento</b> y nunca el nombre del pacie
 
 <h3>Tecnología</h3>
 {tec}
-<p>Para el tiempo real se usa <b>únicamente Socket.IO</b>, integrado en el mismo servidor Express: lo usan el panel del personal, la pantalla de la sala de espera y el portal del paciente.</p>
+<p>Para el tiempo real se usa <b>únicamente Socket.IO</b>, integrado en el mismo servidor Express: lo usan el panel del personal, la pantalla de la sala de espera y la app del paciente.</p>
 
 <h3>Necesidades a satisfacer / Oportunidad a ofrecer</h3>
 <p>Muchas clínicas privadas especializadas tienen problemas para seguir al paciente durante las etapas
@@ -181,8 +181,8 @@ pantalla, y así se cumple la minimización de datos de la Ley 25.326 y la confi
 vista está en la app, sin iniciar sesión, con un buscador por código.</p>
 
 <h3>Autenticación del paciente</h3>
-<p>El paciente ingresa con el <b>email registrado en su ficha y su DNI</b>, tanto en la app como en la web (opción «Soy
-paciente»). Se eligió así para que no tenga que recordar una contraseña. En el primer ingreso el sistema le crea su
+<p>El paciente ingresa con el <b>email registrado en su ficha y su DNI</b>, <b>sólo desde la app móvil</b>: la web es
+de uso exclusivo del personal. Se eligió así para que no tenga que recordar una contraseña. En el primer ingreso el sistema le crea su
 cuenta con rol paciente, vinculada a su ficha. Medidas de seguridad:</p>
 {ul(["Mensaje de error genérico, que no revela si el email o el DNI existen.","Límite de 10 intentos de ingreso cada 15 minutos.",
  "Sesión JWT de 7 días, guardada en el almacenamiento seguro del celular.","Acceso únicamente a su propia información."])}
@@ -204,7 +204,7 @@ derecha queda como trabajo futuro y no forma parte de la entrega del 21/12/2026.
  ("Gestión de pacientes, cirugías, turnos y quirófanos","Recordatorios de medicación y control de adherencia"),
  ("Estados en tiempo real con checklist obligatorio","Exportación de la historia clínica en PDF"),
  ("Pantalla de sala con código de seguimiento","Reportes y métricas de gestión"),
- ("Portal del paciente (web y app) con registro de síntomas","Integración con obras sociales y sistemas hospitalarios"),
+ ("App del paciente con registro de síntomas","Integración con obras sociales y sistemas hospitalarios"),
  ("Alertas de complicaciones validadas por el médico","Cobro de suscripciones"),
  ("Notificaciones push y emails; mensajes y consultas","Firma digital del consentimiento y varias sedes por institución"),
 ])}
@@ -217,7 +217,7 @@ y Consentimiento Informado.</p>
  ("Minimización y confidencialidad","La pantalla pública sólo muestra el código de seguimiento."),
  ("Seguridad de los datos (Ley 25.326, art. 9)","Acceso por rol, contraseñas con hash, sesiones con vencimiento, HTTPS y límite de intentos de ingreso."),
  ("Integridad y trazabilidad de la historia clínica (Ley 26.529)","Cada cambio de estado, control y validación de alerta guarda usuario y fecha; las bajas son lógicas."),
- ("Derecho de acceso del titular","El paciente ve su propia información en el portal web y en la app."),
+ ("Derecho de acceso del titular","El paciente ve su propia información en la app."),
  ("Consentimiento informado","El consentimiento firmado es un ítem obligatorio del checklist preoperatorio."),
 ])}
 <p>El detalle está en el documento «MediQs - Marco legal».</p>

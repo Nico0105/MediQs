@@ -5,7 +5,6 @@ digraph A {
   subgraph cluster_cli {
     label="Clientes"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded,dashed"; color="#9fc6c8";
     nav [label="Navegador del personal\n(administrador, recepción, jefe de\nquirófano, enfermero, médico)"];
-    pac_web [label="Navegador del paciente\n(«Soy paciente»: email + DNI)"];
     tv [label="Televisor de la sala de espera\n(/board, sin inicio de sesión)"];
     cel [label="Celular del paciente o familiar\n(app React Native + Expo)"];
   }
@@ -30,7 +29,7 @@ digraph A {
   {rank=same; spa; api; rt; sch;}
   {rank=same; db; fcm; brevo;}
   spa -> api -> rt -> sch [style=invis];
-  {nav pac_web tv cel} -> internet [arrowhead=none];
+  {nav tv cel} -> internet [arrowhead=none];
   internet -> spa [label="HTML / JS"];
   internet -> api [label="JSON + JWT"];
   internet -> rt [label="WebSocket"];

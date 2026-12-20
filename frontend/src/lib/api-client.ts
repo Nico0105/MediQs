@@ -102,15 +102,6 @@ export const auth = {
     return data.user;
   },
   /**
-   * Login del PACIENTE: email registrado en su ficha + DNI (igual que en
-   * la app móvil). Si todavía no tenía cuenta, el backend la crea.
-   */
-  async patientLogin(email: string, documentId: string) {
-    const data = await api.post<{ token: string; user: User }>("/api/auth/patient-login", { email, documentId });
-    setToken(data.token);
-    return data.user;
-  },
-  /**
    * Restaura la sesión a partir del token guardado (o null si no hay).
    *
    * Antes de usarlo, RENUEVA el token contra /api/auth/refresh: el JWT

@@ -60,7 +60,7 @@ Es el único mecanismo de tiempo real del sistema.</p>
 <p>Tampoco armé una aplicación distinta para cada tipo de usuario. Las diferencias entre un médico, una
 recepcionista o un jefe de quirófano no están en las pantallas sino en lo que cada uno puede ver o modificar,
 por eso hay una sola aplicación web para el personal y una matriz de permisos por rol que el servidor revisa en
-cada pedido. El paciente tiene su portal (web y app) y el familiar no necesita cuenta: mira la pantalla de la sala
+cada pedido. El paciente usa sólo la app móvil y el familiar no necesita cuenta: mira la pantalla de la sala
 de espera, que muestra <b>sólo el código de seguimiento</b> de la cirugía (por ejemplo CAT-01), dónde está el
 paciente y en qué etapa, sin ningún dato personal.</p>
 
@@ -81,7 +81,7 @@ que las confirma o las descarta dejando su observación.</p>
 Para evitarlo definí un MVP cerrado y dejé por escrito qué queda afuera:</p>
 <ul>
 <li><b>Dentro del MVP:</b> gestión de pacientes, cirugías, turnos y quirófanos; flujo de estados en tiempo real
-con checklist obligatorio; pantalla de sala con código de seguimiento; portal del paciente en web y app con
+con checklist obligatorio; pantalla de sala con código de seguimiento; app del paciente con
 registro de síntomas; alertas de complicaciones validadas por el médico; notificaciones push y emails.</li>
 <li><b>Fuera del MVP:</b> recordatorios de medicación con control de adherencia, exportación de la historia clínica
 en PDF, reportes y métricas, integración con obras sociales o sistemas hospitalarios, cobro de suscripciones,

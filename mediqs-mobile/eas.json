@@ -5,7 +5,7 @@
   "build": {
     "base": {
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://CAMBIAR-POR-LA-URL-DEL-BACKEND"
+        "EXPO_PUBLIC_API_URL": "https://mediqs-s71i.onrender.com"
       }
     },
     "preview": {

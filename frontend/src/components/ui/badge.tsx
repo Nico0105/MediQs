@@ -2,7 +2,7 @@
 // Badge (components/ui/badge.tsx)
 // Etiqueta de color genérica. Reemplaza los mapas de color
 // duplicados que existían en StatusBadge, PostopPanel,
-// EmailLogs y MyCare — cada uno ahora sólo decide QUÉ
+// EmailLogs — cada uno ahora sólo decide QUÉ
 // variante usar según lib/status-config.ts, no cómo se ve.
 // ======================================================
 import type { HTMLAttributes } from "react";

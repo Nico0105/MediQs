@@ -11,8 +11,8 @@
 <polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-537.6 1090.6,-537.6 1090.6,21.6 -21.6,21.6"/>
 <g id="clust1" class="cluster">
 <title>cluster_cli</title>
-<path fill="white" stroke="#9fc6c8" stroke-dasharray="5,2" d="M20,-233C20,-233 194,-233 194,-233 200,-233 206,-239 206,-245 206,-245 206,-476 206,-476 206,-482 200,-488 194,-488 194,-488 20,-488 20,-488 14,-488 8,-482 8,-476 8,-476 8,-245 8,-245 8,-239 14,-233 20,-233"/>
-<text text-anchor="middle" x="107" y="-472.8" font-family="DejaVu Sans" font-size="14.00" fill="#0a6a6e">Clientes</text>
+<path fill="white" stroke="#9fc6c8" stroke-dasharray="5,2" d="M20,-264C20,-264 194,-264 194,-264 200,-264 206,-270 206,-276 206,-276 206,-449 206,-449 206,-455 200,-461 194,-461 194,-461 20,-461 20,-461 14,-461 8,-455 8,-449 8,-449 8,-276 8,-276 8,-270 14,-264 20,-264"/>
+<text text-anchor="middle" x="107" y="-445.8" font-family="DejaVu Sans" font-size="14.00" fill="#0a6a6e">Clientes</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_render</title>
@@ -32,13 +32,13 @@
 <!-- nav -->
 <g id="node1" class="node">
 <title>nav</title>
-<path fill="#e9f3f4" stroke="#0a6a6e" d="M186,-456.5C186,-456.5 28,-456.5 28,-456.5 22,-456.5 16,-450.5 16,-444.5 16,-444.5 16,-427.5 16,-427.5 16,-421.5 22,-415.5 28,-415.5 28,-415.5 186,-415.5 186,-415.5 192,-415.5 198,-421.5 198,-427.5 198,-427.5 198,-444.5 198,-444.5 198,-450.5 192,-456.5 186,-456.5"/>
-<text text-anchor="middle" x="107" y="-444.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Navegador del personal</text>
-<text text-anchor="middle" x="107" y="-433.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(administrador, recepción, jefe de</text>
-<text text-anchor="middle" x="107" y="-422.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">quirófano, enfermero, médico)</text>
+<path fill="#e9f3f4" stroke="#0a6a6e" d="M186,-429.5C186,-429.5 28,-429.5 28,-429.5 22,-429.5 16,-423.5 16,-417.5 16,-417.5 16,-400.5 16,-400.5 16,-394.5 22,-388.5 28,-388.5 28,-388.5 186,-388.5 186,-388.5 192,-388.5 198,-394.5 198,-400.5 198,-400.5 198,-417.5 198,-417.5 198,-423.5 192,-429.5 186,-429.5"/>
+<text text-anchor="middle" x="107" y="-417.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Navegador del personal</text>
+<text text-anchor="middle" x="107" y="-406.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(administrador, recepción, jefe de</text>
+<text text-anchor="middle" x="107" y="-395.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">quirófano, enfermero, médico)</text>
 </g>
 <!-- internet -->
-<g id="node5" class="node">
+<g id="node4" class="node">
 <title>internet</title>
 <ellipse fill="white" stroke="#5b7a80" cx="347" cy="-348" rx="55.72" ry="21.43"/>
 <text text-anchor="middle" x="347" y="-351" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Internet</text>
@@ -47,81 +47,69 @@
 <!-- nav&#45;&gt;internet -->
 <g id="edge4" class="edge">
 <title>nav&#45;&gt;internet</title>
-<path fill="none" stroke="#5b7a80" d="M173.04,-415.42C184.08,-411.74 195.4,-407.85 206,-404 241.19,-391.23 280.75,-375.25 308.82,-363.64"/>
-</g>
-<!-- pac_web -->
-<g id="node2" class="node">
-<title>pac_web</title>
-<path fill="#e9f3f4" stroke="#0a6a6e" d="M177.5,-393C177.5,-393 36.5,-393 36.5,-393 30.5,-393 24.5,-387 24.5,-381 24.5,-381 24.5,-369 24.5,-369 24.5,-363 30.5,-357 36.5,-357 36.5,-357 177.5,-357 177.5,-357 183.5,-357 189.5,-363 189.5,-369 189.5,-369 189.5,-381 189.5,-381 189.5,-387 183.5,-393 177.5,-393"/>
-<text text-anchor="middle" x="107" y="-378" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Navegador del paciente</text>
-<text text-anchor="middle" x="107" y="-367" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(«Soy paciente»: email + DNI)</text>
-</g>
-<!-- pac_web&#45;&gt;internet -->
-<g id="edge5" class="edge">
-<title>pac_web&#45;&gt;internet</title>
-<path fill="none" stroke="#5b7a80" d="M189.57,-365.75C223.89,-361.85 262.82,-357.44 293.26,-353.98"/>
+<path fill="none" stroke="#5b7a80" d="M188.24,-388.43C225.49,-378.89 268.42,-367.88 300.09,-359.77"/>
 </g>
 <!-- tv -->
-<g id="node3" class="node">
+<g id="node2" class="node">
 <title>tv</title>
-<path fill="#e9f3f4" stroke="#0a6a6e" d="M175.5,-335C175.5,-335 38.5,-335 38.5,-335 32.5,-335 26.5,-329 26.5,-323 26.5,-323 26.5,-311 26.5,-311 26.5,-305 32.5,-299 38.5,-299 38.5,-299 175.5,-299 175.5,-299 181.5,-299 187.5,-305 187.5,-311 187.5,-311 187.5,-323 187.5,-323 187.5,-329 181.5,-335 175.5,-335"/>
-<text text-anchor="middle" x="107" y="-320" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Televisor de la sala de espera</text>
-<text text-anchor="middle" x="107" y="-309" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(/board, sin inicio de sesión)</text>
+<path fill="#e9f3f4" stroke="#0a6a6e" d="M175.5,-366C175.5,-366 38.5,-366 38.5,-366 32.5,-366 26.5,-360 26.5,-354 26.5,-354 26.5,-342 26.5,-342 26.5,-336 32.5,-330 38.5,-330 38.5,-330 175.5,-330 175.5,-330 181.5,-330 187.5,-336 187.5,-342 187.5,-342 187.5,-354 187.5,-354 187.5,-360 181.5,-366 175.5,-366"/>
+<text text-anchor="middle" x="107" y="-351" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Televisor de la sala de espera</text>
+<text text-anchor="middle" x="107" y="-340" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(/board, sin inicio de sesión)</text>
 </g>
 <!-- tv&#45;&gt;internet -->
-<g id="edge6" class="edge">
+<g id="edge5" class="edge">
 <title>tv&#45;&gt;internet</title>
-<path fill="none" stroke="#5b7a80" d="M187.58,-327.37C222.58,-331.92 262.71,-337.15 293.82,-341.2"/>
+<path fill="none" stroke="#5b7a80" d="M187.58,-348C221.5,-348 260.24,-348 290.91,-348"/>
 </g>
 <!-- cel -->
-<g id="node4" class="node">
+<g id="node3" class="node">
 <title>cel</title>
-<path fill="#e9f3f4" stroke="#0a6a6e" d="M177,-277C177,-277 37,-277 37,-277 31,-277 25,-271 25,-265 25,-265 25,-253 25,-253 25,-247 31,-241 37,-241 37,-241 177,-241 177,-241 183,-241 189,-247 189,-253 189,-253 189,-265 189,-265 189,-271 183,-277 177,-277"/>
-<text text-anchor="middle" x="107" y="-262" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Celular del paciente o familiar</text>
-<text text-anchor="middle" x="107" y="-251" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(app React Native + Expo)</text>
+<path fill="#e9f3f4" stroke="#0a6a6e" d="M177,-308C177,-308 37,-308 37,-308 31,-308 25,-302 25,-296 25,-296 25,-284 25,-284 25,-278 31,-272 37,-272 37,-272 177,-272 177,-272 183,-272 189,-278 189,-284 189,-284 189,-296 189,-296 189,-302 183,-308 177,-308"/>
+<text text-anchor="middle" x="107" y="-293" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Celular del paciente o familiar</text>
+<text text-anchor="middle" x="107" y="-282" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(app React Native + Expo)</text>
 </g>
 <!-- cel&#45;&gt;internet -->
-<g id="edge7" class="edge">
+<g id="edge6" class="edge">
 <title>cel&#45;&gt;internet</title>
-<path fill="none" stroke="#5b7a80" d="M172.92,-277.05C184.03,-280.46 195.4,-284.18 206,-288 242.44,-301.15 283.02,-318.9 311.07,-331.68"/>
+<path fill="none" stroke="#5b7a80" d="M182,-308.03C220.34,-317.38 266,-328.5 299.39,-336.64"/>
 </g>
 <!-- spa -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>spa</title>
 <path fill="#e9f3f4" stroke="#0a6a6e" d="M751,-446C751,-446 595,-446 595,-446 589,-446 583,-440 583,-434 583,-434 583,-422 583,-422 583,-416 589,-410 595,-410 595,-410 751,-410 751,-410 757,-410 763,-416 763,-422 763,-422 763,-434 763,-434 763,-440 757,-446 751,-446"/>
 <text text-anchor="middle" x="673" y="-431" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Aplicación web compilada</text>
 <text text-anchor="middle" x="673" y="-420" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(React + Vite, archivos estáticos)</text>
 </g>
 <!-- internet&#45;&gt;spa -->
-<g id="edge8" class="edge">
+<g id="edge7" class="edge">
 <title>internet&#45;&gt;spa</title>
 <path fill="none" stroke="#5b7a80" d="M394.42,-359.46C445.89,-372.17 529.85,-392.9 591.97,-408.24"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="591.67,-410.69 599.05,-409.99 592.84,-405.93 591.67,-410.69"/>
 <text text-anchor="middle" x="497.5" y="-392.2" font-family="DejaVu Sans" font-size="8.50" fill="#5b7a80">HTML / JS</text>
 </g>
 <!-- api -->
-<g id="node7" class="node">
+<g id="node6" class="node">
 <title>api</title>
 <path fill="#e9f3f4" stroke="#0a6a6e" d="M724.5,-366C724.5,-366 621.5,-366 621.5,-366 615.5,-366 609.5,-360 609.5,-354 609.5,-354 609.5,-342 609.5,-342 609.5,-336 615.5,-330 621.5,-330 621.5,-330 724.5,-330 724.5,-330 730.5,-330 736.5,-336 736.5,-342 736.5,-342 736.5,-354 736.5,-354 736.5,-360 730.5,-366 724.5,-366"/>
 <text text-anchor="middle" x="673" y="-351" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">API REST /api</text>
 <text text-anchor="middle" x="673" y="-340" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(Express + TypeScript)</text>
 </g>
 <!-- internet&#45;&gt;api -->
-<g id="edge9" class="edge">
+<g id="edge8" class="edge">
 <title>internet&#45;&gt;api</title>
 <path fill="none" stroke="#5b7a80" d="M402.96,-348C457.87,-348 542.48,-348 602.13,-348"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="602.27,-350.45 609.27,-348 602.27,-345.55 602.27,-350.45"/>
 <text text-anchor="middle" x="497.5" y="-350.2" font-family="DejaVu Sans" font-size="8.50" fill="#5b7a80">JSON + JWT</text>
 </g>
 <!-- rt -->
-<g id="node8" class="node">
+<g id="node7" class="node">
 <title>rt</title>
 <path fill="#e9f3f4" stroke="#0a6a6e" d="M698.5,-286C698.5,-286 647.5,-286 647.5,-286 641.5,-286 635.5,-280 635.5,-274 635.5,-274 635.5,-262 635.5,-262 635.5,-256 641.5,-250 647.5,-250 647.5,-250 698.5,-250 698.5,-250 704.5,-250 710.5,-256 710.5,-262 710.5,-262 710.5,-274 710.5,-274 710.5,-280 704.5,-286 698.5,-286"/>
 <text text-anchor="middle" x="673" y="-271" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Tiempo real</text>
 <text text-anchor="middle" x="673" y="-260" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(Socket.IO)</text>
 </g>
 <!-- internet&#45;&gt;rt -->
-<g id="edge10" class="edge">
+<g id="edge9" class="edge">
 <title>internet&#45;&gt;rt</title>
 <path fill="none" stroke="#5b7a80" d="M394.42,-336.54C456.93,-321.1 567.34,-293.84 628.38,-278.77"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="629,-281.14 635.21,-277.08 627.83,-276.38 629,-281.14"/>
@@ -130,7 +118,7 @@
 <!-- spa&#45;&gt;api -->
 <!-- api&#45;&gt;rt -->
 <!-- db -->
-<g id="node10" class="node">
+<g id="node9" class="node">
 <title>db</title>
 <path fill="#e9f3f4" stroke="#0a6a6e" d="M1051,-364.98C1051,-367.06 1019.62,-368.75 981,-368.75 942.38,-368.75 911,-367.06 911,-364.98 911,-364.98 911,-331.02 911,-331.02 911,-328.94 942.38,-327.25 981,-327.25 1019.62,-327.25 1051,-328.94 1051,-331.02 1051,-331.02 1051,-364.98 1051,-364.98"/>
 <path fill="none" stroke="#0a6a6e" d="M1051,-364.98C1051,-362.9 1019.62,-361.21 981,-361.21 942.38,-361.21 911,-362.9 911,-364.98"/>
@@ -138,42 +126,42 @@
 <text text-anchor="middle" x="981" y="-340" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">«mediqs&#45;db»</text>
 </g>
 <!-- api&#45;&gt;db -->
-<g id="edge11" class="edge">
+<g id="edge10" class="edge">
 <title>api&#45;&gt;db</title>
 <path fill="none" stroke="#5b7a80" d="M736.66,-348C785.01,-348 852.1,-348 903.6,-348"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="903.76,-350.45 910.76,-348 903.76,-345.55 903.76,-350.45"/>
 <text text-anchor="middle" x="856.5" y="-350.2" font-family="DejaVu Sans" font-size="8.50" fill="#5b7a80">Prisma (SQL)</text>
 </g>
 <!-- fcm -->
-<g id="node11" class="node">
+<g id="node10" class="node">
 <title>fcm</title>
 <path fill="#fff7ea" stroke="#c99a4b" d="M1041,-52C1041,-52 921,-52 921,-52 915,-52 909,-46 909,-40 909,-40 909,-28 909,-28 909,-22 915,-16 921,-16 921,-16 1041,-16 1041,-16 1047,-16 1053,-22 1053,-28 1053,-28 1053,-40 1053,-40 1053,-46 1047,-52 1041,-52"/>
 <text text-anchor="middle" x="981" y="-37" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Firebase Cloud Messaging</text>
 <text text-anchor="middle" x="981" y="-26" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(notificaciones push)</text>
 </g>
 <!-- api&#45;&gt;fcm -->
-<g id="edge12" class="edge">
+<g id="edge11" class="edge">
 <title>api&#45;&gt;fcm</title>
 <path fill="none" stroke="#5b7a80" d="M736.7,-335.4C760.5,-327.81 786.14,-315.81 804,-297 828.19,-271.52 816.16,-254.71 829,-222 850.59,-167.01 859.72,-154.85 884,-101 891.61,-84.13 887.47,-75.62 901,-63 903.8,-60.38 906.86,-58 910.1,-55.82"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="911.41,-57.89 916.09,-52.14 908.84,-53.72 911.41,-57.89"/>
 <text text-anchor="middle" x="856.5" y="-224.2" font-family="DejaVu Sans" font-size="8.50" fill="#5b7a80">HTTPS</text>
 </g>
 <!-- brevo -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>brevo</title>
 <path fill="#fff7ea" stroke="#c99a4b" d="M1020,-110C1020,-110 942,-110 942,-110 936,-110 930,-104 930,-98 930,-98 930,-86 930,-86 930,-80 936,-74 942,-74 942,-74 1020,-74 1020,-74 1026,-74 1032,-80 1032,-86 1032,-86 1032,-98 1032,-98 1032,-104 1026,-110 1020,-110"/>
 <text text-anchor="middle" x="981" y="-95" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Brevo</text>
 <text text-anchor="middle" x="981" y="-84" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">(envío de emails)</text>
 </g>
 <!-- api&#45;&gt;brevo -->
-<g id="edge13" class="edge">
+<g id="edge12" class="edge">
 <title>api&#45;&gt;brevo</title>
 <path fill="none" stroke="#5b7a80" d="M730.32,-329.89C753.8,-321.34 780.92,-310.11 804,-297 843.11,-274.78 860.56,-273.39 884,-235 905.44,-199.88 878.22,-178.26 901,-144 909.12,-131.78 921.2,-121.75 933.49,-113.88"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="934.83,-115.93 939.52,-110.19 932.27,-111.75 934.83,-115.93"/>
 <text text-anchor="middle" x="856.5" y="-284.2" font-family="DejaVu Sans" font-size="8.50" fill="#5b7a80">HTTPS</text>
 </g>
 <!-- sch -->
-<g id="node9" class="node">
+<g id="node8" class="node">
 <title>sch</title>
 <path fill="#e9f3f4" stroke="#0a6a6e" d="M733.5,-206.5C733.5,-206.5 612.5,-206.5 612.5,-206.5 606.5,-206.5 600.5,-200.5 600.5,-194.5 600.5,-194.5 600.5,-177.5 600.5,-177.5 600.5,-171.5 606.5,-165.5 612.5,-165.5 612.5,-165.5 733.5,-165.5 733.5,-165.5 739.5,-165.5 745.5,-171.5 745.5,-177.5 745.5,-177.5 745.5,-194.5 745.5,-194.5 745.5,-200.5 739.5,-206.5 733.5,-206.5"/>
 <text text-anchor="middle" x="673" y="-194.5" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">Tareas programadas</text>
@@ -182,26 +170,26 @@
 </g>
 <!-- rt&#45;&gt;sch -->
 <!-- sch&#45;&gt;fcm -->
-<g id="edge15" class="edge">
+<g id="edge14" class="edge">
 <title>sch&#45;&gt;fcm</title>
 <path fill="none" stroke="#5b7a80" stroke-dasharray="5,2" d="M708.21,-165.44C751.96,-139.61 830.53,-94.82 901,-63 907.29,-60.16 913.95,-57.38 920.63,-54.73"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="921.67,-56.96 927.3,-52.14 919.89,-52.39 921.67,-56.96"/>
 </g>
 <!-- sch&#45;&gt;brevo -->
-<g id="edge14" class="edge">
+<g id="edge13" class="edge">
 <title>sch&#45;&gt;brevo</title>
 <path fill="none" stroke="#5b7a80" stroke-dasharray="5,2" d="M740.77,-165.49C795.3,-148.74 871.53,-125.32 923.17,-109.46"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="924,-111.77 929.97,-107.37 922.56,-107.08 924,-111.77"/>
 </g>
 <!-- git -->
-<g id="node13" class="node">
+<g id="node12" class="node">
 <title>git</title>
 <path fill="#f3f4f6" stroke="#9ca3af" d="M433,-204C433,-204 261,-204 261,-204 255,-204 249,-198 249,-192 249,-192 249,-180 249,-180 249,-174 255,-168 261,-168 261,-168 433,-168 433,-168 439,-168 445,-174 445,-180 445,-180 445,-192 445,-192 445,-198 439,-204 433,-204"/>
 <text text-anchor="middle" x="347" y="-189" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">GitHub (repositorio)</text>
 <text text-anchor="middle" x="347" y="-178" font-family="DejaVu Sans" font-size="10.00" fill="#16323a">despliegue automático en cada push</text>
 </g>
 <!-- git&#45;&gt;sch -->
-<g id="edge16" class="edge">
+<g id="edge15" class="edge">
 <title>git&#45;&gt;sch</title>
 <path fill="none" stroke="#5b7a80" stroke-dasharray="1,5" d="M445.21,-186C473.37,-186 504.66,-186 534.78,-186"/>
 <polygon fill="#5b7a80" stroke="#5b7a80" points="535,-188.45 542,-186 535,-183.55 535,-188.45"/>

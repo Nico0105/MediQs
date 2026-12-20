@@ -12,11 +12,11 @@ cambiar las contraseñas o no correr el seed.
 | Enfermero | `enfermero@mediqs.local` | `Enfermero123!` | Cambia el estado de las cirugías, marca el checklist, carga controles postoperatorios. No da de alta pacientes, turnos ni cirugías |
 | Recepcionista | `recepcion@mediqs.local` | `Recepcion123!` | Alta y edición de pacientes; consulta turnos y el estado de las cirugías; responde las consultas que los pacientes envían desde la app. No ve historia clínica, no cambia estados ni gestiona usuarios |
 | Administrativo | `administrativo@mediqs.local` | `Administrativo123!` | Pacientes, turnos y programación de cirugías, quirófanos, auditoría de emails; consulta información clínica. No cambia estados |
-| Paciente | `paciente@mediqs.local` | `Paciente123!` | Sólo su portal: sus datos, sus cirugías, su checklist (lectura), sus indicaciones y evolución, los mensajes de su médico, y registrar síntomas. Vinculado al paciente de prueba Juan Pérez (DNI 30111222), que tiene una cirugía programada (código `FAC-01`) |
+| Paciente | `paciente@mediqs.local` | `Paciente123!` | Sólo la app móvil (la web lo rechaza): sus datos, sus cirugías, su checklist (lectura), sus indicaciones y evolución, los mensajes de su médico, y registrar síntomas. Vinculado al paciente de prueba Juan Pérez (DNI 30111222), que tiene una cirugía programada (código `FAC-01`) |
 
-**Autenticación del paciente (web y app móvil):** cualquier paciente cargado ingresa
-con el **email de su ficha + su DNI** (con o sin puntos): en la app móvil, y en la web
-desde la pestaña **"Soy paciente"** de `/auth`. Para el de prueba:
+**Autenticación del paciente (sólo app móvil):** cualquier paciente cargado ingresa
+con el **email de su ficha + su DNI** (con o sin puntos) desde la app móvil. La web
+es exclusiva del personal. Para el de prueba:
 `paciente@mediqs.local` / DNI `30111222`. Si el paciente todavía no tenía cuenta,
 se crea automáticamente en el primer ingreso (rol `paciente`). Hay un límite de 10
 intentos cada 15 minutos y la sesión (JWT) dura 7 días.

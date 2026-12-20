@@ -116,7 +116,7 @@ salud pueden tratar datos de sus pacientes respetando el secreto profesional (ar
  ("Consentimiento informado","El ítem «Consentimiento firmado» forma parte del checklist preoperatorio y debe estar verificado para que la cirugía avance."),
  ("Seguridad (art. 9)","Contraseñas con hash bcrypt, JWT con vencimiento de 7 días, límite de intentos de inicio de sesión, cabeceras seguras, CORS restringido y HTTPS en el despliegue."),
  ("Confidencialidad (art. 10)","Control de acceso por rol validado en el backend: la recepción no ve la historia clínica; el paciente sólo accede a su propia información; los eventos en tiempo real no llevan datos personales."),
- ("Derecho de acceso (art. 14)","El paciente consulta sus datos, cirugías, controles y mensajes desde su portal web o la app."),
+ ("Derecho de acceso (art. 14)","El paciente consulta sus datos, cirugías, controles y mensajes desde la app móvil."),
  ("Rectificación y supresión (art. 16)","El personal autorizado corrige los datos de la ficha; la baja es lógica para no perder la historia clínica que la Ley 26.529 obliga a conservar."),
 ])}
 
@@ -134,7 +134,7 @@ historia clínica como documento obligatorio, cronológico, foliado y completo (
 ])}
 
 <h2>Autenticación del paciente</h2>
-<p>El paciente ingresa con el <b>email registrado en su ficha + su DNI</b>, en la app y en la web («Soy paciente»).
+<p>El paciente ingresa con el <b>email registrado en su ficha + su DNI</b>, únicamente desde la app móvil; la web es sólo para el personal del hospital.
 Es un mecanismo simple, pensado para una persona con nivel tecnológico medio (buyer persona), acompañado de
 límite de intentos y sesión con vencimiento. Como mejora prevista fuera del MVP se contempla agregar un código de
 verificación enviado por email en el primer ingreso.</p>

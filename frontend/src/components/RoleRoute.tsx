@@ -13,7 +13,7 @@ import { can, type Permission } from "../lib/permissions";
 
 /** Pantalla de inicio de cada usuario según sus permisos. */
 export function homePathFor(roles: string[] | undefined): string {
-  return can(roles, "panel:ver") ? "/dashboard" : "/my-care";
+  return can(roles, "panel:ver") ? "/dashboard" : "/auth";
 }
 
 export default function RoleRoute({ permission, children }: { permission: Permission; children: ReactNode }) {

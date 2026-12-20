@@ -1,13 +1,10 @@
 // ======================================================
 // Página de login (pages/Auth.tsx)
-// Único punto de entrada al panel interno y al portal del
-// paciente, con dos modos:
-//   - Personal del hospital: email + contraseña. Las cuentas
-//     las crea un administrador desde "Usuarios" (no hay
-//     registro público).
-//   - Paciente: email registrado en su ficha + DNI, igual que
-//     en la app móvil. La cuenta se crea en el primer ingreso.
-// Ambos con límite de 10 intentos cada 15 minutos.
+// Punto de entrada al panel interno, sólo para el personal del
+// hospital: email + contraseña. Las cuentas las crea un
+// administrador desde "Usuarios" (no hay registro público).
+// El paciente no usa la web: ingresa desde la app móvil con su
+// email y DNI. Límite de 10 intentos cada 15 minutos.
 // ======================================================
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -17,14 +14,11 @@ import { getErrorMessage } from "../lib/api-client";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { ErrorAlert } from "../components/ui/alert";
-import { FilterPills } from "../components/ui/filter-pills";
 import { BrandMark } from "../components/layout/BrandMark";
 import { homePathFor } from "../components/RoleRoute";
 
 export default function AuthPage() {
-  const { user, login, patientLogin } = useAuth();
-  const [mode, setMode] = useState<"staff" | "paciente">("staff");
-  const [documentId, setDocumentId] = useState("");
+  const { user, login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,8 +34,7 @@ export default function AuthPage() {
     setErr(null);
     setLoading(true);
     try {
-      if (mode === "paciente") await patientLogin(email, documentId);
-      else await login(email, password);
+      await login(email, password);
       navigate("/");
     } catch (error) {
       setErr(getErrorMessage(error));
@@ -55,27 +48,10 @@ export default function AuthPage() {
       <div className="w-full max-w-sm">
         <BrandMark size="lg" />
         <h1 className="mt-10 text-3xl font-semibold tracking-tight text-slate-900">Iniciar sesión</h1>
-        <p className="mt-2 text-slate-500">Seguimiento de cirugías especializadas.</p>
-
-        <FilterPills
-          className="mt-8"
-          ariaLabel="Tipo de acceso"
-          value={mode}
-          onChange={(m) => { setMode(m); setErr(null); }}
-          options={[
-            { value: "staff", label: "Personal del hospital" },
-            { value: "paciente", label: "Soy paciente" },
-          ]}
-        />
+        <p className="mt-2 text-slate-500">Acceso para el personal del hospital.</p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-6">
           <Input label="Email" type="email" value={email} onChange={setEmail} required />
-          {mode === "paciente" ? (
-            <div>
-              <Input label="DNI" value={documentId} onChange={setDocumentId} required />
-              <p className="mt-2 text-xs text-slate-400">Usá el email que dejaste en la clínica y tu DNI (con o sin puntos).</p>
-            </div>
-          ) : (
           <div className="relative">
             <Input
               label="Contraseña"
@@ -94,7 +70,6 @@ export default function AuthPage() {
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
-          )}
 
           <ErrorAlert message={err} />
 
@@ -104,7 +79,7 @@ export default function AuthPage() {
         </form>
 
         <p className="mt-10 text-sm text-slate-400">
-          {mode === "staff" ? "¿Sin cuenta? Pedísela al administrador." : "¿Problemas para entrar? Consultá en recepción."}{" "}
+          ¿Sin cuenta? Pedísela al administrador.{" "}
           <a href="/board" className="text-slate-600 hover:text-slate-900">Sala de espera →</a>
         </p>
       </div>

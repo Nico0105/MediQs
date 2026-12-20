@@ -8,7 +8,6 @@ import {
   BellRing,
   Siren,
   CalendarDays,
-  HeartPulse,
   House,
   Stethoscope,
   UserCog,
@@ -34,5 +33,4 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/emails", label: "Notificaciones", icon: BellRing, permission: "emails:ver" },
   { to: "/users", label: "Usuarios", icon: UserCog, permission: "usuarios:gestionar" },
   // Portal de autogestión (sólo cuentas con rol paciente).
-  { to: "/my-care", label: "Mi seguimiento", icon: HeartPulse, permission: "portal:paciente" },
 ];
