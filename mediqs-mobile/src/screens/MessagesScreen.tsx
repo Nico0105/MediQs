@@ -6,20 +6,14 @@
 // Al enviar el mensaje se muestran las indicaciones pre y
 // postoperatorias y los cuidados (GET /api/me/care-guide).
 // Vistas: listado · nueva consulta · enviada · indicaciones.
+// Las tres últimas ocupan toda la pantalla (con "volver").
 // ======================================================
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  RefreshControl,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { api, getErrorMessage } from '../api';
-import { base, colors } from '../theme';
+import { base, colors, fmtDateTime } from '../theme';
 import CareGuideView from '../components/CareGuideView';
+import { BackHeader, Badge, Button, EmptyState, ErrorText, Icon, Loading, Notice, PageTitle } from '../components/ui';
 import {
   RESPONSE_HOURS,
   type CareGuide,
@@ -29,22 +23,16 @@ import {
   type OwnSurgery,
 } from '../types';
 
-type View_ = 'list' | 'compose' | 'sent' | 'guide';
+type Mode = 'list' | 'compose' | 'sent' | 'guide';
 
-const URGENCY_INFO: Record<InquiryUrgency, { label: string; color: string; hint: string }> = {
-  urgente: { label: 'Urgente', color: colors.danger, hint: 'Respuesta en 24 h' },
-  normal: { label: 'Normal', color: colors.brand, hint: 'Respuesta en 48 h' },
+const URGENCY_INFO: Record<InquiryUrgency, { label: string; hint: string; bg: string; fg: string }> = {
+  urgente: { label: 'Urgente', hint: 'Respuesta en 24 h', bg: colors.dangerContainer, fg: colors.danger },
+  normal: { label: 'Normal', hint: 'Respuesta en 48 h', bg: colors.primaryContainer, fg: colors.primary },
 };
 
-function fmt(date: string) {
-  return new Date(date).toLocaleString([], {
-    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
-  });
-}
-
-export default function MessagesScreen() {
-  const [view, setView] = useState<View_>('list');
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+export default function MessagesScreen({ onFullScreen }: { onFullScreen: (full: boolean) => void }) {
+  const [mode, setModeState] = useState<Mode>('list');
+  const [inquiries, setInquiries] = useState<Inquiry[] | null>(null);
   const [surgeries, setSurgeries] = useState<OwnSurgery[]>([]);
   const [guide, setGuide] = useState<CareGuide | null>(null);
   const [sent, setSent] = useState<InquiryCreated | null>(null);
@@ -57,6 +45,14 @@ export default function MessagesScreen() {
   const [urgency, setUrgency] = useState<InquiryUrgency>('normal');
   const [surgeryId, setSurgeryId] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+
+  function setMode(next: Mode) {
+    setModeState(next);
+    onFullScreen(next !== 'list');
+  }
+
+  // Al salir de la pestaña, la barra inferior vuelve a mostrarse.
+  useEffect(() => () => onFullScreen(false), [onFullScreen]);
 
   const load = useCallback(async () => {
     try {
@@ -86,11 +82,12 @@ export default function MessagesScreen() {
     setUrgency('normal');
     setSurgeryId(null);
     setError(null);
-    setView('compose');
+    setMode('compose');
   }
 
   async function openGuide() {
-    setView('guide');
+    setError(null);
+    setMode('guide');
     if (!guide) {
       try {
         setGuide(await api.get<CareGuide>('/api/me/care-guide'));
@@ -114,8 +111,8 @@ export default function MessagesScreen() {
       });
       setSent(created);
       setGuide(created.careGuide);
-      setInquiries((prev) => [created.inquiry, ...prev]);
-      setView('sent');
+      setInquiries((prev) => [created.inquiry, ...(prev ?? [])]);
+      setMode('sent');
     } catch (e) {
       setError(getErrorMessage(e));
     } finally {
@@ -126,127 +123,123 @@ export default function MessagesScreen() {
   // ---------------------------------------------------------------
   // Nueva consulta
   // ---------------------------------------------------------------
-  if (view === 'compose') {
+  if (mode === 'compose') {
     return (
-      <ScrollView style={base.screen} contentContainerStyle={base.content} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity onPress={() => setView('list')}>
-          <Text style={{ color: colors.brand, fontSize: 14 }}>← Volver</Text>
-        </TouchableOpacity>
-        <Text style={base.title}>Nueva consulta</Text>
-        <Text style={base.subtitle}>La recepción te responde según la urgencia que elijas.</Text>
+      <View style={base.screen}>
+        <BackHeader title="Nueva consulta" onBack={() => setMode('list')} />
+        <ScrollView contentContainerStyle={base.content} keyboardShouldPersistTaps="handled">
+          <Text style={base.meta}>La recepción te responde según la urgencia que elijas.</Text>
 
-        <Text style={[base.meta, { marginTop: 8 }]}>Urgencia</Text>
-        <View style={{ flexDirection: 'row', gap: 10 }}>
-          {(['urgente', 'normal'] as const).map((u) => {
-            const info = URGENCY_INFO[u];
-            const active = urgency === u;
-            return (
-              <TouchableOpacity
-                key={u}
-                onPress={() => setUrgency(u)}
-                style={[
-                  base.card,
-                  { flex: 1, borderWidth: 2, borderColor: active ? info.color : colors.border },
-                ]}
-              >
-                <Text style={[base.cardTitle, { color: active ? info.color : colors.text }]}>{info.label}</Text>
-                <Text style={[base.meta, { marginTop: 2 }]}>{info.hint}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {surgeries.length > 0 && (
-          <>
-            <Text style={[base.meta, { marginTop: 8 }]}>¿Sobre qué cirugía? (opcional)</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {[{ id: null, procedure: 'General' }, ...surgeries].map((s) => {
-                const active = surgeryId === s.id;
+          <View style={{ gap: 8 }}>
+            <Text style={base.label}>Urgencia</Text>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {(['urgente', 'normal'] as const).map((u) => {
+                const info = URGENCY_INFO[u];
+                const active = urgency === u;
                 return (
                   <TouchableOpacity
-                    key={s.id ?? 'none'}
-                    onPress={() => setSurgeryId(s.id)}
-                    style={[base.badge, { backgroundColor: active ? colors.brand : colors.card }]}
+                    key={u}
+                    onPress={() => setUrgency(u)}
+                    style={[
+                      base.card,
+                      { flex: 1 },
+                      active && { borderColor: info.fg, borderWidth: 2, backgroundColor: info.bg },
+                    ]}
                   >
-                    <Text style={base.badgeText}>{s.procedure}</Text>
+                    <Text style={[base.cardTitle, active && { color: info.fg }]}>{info.label}</Text>
+                    <Text style={[base.meta, { marginTop: 4 }]}>{info.hint}</Text>
                   </TouchableOpacity>
                 );
               })}
             </View>
-          </>
-        )}
+          </View>
 
-        <Text style={[base.meta, { marginTop: 8 }]}>Asunto</Text>
-        <TextInput
-          style={base.input}
-          value={subject}
-          onChangeText={setSubject}
-          placeholder="Ej.: Duda sobre el ayuno"
-          placeholderTextColor={colors.textFaint}
-          maxLength={120}
-        />
+          {surgeries.length > 0 && (
+            <View style={{ gap: 8 }}>
+              <Text style={base.label}>¿Sobre qué cirugía? (opcional)</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {[{ id: null as string | null, procedure: 'General' }, ...surgeries].map((s) => {
+                  const active = surgeryId === s.id;
+                  return (
+                    <TouchableOpacity key={s.id ?? 'none'} onPress={() => setSurgeryId(s.id)} style={[base.chip, active && base.chipActive]}>
+                      <Text style={[base.chipText, active && base.chipTextActive]}>{s.procedure}</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+          )}
 
-        <Text style={[base.meta, { marginTop: 8 }]}>Mensaje</Text>
-        <TextInput
-          style={[base.input, { minHeight: 120, textAlignVertical: 'top' }]}
-          value={body}
-          onChangeText={setBody}
-          placeholder="Escribí tu consulta…"
-          placeholderTextColor={colors.textFaint}
-          multiline
-          maxLength={2000}
-        />
+          <View style={{ gap: 8 }}>
+            <Text style={base.label}>Asunto</Text>
+            <TextInput
+              style={base.input}
+              value={subject}
+              onChangeText={setSubject}
+              placeholder="Ej.: Duda sobre el ayuno"
+              placeholderTextColor={colors.textFaint}
+              maxLength={120}
+            />
+          </View>
 
-        <Text style={[base.meta, { color: colors.warning }]}>
-          ⚠ Si tenés fiebre alta, sangrado o dolor intenso no esperes la respuesta: acudí a la guardia o llamá al 107.
-        </Text>
+          <View style={{ gap: 8 }}>
+            <Text style={base.label}>Mensaje</Text>
+            <TextInput
+              style={[base.input, { minHeight: 110, textAlignVertical: 'top' }]}
+              value={body}
+              onChangeText={setBody}
+              placeholder="Escribí tu consulta…"
+              placeholderTextColor={colors.textFaint}
+              multiline
+              maxLength={2000}
+            />
+          </View>
 
-        {error && <Text style={base.error}>{error}</Text>}
+          <Notice tone="warning" icon="alert-outline">
+            Si tenés fiebre alta, sangrado o dolor intenso no esperes la respuesta: acudí a la guardia o llamá al{' '}
+            <Text style={{ fontWeight: '700' }}>107</Text>.
+          </Notice>
 
-        <TouchableOpacity style={[base.button, sending && { opacity: 0.6 }]} onPress={() => void send()} disabled={sending}>
-          {sending ? <ActivityIndicator color="#fff" /> : <Text style={base.buttonText}>Enviar a recepción</Text>}
-        </TouchableOpacity>
-      </ScrollView>
+          <ErrorText message={error} />
+          <Button label="Enviar a recepción" icon="send-outline" onPress={() => void send()} loading={sending} />
+        </ScrollView>
+      </View>
     );
   }
 
   // ---------------------------------------------------------------
   // Consulta enviada → confirmación + indicaciones
   // ---------------------------------------------------------------
-  if (view === 'sent' && sent) {
+  if (mode === 'sent' && sent) {
     return (
-      <ScrollView style={base.screen} contentContainerStyle={base.content}>
-        <View style={[base.card, { borderLeftWidth: 4, borderLeftColor: colors.success }]}>
-          <Text style={base.cardTitle}>✅ Recibimos tu consulta</Text>
-          <Text style={[base.meta, { marginTop: 6, lineHeight: 19 }]}>
-            La recepción te va a responder dentro de las próximas {sent.responseHours} h
-            (antes del {fmt(sent.inquiry.dueAt)}). Te avisamos por notificación y por email.
-          </Text>
-        </View>
-
-        <Text style={[base.title, { fontSize: 20, marginTop: 8 }]}>Mientras tanto, tené en cuenta</Text>
-        <CareGuideView guide={sent.careGuide} />
-
-        <TouchableOpacity style={[base.button, { marginTop: 8 }]} onPress={() => setView('list')}>
-          <Text style={base.buttonText}>Volver a mis mensajes</Text>
-        </TouchableOpacity>
-      </ScrollView>
+      <View style={base.screen}>
+        <BackHeader title="Consulta enviada" onBack={() => setMode('list')} />
+        <ScrollView contentContainerStyle={base.content}>
+          <Notice tone="success" icon="email-check-outline">
+            <Text style={{ fontWeight: '700' }}>Recibimos tu consulta. </Text>
+            La recepción te va a responder dentro de las próximas {sent.responseHours} h (antes del{' '}
+            {fmtDateTime(sent.inquiry.dueAt)}). Te avisamos por notificación y por email.
+          </Notice>
+          <Text style={base.sectionTitle}>Mientras tanto, tené en cuenta</Text>
+          <CareGuideView guide={sent.careGuide} />
+          <Button label="Volver a mis mensajes" onPress={() => setMode('list')} />
+        </ScrollView>
+      </View>
     );
   }
 
   // ---------------------------------------------------------------
   // Indicaciones y cuidados
   // ---------------------------------------------------------------
-  if (view === 'guide') {
+  if (mode === 'guide') {
     return (
-      <ScrollView style={base.screen} contentContainerStyle={base.content}>
-        <TouchableOpacity onPress={() => setView('list')}>
-          <Text style={{ color: colors.brand, fontSize: 14 }}>← Volver</Text>
-        </TouchableOpacity>
-        <Text style={base.title}>Indicaciones y cuidados</Text>
-        {error && <Text style={base.error}>{error}</Text>}
-        {guide ? <CareGuideView guide={guide} /> : !error && <ActivityIndicator color={colors.brand} />}
-      </ScrollView>
+      <View style={base.screen}>
+        <BackHeader title="Indicaciones y cuidados" onBack={() => setMode('list')} />
+        <ScrollView contentContainerStyle={base.content}>
+          <ErrorText message={error} />
+          {guide ? <CareGuideView guide={guide} /> : !error && <Loading />}
+        </ScrollView>
+      </View>
     );
   }
 
@@ -257,59 +250,59 @@ export default function MessagesScreen() {
     <ScrollView
       style={base.screen}
       contentContainerStyle={base.content}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
     >
-      <Text style={base.title}>Mensajes</Text>
-      <Text style={base.subtitle}>
-        Consultas a recepción · urgentes en {RESPONSE_HOURS.urgente} h, normales en {RESPONSE_HOURS.normal} h
-      </Text>
-      {error && <Text style={base.error}>{error}</Text>}
+      <PageTitle
+        title="Mensajes"
+        subtitle={`Consultas a recepción · urgentes en ${RESPONSE_HOURS.urgente} h, normales en ${RESPONSE_HOURS.normal} h.`}
+      />
 
-      <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
-        <TouchableOpacity style={[base.button, { flex: 1 }]} onPress={openCompose}>
-          <Text style={base.buttonText}>✉️ Nueva consulta</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[base.button, { flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }]}
-          onPress={() => void openGuide()}
-        >
-          <Text style={base.buttonText}>📋 Indicaciones</Text>
-        </TouchableOpacity>
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <Button label="Nueva consulta" icon="email-outline" onPress={openCompose} style={{ flex: 1, paddingHorizontal: 8, gap: 6 }} />
+        <Button label="Indicaciones" icon="clipboard-text-outline" variant="outline" onPress={() => void openGuide()} style={{ flex: 1, paddingHorizontal: 8, gap: 6 }} />
       </View>
 
-      {inquiries.length === 0 && (
-        <Text style={base.empty}>Todavía no enviaste consultas a recepción.</Text>
+      <ErrorText message={error} />
+      {!inquiries && !error && <Loading />}
+      {inquiries?.length === 0 && (
+        <EmptyState
+          icon="email-check-outline"
+          title="Sin consultas enviadas"
+          text="Todavía no enviaste consultas a recepción. Si tenés dudas sobre tu ayuno, medicación o turno, escribinos."
+        />
       )}
 
-      {inquiries.map((q) => {
+      {inquiries?.map((q) => {
         const urg = URGENCY_INFO[q.urgency];
         const answered = q.status === 'respondida';
         const overdue = !answered && new Date(q.dueAt) < new Date();
         return (
           <View key={q.id} style={base.card}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
               <Text style={[base.cardTitle, { flex: 1 }]}>{q.subject}</Text>
-              <View style={[base.badge, { backgroundColor: urg.color }]}>
-                <Text style={base.badgeText}>{urg.label}</Text>
-              </View>
+              <Badge label={urg.label} bg={urg.bg} fg={urg.fg} />
             </View>
-            <Text style={[base.meta, { marginTop: 4 }]}>
-              Enviada {fmt(q.createdAt)}{q.surgery ? ` · ${q.surgery.procedure}` : ''}
-            </Text>
-            <Text style={{ color: colors.text, fontSize: 14, marginTop: 8, lineHeight: 20 }}>{q.body}</Text>
+            <Text style={[base.monoMeta, { fontSize: 12, marginTop: 4 }]}>{fmtDateTime(q.createdAt)}</Text>
+            {q.surgery && <Text style={[base.meta, { fontSize: 13 }]}>Sobre: {q.surgery.procedure}</Text>}
+            <Text style={{ color: colors.text, fontSize: 15, marginTop: 10, lineHeight: 21 }}>{q.body}</Text>
 
             {answered ? (
-              <View style={{ marginTop: 10, padding: 12, borderRadius: 10, backgroundColor: colors.bg }}>
-                <Text style={[base.meta, { color: colors.success }]}>
-                  Respuesta de {q.answeredBy?.fullName ?? 'Recepción'}
-                  {q.answeredAt ? ` · ${fmt(q.answeredAt)}` : ''}
-                </Text>
-                <Text style={{ color: colors.text, fontSize: 14, marginTop: 4, lineHeight: 20 }}>{q.reply}</Text>
+              <View style={{ marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: colors.successContainer, gap: 4 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Icon name="reply-outline" size={18} color={colors.success} />
+                  <Text style={{ color: colors.success, fontSize: 13, fontWeight: '700' }}>
+                    Respuesta de {q.answeredBy?.fullName ?? 'Recepción'}
+                  </Text>
+                </View>
+                <Text style={{ color: colors.text, fontSize: 15, lineHeight: 21 }}>{q.reply}</Text>
               </View>
             ) : (
-              <Text style={[base.meta, { marginTop: 10, color: overdue ? colors.warning : colors.textMuted }]}>
-                ⏳ {overdue ? 'Plazo vencido, recepción te responde a la brevedad' : `Pendiente · respuesta antes del ${fmt(q.dueAt)}`}
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 }}>
+                <Icon name="clock-outline" size={18} color={overdue ? colors.warning : colors.textMuted} />
+                <Text style={[base.meta, { flex: 1, color: overdue ? colors.warning : colors.textMuted }]}>
+                  {overdue ? 'Plazo vencido: recepción te responde a la brevedad' : `Pendiente · respuesta antes del ${fmtDateTime(q.dueAt)}`}
+                </Text>
+              </View>
             )}
           </View>
         );

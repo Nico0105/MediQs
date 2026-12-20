@@ -1,19 +1,20 @@
 // ======================================================
-// Tablero público (src/screens/BoardScreen.tsx)
+// Sala de espera (src/screens/BoardScreen.tsx)
 // Estado de las cirugías del día para FAMILIARES, sin login:
 // consume /api/public/board (sólo códigos anónimos, nunca
 // datos del paciente). Filtro por código, refresco cada 30 s
 // y "tirar para refrescar".
 // ======================================================
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, RefreshControl, Text, TextInput, View } from 'react-native';
+import { FlatList, RefreshControl, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { api } from '../api';
-import { base, colors, statusInfo } from '../theme';
+import { base, colors, fmtTime, mono, statusInfo } from '../theme';
+import { Badge, EmptyState, ErrorText, Icon, PageTitle } from '../components/ui';
 import type { BoardItem } from '../types';
 
 const REFRESH_INTERVAL_MS = 30_000;
 
-export default function BoardScreen() {
+export default function BoardScreen({ onPatientLogin }: { onPatientLogin: () => void }) {
   const [items, setItems] = useState<BoardItem[]>([]);
   const [query, setQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
@@ -44,57 +45,67 @@ export default function BoardScreen() {
   // Filtro por el código público que el familiar tiene en mano.
   const visible = useMemo(() => {
     const q = query.trim().toUpperCase();
-    if (!q) return items;
-    return items.filter((i) => i.publicCode.toUpperCase().includes(q));
+    return q ? items.filter((i) => i.publicCode.toUpperCase().includes(q)) : items;
   }, [items, query]);
 
   return (
-    <View style={base.screen}>
-      <View style={{ padding: 20, paddingBottom: 8 }}>
-        <Text style={base.title}>Cirugías de hoy</Text>
-        <Text style={[base.subtitle, { marginBottom: 12 }]}>Seguimiento para familiares</Text>
-        <TextInput
-          style={base.input}
-          placeholder="Buscar por código (ej. CAT-01)"
-          placeholderTextColor={colors.textFaint}
-          autoCapitalize="characters"
-          value={query}
-          onChangeText={setQuery}
+    <FlatList
+      style={base.screen}
+      data={visible}
+      keyExtractor={(item) => item.id}
+      contentContainerStyle={base.content}
+      keyboardShouldPersistTaps="handled"
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
+      ListHeaderComponent={
+        <View style={{ gap: 16 }}>
+          <PageTitle title="Sala de espera" subtitle="Buscá el código que figura en el comprobante de ingreso." />
+          <View style={[base.input, { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 0 }]}>
+            <Icon name="magnify" size={22} color={colors.textMuted} />
+            <TextInput
+              style={{ flex: 1, paddingVertical: 13, fontSize: 16, color: colors.text, fontFamily: mono }}
+              placeholder="Ej.: FAC-01"
+              placeholderTextColor={colors.textFaint}
+              autoCapitalize="characters"
+              value={query}
+              onChangeText={setQuery}
+            />
+          </View>
+          <ErrorText message={error} />
+        </View>
+      }
+      ListEmptyComponent={
+        <EmptyState
+          icon="television"
+          title={query ? 'Sin resultados' : 'Sin cirugías por ahora'}
+          text={query ? 'No hay ninguna cirugía de hoy con ese código.' : 'Todavía no hay cirugías en curso para hoy.'}
         />
-        {error && <Text style={[base.error, { marginTop: 8 }]}>{error}</Text>}
-      </View>
-
-      <FlatList
-        data={visible}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ padding: 20, paddingTop: 8, gap: 12 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" />}
-        ListEmptyComponent={
-          <Text style={base.empty}>
-            {query ? 'No hay cirugías con ese código.' : 'No hay cirugías programadas para hoy.'}
-          </Text>
-        }
-        renderItem={({ item }) => {
-          const info = statusInfo(item.status, item.waitingRoom);
-          return (
-            <View style={base.card}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={{ color: colors.text, fontSize: 22, fontWeight: '700' }}>{item.publicCode}</Text>
-                <View style={[base.badge, { backgroundColor: info.color }]}>
-                  <Text style={base.badgeText}>{info.label}</Text>
-                </View>
-              </View>
-              <View style={{ flexDirection: 'row', gap: 16, marginTop: 10 }}>
-                <Text style={base.meta}>Quirófano: {item.operatingRoom?.code ?? '—'}</Text>
-                <Text style={base.meta}>
-                  Programada:{' '}
-                  {new Date(item.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </Text>
-              </View>
+      }
+      renderItem={({ item }) => {
+        const info = statusInfo(item.status, item.waitingRoom);
+        return (
+          <View style={base.card}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Text style={{ color: colors.text, fontSize: 24, fontWeight: '700', fontFamily: mono }}>{item.publicCode}</Text>
+              <Badge label={info.label} bg={info.bg} fg={info.fg} />
             </View>
-          );
-        }}
-      />
-    </View>
+            <View style={{ flexDirection: 'row', gap: 16, marginTop: 10 }}>
+              <Text style={base.meta}>{item.operatingRoom?.name ?? 'Quirófano a confirmar'}</Text>
+              <Text style={[base.meta, { fontFamily: mono }]}>{fmtTime(item.scheduledAt)} hs</Text>
+            </View>
+          </View>
+        );
+      }}
+      ListFooterComponent={
+        <View style={{ gap: 12, marginTop: 8 }}>
+          <Text style={[base.meta, { fontSize: 12, textAlign: 'center' }]}>
+            Por privacidad (Ley 25.326) sólo se muestra el código de seguimiento.
+          </Text>
+          <TouchableOpacity onPress={onPatientLogin} style={{ flexDirection: 'row', justifyContent: 'center', gap: 6 }}>
+            <Icon name="account-outline" size={18} color={colors.primary} />
+            <Text style={{ color: colors.primary, fontWeight: '700' }}>¿Sos el paciente? Ingresá a tu portal</Text>
+          </TouchableOpacity>
+        </View>
+      }
+    />
   );
 }

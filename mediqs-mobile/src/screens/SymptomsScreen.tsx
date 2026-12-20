@@ -6,10 +6,18 @@
 // muestra el historial de reportes anteriores.
 // ======================================================
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { api, getErrorMessage } from '../api';
-import { base, colors } from '../theme';
+import { base, colors, fmtDateTime, mono } from '../theme';
+import { Badge, Button, ErrorText, Notice, PageTitle } from '../components/ui';
 import { SYMPTOM_LABEL, SYMPTOM_OPTIONS, type SymptomReport } from '../types';
+
+/** Color de la insignia de dolor según la intensidad. */
+function painTone(level: number) {
+  if (level >= 8) return { bg: colors.dangerContainer, fg: colors.danger };
+  if (level >= 4) return { bg: colors.warningContainer, fg: colors.warning };
+  return { bg: colors.surfaceLow, fg: colors.textMuted };
+}
 
 export default function SymptomsScreen() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -17,6 +25,7 @@ export default function SymptomsScreen() {
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reports, setReports] = useState<SymptomReport[]>([]);
 
@@ -31,9 +40,8 @@ export default function SymptomsScreen() {
   useEffect(() => { void load(); }, [load]);
 
   function toggle(value: string) {
-    setSelected((prev) =>
-      prev.includes(value) ? prev.filter((s) => s !== value) : [...prev, value],
-    );
+    setSaved(false);
+    setSelected((prev) => (prev.includes(value) ? prev.filter((s) => s !== value) : [...prev, value]));
   }
 
   async function submit() {
@@ -41,11 +49,7 @@ export default function SymptomsScreen() {
     setSaved(false);
     setSaving(true);
     try {
-      await api.post('/api/me/symptoms', {
-        symptoms: selected,
-        painLevel,
-        notes: notes || null,
-      });
+      await api.post('/api/me/symptoms', { symptoms: selected, painLevel, notes: notes || null });
       setSelected([]);
       setPainLevel(0);
       setNotes('');
@@ -58,89 +62,119 @@ export default function SymptomsScreen() {
     }
   }
 
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await load();
+    setRefreshing(false);
+  }, [load]);
+
+  const alarm = painLevel >= 8 || selected.includes('sangrado') || selected.includes('fiebre');
+
   return (
-    <ScrollView style={base.screen} contentContainerStyle={base.content}>
-      <Text style={base.title}>¿Cómo te sentís hoy?</Text>
-      <Text style={base.subtitle}>Marcá tus síntomas y tu nivel de dolor.</Text>
+    <ScrollView
+      style={base.screen}
+      contentContainerStyle={base.content}
+      keyboardShouldPersistTaps="handled"
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
+    >
+      <PageTitle title="¿Cómo te sentís hoy?" subtitle="Marcá tus síntomas y tu nivel de dolor." />
 
-      {/* Selección de síntomas */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
-        {SYMPTOM_OPTIONS.map((s) => {
-          const active = selected.includes(s.value);
-          return (
-            <TouchableOpacity
-              key={s.value}
-              onPress={() => toggle(s.value)}
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: active ? colors.brand : colors.card,
-                borderWidth: 1,
-                borderColor: active ? colors.brand : colors.border,
-              }}
-            >
-              <Text style={{ color: colors.text, fontSize: 14 }}>{s.label}</Text>
-            </TouchableOpacity>
-          );
-        })}
+      <View style={[base.card, { gap: 16 }]}>
+        {/* Selección de síntomas */}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {SYMPTOM_OPTIONS.map((s) => {
+            const active = selected.includes(s.value);
+            return (
+              <TouchableOpacity key={s.value} onPress={() => toggle(s.value)} style={[base.chip, active && base.chipActive]}>
+                <Text style={[base.chipText, active && base.chipTextActive]}>{s.label}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        {/* Nivel de dolor 0-10 */}
+        <View style={{ gap: 8 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={base.label}>Nivel de dolor</Text>
+            <Text style={{ fontFamily: mono, color: painLevel >= 8 ? colors.danger : colors.primary, fontWeight: '600' }}>
+              {painLevel}/10
+            </Text>
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            {Array.from({ length: 11 }, (_, n) => {
+              const active = painLevel === n;
+              const activeBg = n >= 8 ? colors.danger : colors.primary;
+              return (
+                <TouchableOpacity
+                  key={n}
+                  onPress={() => { setPainLevel(n); setSaved(false); }}
+                  style={{
+                    flexGrow: 1,
+                    flexBasis: '14%',
+                    height: 42,
+                    borderRadius: 10,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    borderWidth: 1,
+                    borderColor: active ? activeBg : colors.border,
+                    backgroundColor: active ? activeBg : colors.surfaceLow,
+                  }}
+                >
+                  <Text style={{ fontFamily: mono, fontSize: 15, color: active ? colors.onPrimary : colors.text }}>{n}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={[base.meta, { fontSize: 12 }]}>Sin dolor</Text>
+            <Text style={[base.meta, { fontSize: 12 }]}>Muy intenso</Text>
+          </View>
+        </View>
+
+        <View style={{ gap: 8 }}>
+          <Text style={base.label}>Observaciones (opcional)</Text>
+          <TextInput
+            style={[base.input, { backgroundColor: colors.surfaceLow }]}
+            placeholder="Ej.: Me arde al parpadear"
+            placeholderTextColor={colors.textFaint}
+            value={notes}
+            onChangeText={setNotes}
+            multiline
+          />
+        </View>
+
+        {alarm && (
+          <Notice tone="warning" icon="alert-outline">
+            Tu médico va a recibir una alerta. Si empeora, acudí a la guardia o llamá al 107.
+          </Notice>
+        )}
+        <ErrorText message={error} />
+        {saved && <Notice tone="success" icon="check-circle-outline">Síntomas registrados. ¡Gracias!</Notice>}
+
+        <Button
+          label={selected.length === 0 ? 'Elegí al menos un síntoma' : 'Registrar síntomas'}
+          onPress={() => void submit()}
+          loading={saving}
+          disabled={selected.length === 0}
+        />
       </View>
-
-      {/* Nivel de dolor 0-10 */}
-      <Text style={[base.cardTitle, { marginTop: 12 }]}>Nivel de dolor: {painLevel}/10</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        {Array.from({ length: 11 }, (_, n) => (
-          <TouchableOpacity
-            key={n}
-            onPress={() => setPainLevel(n)}
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 8,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: painLevel === n ? (n >= 8 ? colors.danger : colors.brand) : colors.card,
-            }}
-          >
-            <Text style={{ color: colors.text, fontWeight: '600' }}>{n}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      <TextInput
-        style={[base.input, { marginTop: 8 }]}
-        placeholder="Observaciones (opcional)"
-        placeholderTextColor={colors.textFaint}
-        value={notes}
-        onChangeText={setNotes}
-        multiline
-      />
-
-      {error && <Text style={base.error}>{error}</Text>}
-      {saved && <Text style={{ color: colors.success, fontSize: 14 }}>✓ Síntomas registrados. ¡Gracias!</Text>}
-
-      <TouchableOpacity
-        style={[base.button, { opacity: selected.length === 0 || saving ? 0.5 : 1 }]}
-        disabled={selected.length === 0 || saving}
-        onPress={() => void submit()}
-      >
-        {saving ? <ActivityIndicator color="#fff" /> : <Text style={base.buttonText}>Registrar síntomas</Text>}
-      </TouchableOpacity>
 
       {/* Historial de reportes */}
-      <Text style={[base.cardTitle, { marginTop: 20 }]}>Mis reportes anteriores</Text>
+      <Text style={base.sectionTitle}>Mis reportes anteriores</Text>
       {reports.length === 0 && <Text style={base.meta}>Todavía no registraste síntomas.</Text>}
-      {reports.map((r) => (
-        <View key={r.id} style={base.card}>
-          <Text style={{ color: colors.text, fontSize: 14 }}>
-            {r.symptoms.map((s) => SYMPTOM_LABEL[s] ?? s).join(' · ')}
-          </Text>
-          <Text style={[base.meta, { marginTop: 4 }]}>
-            Dolor {r.painLevel}/10 · {new Date(r.reportedAt).toLocaleString()}
-          </Text>
-          {r.notes && <Text style={[base.meta, { marginTop: 2 }]}>{r.notes}</Text>}
-        </View>
-      ))}
+      {reports.map((r) => {
+        const tone = painTone(r.painLevel);
+        return (
+          <View key={r.id} style={base.card}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+              <Text style={[base.cardTitle, { flex: 1 }]}>{r.symptoms.map((s) => SYMPTOM_LABEL[s] ?? s).join(', ')}</Text>
+              <Badge label={`Dolor ${r.painLevel}/10`} bg={tone.bg} fg={tone.fg} monoText />
+            </View>
+            {r.notes && <Text style={[base.meta, { marginTop: 6 }]}>{r.notes}</Text>}
+            <Text style={[base.monoMeta, { fontSize: 12, marginTop: 6 }]}>{fmtDateTime(r.reportedAt)}</Text>
+          </View>
+        );
+      })}
     </ScrollView>
   );
 }
