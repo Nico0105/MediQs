@@ -7,6 +7,7 @@
 // ======================================================
 import { useState } from 'react';
 import {
+  Image,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
@@ -45,7 +46,12 @@ export default function LoginScreen({ onLogin }: { onLogin: (user: SessionUser) 
       style={[base.screen, { justifyContent: 'center', padding: 24 }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Text style={[base.title, { fontSize: 32 }]}>MediQs</Text>
+      <Image
+        source={require('../../assets/logo.png')}
+        accessibilityLabel="MediQs — Seguimiento de cirugías"
+        resizeMode="contain"
+        style={{ width: '100%', height: 96, marginBottom: 20 }}
+      />
       <Text style={[base.subtitle, { marginBottom: 24 }]}>
         Ingresá con el email que diste en el hospital y tu DNI
       </Text>
