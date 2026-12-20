@@ -2,7 +2,7 @@ from comun import *
 from datetime import date
 
 # ======================================================= Gantt
-START, END = date(2026,4,1), date(2027,3,1)
+START, END = date(2026,4,1), date(2027,1,1)
 SPAN = (END-START).days
 fases = [
  ("Análisis", [
@@ -32,16 +32,16 @@ fases = [
   ("Nombre MediQs y documentación del sistema", date(2026,10,14), date(2026,11,11), "ok"),
   ("App móvil: portal del paciente · PL04 v1.1", date(2026,11,1), date(2026,11,17), "ok"),
  ]),
- ("Cierre", [
-  ("Correcciones PL04 v1.2 (alertas, sala, login, marco legal)", date(2026,11,18), date(2026,12,20), "ok"),
-  ("Despliegue en Render", date(2026,12,18), date(2026,12,22), "cur"),
-  ("APK Android (EAS Build)", date(2026,12,22), date(2027,1,15), "pen"),
-  ("Pruebas de aceptación con casos de prueba", date(2027,1,5), date(2027,1,29), "pen"),
-  ("Entrega final y defensa (estimado)", date(2027,2,1), date(2027,2,26), "pen"),
+ ("Cierre y entrega", [
+  ("Correcciones PL04 v1.2 (alertas, sala, login, marco legal)", date(2026,11,18), date(2026,12,19), "ok"),
+  ("Ejecución de casos de prueba y revisión final", date(2026,12,14), date(2026,12,20), "ok"),
+  ("Despliegue en Render (web, API y base de datos)", date(2026,12,18), date(2026,12,20), "ok"),
+  ("Documentación final subida a Drive", date(2026,12,20), date(2026,12,20), "ok"),
+  ("Entrega final del proyecto", date(2026,12,21), date(2026,12,21), "pen"),
  ]),
 ]
 COL = {"ok":"#2f8f6b","cur":"#3b9bd1","pen":"#b9c3c6"}
-meses = ["Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","Ene 27","Feb 27"]
+meses = ["Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"]
 def pct(d): return (d-START).days/SPAN*100
 rows=""
 for fase, tareas in fases:
@@ -49,7 +49,7 @@ for fase, tareas in fases:
     for name, a, b, st in tareas:
         rows += (f'<div class="g-row"><div class="g-name">{name}</div><div class="g-track">'
                  f'<div class="g-bar" style="left:{pct(a):.2f}%;width:{max(pct(b)-pct(a),0.8):.2f}%;background:{COL[st]}"></div></div>'
-                 f'<div class="g-date">{a:%d/%m} – {b:%d/%m}</div></div>')
+                 f'<div class="g-date">{f"{a:%d/%m}" if a==b else f"{a:%d/%m} – {b:%d/%m}"}</div></div>')
 grid = "".join(f'<div class="g-m" style="left:{pct(date(2026+(4+i-1)//12,(4+i-1)%12+1,1)):.2f}%">{m}</div>' for i,m in enumerate(meses))
 today = pct(date(2026,12,20))
 gantt = f"""<style>
@@ -85,12 +85,14 @@ hitos = [
  ("Flujo de estados simplificado","23/09/2026","Migración 20260923120000_simplify_surgery_flow"),
  ("Propuesta PL04 v1.1","17/11/2026","Devolución del profesor"),
  ("Alertas clínicas validadas por el médico · PL04 v1.2","20/12/2026","Migración 20261220120000_clinical_alerts"),
- ("Sistema desplegado en Render","Diciembre 2026","Web, API y base de datos en Render"),
+ ("Sistema desplegado en Render","20/12/2026","Web, API y base de datos en Render (mediqs-s71i.onrender.com)"),
+ ("Entrega final del proyecto","21/12/2026","Documentación v1.2, sistema desplegado y repositorio"),
 ]
 body = f"""<h1>Diagrama de Gantt</h1>
 <p>Planificación del proyecto. Las tareas de diseño y desarrollo se ubicaron según las fechas reales de los
-commits y migraciones del repositorio; el cierre (APK, pruebas de aceptación y defensa) es estimado y se ajusta
-al calendario de la cátedra.</p>
+commits y migraciones del repositorio. Todo el trabajo queda cerrado antes de la <b>entrega final del 21/12/2026</b>:
+correcciones de la versión 1.2, ejecución de los casos de prueba, despliegue en Render y documentación final.
+La generación del APK de Android (perfil ya configurado en <i>eas.json</i>) queda fuera de esta entrega.</p>
 {gantt}
 <h2 class="pb">Hitos</h2>
 {table(["Hito","Fecha","Evidencia"], hitos)}"""
