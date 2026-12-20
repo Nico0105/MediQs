@@ -5,7 +5,7 @@ body = f"""<h1>Manual de usuario</h1>
 <p>Cómo usar MediQs según tu rol: el personal del hospital trabaja en el panel web, el paciente sigue su cirugía
 desde el portal web o la app, y los familiares miran la pantalla de la sala de espera.</p>
 <h2>1. Acceso al sistema</h2>
-{ol(["Abrí el sistema en el navegador (versión publicada en Render o, en desarrollo, http://localhost:3000).",
+{ol(["Abrí el sistema en el navegador: versión publicada en Render (https://mediqs-s71i.onrender.com) o, en desarrollo, http://localhost:3000.",
  "<b>Personal del hospital:</b> elegí «Personal del hospital» e ingresá tu email y contraseña. No hay registro público: las cuentas las crea el administrador.",
  "<b>Paciente:</b> elegí «Soy paciente» e ingresá el email que dejaste en la clínica y tu DNI (con o sin puntos). La primera vez se crea tu cuenta automáticamente.",
  "Según tu rol, el sistema te lleva a Inicio (personal) o a Mi seguimiento (paciente). Para salir, abrí el menú de tu avatar y elegí cerrar sesión."])}

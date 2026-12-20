@@ -3,10 +3,10 @@ digraph E {
   node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#e9f3f4", color="#0a6a6e", fontcolor="#16323a"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#5b7a80", fontcolor="#5b7a80"];
   ini [shape=circle, label="", width=0.2, style=filled, fillcolor="#16323a"];
-  programada; en_quirofano [label="en_quirofano"]; esperando [label="esperando_en_sala (N)"]; postoperatorio; alta [peripheries=2]; cancelada [peripheries=2, fillcolor="#f3f4f6", color="#9ca3af"];
+  programada [label="Programada"]; en_quirofano [label="En quirófano"]; esperando [label="Esperando en sala (N)"]; postoperatorio [label="Postoperatorio"]; alta [label="Alta", peripheries=2]; cancelada [label="Cancelada", peripheries=2, fillcolor="#f3f4f6", color="#9ca3af"];
   ini -> programada;
   programada -> en_quirofano [label="checklist completo\n(registra inicio)"];
   en_quirofano -> esperando [label="N° de sala\n(registra fin)"];
-  esperando -> postoperatorio; postoperatorio -> alta [label="email + push"];
+  esperando -> postoperatorio; postoperatorio -> alta [label="email + notificación push"];
   programada -> cancelada [label="sólo si está programada"];
 }

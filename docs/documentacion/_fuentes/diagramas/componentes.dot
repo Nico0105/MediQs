@@ -3,30 +3,30 @@ digraph C {
   node [fontname="DejaVu Sans", fontsize=10, shape=component, style=filled, fillcolor="#e9f3f4", color="#5b7a80", fontcolor="#16323a"];
   edge [color="#5b7a80", fontname="DejaVu Sans", fontsize=9, fontcolor="#5b7a80", arrowsize=0.7];
   subgraph cluster_web {
-    label="Frontend web (React + Vite)"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#cfe3e4"; bgcolor="white";
+    label="Aplicación web (React + Vite)"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#cfe3e4"; bgcolor="white";
     paginas [label="Páginas\n(Acceso, Inicio, Pacientes, Historia clínica,\nCirugías, Agenda, Alertas, Notificaciones,\nUsuarios, Mi seguimiento, Sala de espera)"];
-    nav [label="Navegación /\nRutas protegidas por permiso"];
-    cliente [label="Cliente de API\n(REST + Socket.IO + FCM web)"];
+    nav [label="Navegación /\nrutas protegidas por permiso"];
+    cliente [label="Cliente de la API\n(REST + Socket.IO + notificaciones web)"];
     paginas -> nav [arrowhead=none]; paginas -> cliente [arrowhead=none];
   }
   subgraph cluster_mob {
     label="App móvil (React Native + Expo)"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#cfe3e4"; bgcolor="white";
     pantallas [label="Pantallas\n(Tablero público, Ingresar, Cirugías,\nSíntomas, Seguimiento, Mensajes, Perfil)"];
-    apimob [label="Cliente de API\n(REST + sesión segura + push)"];
+    apimob [label="Cliente de la API\n(REST + sesión segura + notificaciones push)"];
     pantallas -> apimob [arrowhead=none];
   }
   subgraph cluster_be {
-    label="Backend (Node.js + Express)"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#cfe3e4"; bgcolor="white";
-    rutas [label="Rutas por recurso\n(auth, usuarios, pacientes, cirugías, quirófanos,\nturnos, checklist, síntomas, postoperatorio,\nhistoria, alertas, mensajes, consultas, me, pública)"];
-    mw [label="Middleware\n(autenticación JWT / permisos por rol / errores)"];
-    libs [label="Librerías\n(Prisma, JWT, tiempo real Socket.IO,\nalertas clínicas, notificaciones, scheduler)"];
+    label="Servidor (Node.js + Express)"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#cfe3e4"; bgcolor="white";
+    rutas [label="Rutas por recurso\n(autenticación, usuarios, pacientes, cirugías, quirófanos,\nturnos, checklist, síntomas, postoperatorio, historia,\nalertas, mensajes, consultas, portal del paciente, pública)"];
+    mw [label="Capa de seguridad\n(autenticación JWT / permisos por rol / manejo de errores)"];
+    libs [label="Librerías\n(Prisma, JWT, tiempo real Socket.IO,\nalertas clínicas, notificaciones, tareas programadas)"];
     rutas -> mw [arrowhead=none]; rutas -> libs [arrowhead=none];
   }
   db [label="Base de datos\n(PostgreSQL)", shape=cylinder];
-  fcm [label="Firebase Cloud Messaging\n(push)", shape=box3d, fillcolor="#fff7ea", color="#c99a4b"];
-  brevo [label="Brevo API\n(emails)", shape=box3d, fillcolor="#fff7ea", color="#c99a4b"];
-  cliente -> rutas [label="REST /api + WebSocket"];
-  apimob -> rutas [label="REST /api"];
-  libs -> db [label="Prisma / SQL"];
+  fcm [label="Firebase Cloud Messaging\n(notificaciones push)", shape=box3d, fillcolor="#fff7ea", color="#c99a4b"];
+  brevo [label="Brevo\n(envío de emails)", shape=box3d, fillcolor="#fff7ea", color="#c99a4b"];
+  cliente -> rutas [label="API REST + WebSocket"];
+  apimob -> rutas [label="API REST"];
+  libs -> db [label="Prisma (SQL)"];
   libs -> fcm [label="HTTPS"]; libs -> brevo [label="HTTPS"];
 }

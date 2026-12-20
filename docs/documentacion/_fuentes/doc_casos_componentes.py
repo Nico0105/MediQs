@@ -79,22 +79,23 @@ write("MediQs - Casos de uso", ficha("MediQs - Casos de uso", body))
 # ------------------------------------------------------- Diagrama de componentes
 body = f"""
 <h1>Diagrama de componentes</h1>
-<p>Componentes principales del frontend web, de la app móvil y del backend, y sus interfaces de comunicación.
-El frontend expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
+<p>Componentes principales de la aplicación web, de la app móvil y del servidor, y sus interfaces de comunicación.
+La aplicación web expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
 Notificaciones, Usuarios, Mi seguimiento y Sala de espera), un contenedor de navegación con rutas protegidas
-por permiso y un cliente de API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
-misma API REST. El backend agrupa las rutas por recurso, un middleware de autenticación, permisos y manejo de
-errores, y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y recordatorios),
-que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (push) y Brevo (emails).</p>
+por permiso y un cliente de la API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
+misma API REST. El servidor agrupa las rutas por recurso, una capa de seguridad (autenticación, permisos por rol y
+manejo de errores) y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y
+recordatorios), que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (notificaciones
+push) y Brevo (envío de emails). En Render, el mismo servidor publica también la aplicación web.</p>
 {fig("componentes.png","Figura 1. Diagrama de componentes.", width="88%")}
 <h2>Interfaces</h2>
 {table(["Interfaz","Origen → destino","Uso"],[
- ("REST /api (JSON + JWT)","Web y app → Backend","Operaciones de negocio, autenticación y portal del paciente (/api/me)."),
- ("WebSocket (Socket.IO)","Backend → Web","Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales."),
- ("REST pública /api/public/board","Pantalla de sala y app → Backend","Cirugías del día con código de seguimiento, ubicación y etapa (sin login)."),
- ("Prisma / SQL","Backend → PostgreSQL","Persistencia con migraciones versionadas."),
- ("HTTPS FCM","Backend → Firebase","Notificaciones push al paciente (web y móvil)."),
- ("HTTPS Brevo","Backend → Brevo","Emails transaccionales con auditoría en EmailLog."),
+ ("REST /api (JSON + JWT)","Web y app → Servidor","Operaciones de negocio, autenticación y portal del paciente (/api/me)."),
+ ("WebSocket (Socket.IO)","Servidor → Web","Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales."),
+ ("REST pública /api/public/board","Pantalla de sala y app → Servidor","Cirugías del día con código de seguimiento, ubicación y etapa (sin login)."),
+ ("Prisma / SQL","Servidor → PostgreSQL","Persistencia con migraciones versionadas."),
+ ("HTTPS FCM","Servidor → Firebase","Notificaciones push al paciente (web y móvil)."),
+ ("HTTPS Brevo","Servidor → Brevo","Emails transaccionales con auditoría en RegistroEmail (EmailLog)."),
 ])}
 """
 write("MediQs - Diagrama de componentes", ficha("MediQs - Diagrama de componentes", body))

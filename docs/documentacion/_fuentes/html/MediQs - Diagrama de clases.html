@@ -31,8 +31,9 @@ figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px
 <h1>Diagrama de clases</h1>
 <p>Clases del dominio de MediQs con sus atributos y operaciones principales, y el servicio de notificaciones
 que usan (Socket.IO para tiempo real, Firebase Cloud Messaging para push y Brevo para emails). En rojo se
-destaca <b>ClinicalAlert</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
+destaca <b>AlertaClínica</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
 exclusivamente un usuario con rol médico.</p>
 <figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/clases.png" style="width:100%"><figcaption>Figura 1. Diagrama de clases del dominio.</figcaption></figure>
+<p class="small muted">Los nombres se muestran en español; su equivalente en el código figura en el documento DER (por ejemplo, Cirugía = <code>Surgery</code>, AlertaClínica = <code>ClinicalAlert</code>).</p>
 <h2>Reglas de negocio representadas</h2>
-<ul><li><b>Surgery.cambiarEstado</b>: sólo transiciones válidas; requiere checklist completo; «esperando en sala» exige número de sala.</li><li><b>Patient.loginPaciente</b>: email de la ficha + DNI; crea la cuenta con rol paciente en el primer ingreso.</li><li><b>ClinicalAlert.validar</b>: sólo rol médico, con observación obligatoria; registra médico y fecha.</li><li><b>SurgeryChecklistItem</b>: se copia de la plantilla activa (snapshot); el personal verifica y el paciente puede marcar «Lo hice».</li></ul></body></html>
+<ul><li><b>Cirugía.cambiarEstado</b>: sólo transiciones válidas; requiere checklist completo; «esperando en sala» exige número de sala.</li><li><b>Paciente.iniciarSesionPaciente</b>: email de la ficha + DNI; crea la cuenta con rol paciente en el primer ingreso.</li><li><b>AlertaClínica.validar</b>: sólo rol médico, con observación obligatoria; registra médico y fecha.</li><li><b>ItemChecklist</b>: se copia de la plantilla activa (snapshot); el personal verifica y el paciente puede marcar «Lo hice».</li></ul></body></html>

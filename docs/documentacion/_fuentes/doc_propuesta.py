@@ -171,15 +171,15 @@ El resto del personal clínico la ve pero no puede validarla. El sistema no diag
 <h2>7. Tecnologías y APIs</h2>
 {table(["Tecnología","Implementación"],[
  ("Lenguaje","TypeScript (web, backend y app móvil)"),
- ("Frontend web","React + Vite + Tailwind CSS"),
+ ("Aplicación web (frontend)","React + Vite + Tailwind CSS"),
  ("Aplicación móvil","React Native + Expo (Android)"),
- ("Backend","Node.js + Express"),
+ ("Servidor (backend)","Node.js + Express"),
  ("Base de datos y ORM","PostgreSQL + Prisma ORM"),
  ("Autenticación","JWT (personal: email + contraseña; paciente: email + DNI)"),
  ("Tiempo real","<b>Socket.IO</b> (panel interno y pantalla de sala). No se usa Pusher."),
  ("Notificaciones push","Firebase Cloud Messaging"),
  ("Emails","Brevo API"),
- ("Despliegue","Render (API + sitio web estático + PostgreSQL administrado)"),
+ ("Despliegue","Render: un web service (API REST, Socket.IO y aplicación web) + PostgreSQL administrado"),
  ("Control de versiones","Git + GitHub")], "ids")}
 <h3>7.1 Diferencial del proyecto</h3>
 {ul(["Seguimiento completo del paciente en las tres etapas.","Información en tiempo real para el equipo, el paciente y la familia.","Pantalla de sala que informa sin exponer datos personales.","Alertas de complicaciones que llegan al médico para su validación.","Enfoque en clínicas especializadas y menor carga operativa."])}

@@ -30,14 +30,15 @@ figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px
 <div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
 
 <h1>Diagrama de componentes</h1>
-<p>Componentes principales del frontend web, de la app móvil y del backend, y sus interfaces de comunicación.
-El frontend expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
+<p>Componentes principales de la aplicación web, de la app móvil y del servidor, y sus interfaces de comunicación.
+La aplicación web expone páginas (Acceso, Inicio, Pacientes, Historia clínica, Cirugías, Agenda, Alertas,
 Notificaciones, Usuarios, Mi seguimiento y Sala de espera), un contenedor de navegación con rutas protegidas
-por permiso y un cliente de API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
-misma API REST. El backend agrupa las rutas por recurso, un middleware de autenticación, permisos y manejo de
-errores, y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y recordatorios),
-que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (push) y Brevo (emails).</p>
+por permiso y un cliente de la API que combina REST y WebSocket (Socket.IO). La app móvil del paciente consume la
+misma API REST. El servidor agrupa las rutas por recurso, una capa de seguridad (autenticación, permisos por rol y
+manejo de errores) y una capa de librerías (Prisma, JWT, tiempo real, alertas clínicas, notificaciones y
+recordatorios), que se comunica con PostgreSQL y con los servicios externos Firebase Cloud Messaging (notificaciones
+push) y Brevo (envío de emails). En Render, el mismo servidor publica también la aplicación web.</p>
 <figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/componentes.png" style="width:88%"><figcaption>Figura 1. Diagrama de componentes.</figcaption></figure>
 <h2>Interfaces</h2>
-<table class=""><thead><tr><th>Interfaz</th><th>Origen → destino</th><th>Uso</th></tr></thead><tbody><tr><td>REST /api (JSON + JWT)</td><td>Web y app → Backend</td><td>Operaciones de negocio, autenticación y portal del paciente (/api/me).</td></tr><tr><td>WebSocket (Socket.IO)</td><td>Backend → Web</td><td>Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales.</td></tr><tr><td>REST pública /api/public/board</td><td>Pantalla de sala y app → Backend</td><td>Cirugías del día con código de seguimiento, ubicación y etapa (sin login).</td></tr><tr><td>Prisma / SQL</td><td>Backend → PostgreSQL</td><td>Persistencia con migraciones versionadas.</td></tr><tr><td>HTTPS FCM</td><td>Backend → Firebase</td><td>Notificaciones push al paciente (web y móvil).</td></tr><tr><td>HTTPS Brevo</td><td>Backend → Brevo</td><td>Emails transaccionales con auditoría en EmailLog.</td></tr></tbody></table>
+<table class=""><thead><tr><th>Interfaz</th><th>Origen → destino</th><th>Uso</th></tr></thead><tbody><tr><td>REST /api (JSON + JWT)</td><td>Web y app → Servidor</td><td>Operaciones de negocio, autenticación y portal del paciente (/api/me).</td></tr><tr><td>WebSocket (Socket.IO)</td><td>Servidor → Web</td><td>Eventos surgery:* y alert:* para refrescar panel, alertas y pantalla de sala. Sin datos personales.</td></tr><tr><td>REST pública /api/public/board</td><td>Pantalla de sala y app → Servidor</td><td>Cirugías del día con código de seguimiento, ubicación y etapa (sin login).</td></tr><tr><td>Prisma / SQL</td><td>Servidor → PostgreSQL</td><td>Persistencia con migraciones versionadas.</td></tr><tr><td>HTTPS FCM</td><td>Servidor → Firebase</td><td>Notificaciones push al paciente (web y móvil).</td></tr><tr><td>HTTPS Brevo</td><td>Servidor → Brevo</td><td>Emails transaccionales con auditoría en RegistroEmail (EmailLog).</td></tr></tbody></table>
 </body></html>

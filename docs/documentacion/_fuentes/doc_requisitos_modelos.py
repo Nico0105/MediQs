@@ -67,7 +67,7 @@ RNF = [
  ("RNF-06","Usabilidad","Interfaz en español, responsive (celular, tablet y escritorio), tipografía grande en la pantalla de sala y estados de carga, error y vacío."),
  ("RNF-07","Rendimiento","Actualizaciones por WebSocket en lugar de recargas; carga diferida por página; el tablero responde en menos de 2 s con el volumen del MVP."),
  ("RNF-08","Mantenibilidad","TypeScript en los tres proyectos, validación de entradas con Zod, configuración centralizada y migraciones versionadas."),
- ("RNF-09","Portabilidad y despliegue","Backend, web y app independientes; configuración por variables de entorno; despliegue en Render (web service + sitio estático + PostgreSQL administrado) con HTTPS."),
+ ("RNF-09","Portabilidad y despliegue","Servidor, web y app como módulos independientes; configuración por variables de entorno; despliegue en Render con un único web service (API, Socket.IO y aplicación web en el mismo origen) y PostgreSQL administrado, con HTTPS."),
 ]
 body = "<h1>Requisitos funcionales y no funcionales</h1>"
 body += "<p>Requisitos de la versión actual de MediQs (MVP). Prioridad: A = esencial, M = importante. El permiso indicado es el que valida el backend.</p>"
@@ -79,12 +79,13 @@ body += "<h2>Requisitos no funcionales</h2>" + table(["ID","Categoría","Requisi
 write("MediQs - Requisitos funcionales y no funcionales", ficha("MediQs - Requisitos funcionales y no funcionales", body))
 
 # ======================================================= DER
-dic = [
+from traducir_diagramas import ENT, ENUM, CAMPO
+desc = [
  ("User","Cuenta de acceso (personal o paciente). Email único, contraseña con hash, estado activo."),
- ("UserRole","Roles de cada usuario (un usuario puede tener varios). Enum AppRole."),
- ("Patient","Ficha del paciente. DNI único, baja lógica (deletedAt) y vínculo opcional a su cuenta (userId)."),
+ ("UserRole","Roles de cada usuario (un usuario puede tener varios). Enumeración Rol."),
+ ("Patient","Ficha del paciente. DNI único, baja lógica (eliminado_en) y vínculo opcional a su cuenta (id_usuario)."),
  ("OperatingRoom","Quirófanos (código, nombre, piso, activo)."),
- ("Surgery","Cirugía con código de seguimiento público (publicCode), estado, horarios, quirófano y sala de espera."),
+ ("Surgery","Cirugía con código de seguimiento público, estado, horarios, quirófano y sala de espera."),
  ("SurgeryStatusHistory","Historial de cambios de estado: quién, cuándo y nota."),
  ("SurgeryCodeCounter","Último número usado por prefijo para generar códigos correlativos (CAT-01, CAT-02…)."),
  ("Appointment","Turnos (consulta, prequirúrgica, control, estudio) y su estado."),
@@ -92,33 +93,48 @@ dic = [
  ("SurgeryChecklistItem","Ítem del checklist de una cirugía: verificación del personal y marca propia del paciente."),
  ("SymptomReport","Reporte de síntomas del paciente (lista de síntomas, dolor 0–10, observaciones)."),
  ("PostopRecord","Control postoperatorio del equipo (estado, evolución, medicación, cumplimiento)."),
- ("ClinicalAlert","Alerta de posible complicación generada por un síntoma o control; estado pendiente / confirmada / descartada y médico que la validó."),
+ ("ClinicalAlert","Alerta de posible complicación generada por un síntoma o un control; estado pendiente / confirmada / descartada y médico que la validó."),
  ("PatientMessage","Mensaje del médico al paciente y resultado del envío por email."),
  ("PatientInquiry","Consulta del paciente a recepción, urgencia, vencimiento y respuesta."),
  ("FcmToken","Tokens de dispositivos para notificaciones push."),
  ("EmailLog","Auditoría de emails enviados, fallidos u omitidos."),
 ]
+dic = [(ENT[m], d, f"<code>{m}</code>") for m, d in desc]
+enums = [(v, f"<code>{k}</code>") for k, v in ENUM.items()]
+pares = sorted(((v, k) for k, v in CAMPO.items() if k != "pass"), key=lambda x: x[0])
+mitad = (len(pares) + 1) // 2
+izq, der_ = pares[:mitad], pares[mitad:] + [("", "")] * (mitad - len(pares[mitad:]))
+attrs = [(a, f"<code>{b}</code>" if b else "", c, f"<code>{d}</code>" if d else "") for (a, b), (c, d) in zip(izq, der_)]
 body = f"""<h1>DER — Diagrama entidad-relación</h1>
-<p>Modelo de datos de MediQs sobre PostgreSQL, generado a partir del esquema de Prisma
-(<code>backend/prisma/schema.prisma</code>), que es la fuente de verdad. PK: clave primaria; FK: clave foránea;
-UQ: valor único. La pata de gallo indica el lado «muchos»; el círculo indica que la relación es opcional.</p>
+<p>Modelo de datos de MediQs sobre PostgreSQL, construido a partir del esquema de Prisma
+(<code>backend/prisma/schema.prisma</code>), que es la fuente de verdad. Las entidades, atributos y tipos se
+muestran en español; las tablas de correspondencia de abajo indican el nombre exacto que tiene cada uno en el
+código. PK: clave primaria; FK: clave foránea; UQ: valor único. La pata de gallo indica el lado «muchos»; el
+círculo indica que la relación es opcional. Tipos: Texto, Entero, Booleano y FechaHora; el signo «?» marca un
+atributo opcional.</p>
 {fig("der.png","Figura 1. Diagrama entidad-relación de MediQs.")}
 <h2>Diccionario de entidades</h2>
-{table(["Entidad","Descripción"], dic, "ids")}"""
+{table(["Entidad","Descripción","Modelo en el código"], dic, "ids")}
+<h2>Enumeraciones</h2>
+{table(["Enumeración","Nombre en el código"], enums, "ids")}
+<h2>Correspondencia de atributos</h2>
+<p class="small muted">Los atributos <i>id</i>, <i>email</i>, <i>token</i> y <i>error</i> se llaman igual en el código.</p>
+{table(["Atributo","En el código","Atributo","En el código"], attrs, "ids")}"""
 write("MediQs - DER", ficha("MediQs - DER", body, landscape=True))
 
 # ======================================================= Clases
 body = f"""<h1>Diagrama de clases</h1>
 <p>Clases del dominio de MediQs con sus atributos y operaciones principales, y el servicio de notificaciones
 que usan (Socket.IO para tiempo real, Firebase Cloud Messaging para push y Brevo para emails). En rojo se
-destaca <b>ClinicalAlert</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
+destaca <b>AlertaClínica</b>: la generan un reporte de síntomas o un control postoperatorio y la valida
 exclusivamente un usuario con rol médico.</p>
 {fig("clases.png","Figura 1. Diagrama de clases del dominio.")}
+<p class="small muted">Los nombres se muestran en español; su equivalente en el código figura en el documento DER (por ejemplo, Cirugía = <code>Surgery</code>, AlertaClínica = <code>ClinicalAlert</code>).</p>
 <h2>Reglas de negocio representadas</h2>
 {ul([
- "<b>Surgery.cambiarEstado</b>: sólo transiciones válidas; requiere checklist completo; «esperando en sala» exige número de sala.",
- "<b>Patient.loginPaciente</b>: email de la ficha + DNI; crea la cuenta con rol paciente en el primer ingreso.",
- "<b>ClinicalAlert.validar</b>: sólo rol médico, con observación obligatoria; registra médico y fecha.",
- "<b>SurgeryChecklistItem</b>: se copia de la plantilla activa (snapshot); el personal verifica y el paciente puede marcar «Lo hice».",
+ "<b>Cirugía.cambiarEstado</b>: sólo transiciones válidas; requiere checklist completo; «esperando en sala» exige número de sala.",
+ "<b>Paciente.iniciarSesionPaciente</b>: email de la ficha + DNI; crea la cuenta con rol paciente en el primer ingreso.",
+ "<b>AlertaClínica.validar</b>: sólo rol médico, con observación obligatoria; registra médico y fecha.",
+ "<b>ItemChecklist</b>: se copia de la plantilla activa (snapshot); el personal verifica y el paciente puede marcar «Lo hice».",
 ])}"""
 write("MediQs - Diagrama de clases", ficha("MediQs - Diagrama de clases", body, landscape=True))
