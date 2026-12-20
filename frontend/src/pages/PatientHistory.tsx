@@ -2,9 +2,10 @@
 // Historia clínica consolidada (pages/PatientHistory.tsx)
 // Vista del staff con todo lo del paciente, en dos columnas:
 //   - Lateral: una sola ficha con los datos que importan
-//     (edad, DNI, grupo, contacto), las alertas SÓLO si
-//     existen (alergias + alertas que deriva el backend) y la
-//     medicación vigente.
+//     (edad, DNI, grupo, contacto), las alergias SÓLO si
+//     existen y la medicación vigente.
+//   - Alertas clínicas: generadas por el sistema y validadas
+//     por el médico (confirmar / descartar con observación).
 //   - Principal, en pestañas: cirugías, síntomas, mensajes del
 //     médico y emails enviados.
 // Todo ordenado cronológicamente (lo más reciente primero).
@@ -26,6 +27,7 @@ import { StatusBadge } from "../components/ui/status-badge";
 import { Breadcrumbs } from "../components/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import MessagesPanel from "../components/MessagesPanel";
+import AlertList from "../components/AlertList";
 import type { PatientHistoryData } from "../lib/types";
 
 const EMAIL_STATUS_TEXT: Record<string, string> = {
@@ -56,7 +58,8 @@ export default function PatientHistory() {
 
   const { patient } = data;
   const age = ageFrom(patient.birthDate);
-  const alerts = [...(patient.allergies ? [`Alergia: ${patient.allergies}`] : []), ...data.alerts];
+  const alerts = patient.allergies ? [`Alergia: ${patient.allergies}`] : [];
+  const pendingAlerts = data.alerts.filter((a) => a.status === "pendiente").length;
 
   return (
     <>
@@ -82,7 +85,7 @@ export default function PatientHistory() {
           {/* Alertas: sólo si existen */}
           {alerts.length > 0 && (
             <section>
-              <h2 className="text-sm font-medium text-slate-500">Alertas</h2>
+              <h2 className="text-sm font-medium text-slate-500">Alergias</h2>
               <ul className="mt-3 space-y-2">
                 {alerts.map((a) => (
                   <li key={a} className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{a}</li>
@@ -122,10 +125,17 @@ export default function PatientHistory() {
           <Tabs defaultValue="cirugias">
             <TabsList variant="underline">
               <TabsTrigger value="cirugias">Cirugías</TabsTrigger>
+              <TabsTrigger value="alertas">Alertas{pendingAlerts > 0 ? ` (${pendingAlerts})` : ""}</TabsTrigger>
               <TabsTrigger value="sintomas">Síntomas</TabsTrigger>
               <TabsTrigger value="mensajes">Mensajes</TabsTrigger>
               <TabsTrigger value="emails">Emails</TabsTrigger>
             </TabsList>
+
+            <TabsContent value="alertas">
+              <Card className="p-8">
+                <AlertList alerts={data.alerts} onReviewed={() => void load()} emptyText="El paciente no tiene alertas clínicas." />
+              </Card>
+            </TabsContent>
 
             <TabsContent value="cirugias">
               <Card className="p-8">

@@ -1,13 +1,14 @@
 // ======================================================
 // Pantalla pública para familiares (pages/Board.tsx)
 // Vista fullscreen para un televisor en la sala de espera.
-// Cada fila responde lo que busca un familiar: código, nombre
-// abreviado ("Mateo R."), dónde está (quirófano o sala) y en
-// qué etapa. Sólo aparecen los pacientes que siguen en el
+// Cada fila responde lo que busca un familiar: su código de
+// seguimiento (ej. "CAT-01", impreso en el comprobante de
+// ingreso), dónde está (quirófano o sala) y en qué etapa. Sólo aparecen los pacientes que siguen en el
 // circuito: al pasar a postoperatorio, recibir el alta o
 // cancelarse, el backend deja de enviarlos y la fila
-// desaparece para dejar lugar a los demás. Nunca se muestran
-// apellido completo, documento ni procedimiento.
+// desaparece para dejar lugar a los demás. Por privacidad
+// (Ley 25.326 y Ley 26.529) nunca se muestran nombre,
+// apellido, documento ni procedimiento.
 // Tipografía grande para leer a distancia.
 // Se actualiza por Socket.IO y, como red de seguridad,
 // cada 30 segundos por polling.
@@ -25,8 +26,8 @@ import type { BoardItem } from "../lib/types";
 /** Frecuencia del polling de respaldo (si el socket se cae). */
 const REFRESH_INTERVAL_MS = 30_000;
 
-/** Columnas: código · paciente · ubicación · estado (una sola columna en mobile). */
-const ROW_GRID = "grid-cols-1 md:grid-cols-[0.9fr_1.1fr_1fr_1.1fr] md:gap-8";
+/** Columnas: código · ubicación · estado (una sola columna en mobile). */
+const ROW_GRID = "grid-cols-1 md:grid-cols-[1fr_1fr_1.2fr] md:gap-8";
 
 /** Estado expresado para familiares, con un punto de color sobrio. */
 const FAMILY_STATUS: Record<SurgeryStatus, { label: string; dot: string }> = {
@@ -99,8 +100,7 @@ export default function Board() {
           <div className="overflow-hidden rounded-3xl bg-white">
             {/* Encabezados discretos: sólo en pantallas anchas (televisor). */}
             <div className={cn(ROW_GRID, "hidden px-10 pt-6 pb-2 text-sm text-slate-400 md:grid")}>
-              <span>Código</span>
-              <span>Paciente</span>
+              <span>Código de seguimiento</span>
               <span>Ubicación</span>
               <span>Estado</span>
             </div>
@@ -110,7 +110,6 @@ export default function Board() {
                 return (
                   <li key={item.id} className={cn(ROW_GRID, "grid gap-2 border-t border-slate-100 px-10 py-6 md:items-center")}>
                     <span className="font-mono text-3xl font-medium text-slate-900 md:text-4xl">{formatCode(item.publicCode)}</span>
-                    <span className="text-lg font-medium text-slate-900 md:text-xl">{item.patientName}</span>
                     <span className="text-lg text-slate-500 md:text-xl">{location(item) || <span className="text-slate-300">—</span>}</span>
                     <span className="flex items-center gap-3 text-lg text-slate-900 md:text-xl">
                       <span className={cn("h-3 w-3 shrink-0 rounded-full", status.dot)} />
@@ -125,7 +124,7 @@ export default function Board() {
       </main>
 
       <footer className="mt-12 text-center text-sm text-slate-400">
-        Por privacidad, sólo se muestra el nombre y la inicial del apellido. Ante cualquier consulta, acérquese a informes.
+        Por privacidad de los pacientes (Ley 25.326), sólo se muestra el código de seguimiento. Ante cualquier consulta, acérquese a informes.
       </footer>
     </div>
   );

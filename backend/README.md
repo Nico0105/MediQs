@@ -1,4 +1,4 @@
-# MediQ's — Backend
+# MediQs — Backend
 
 Sistema hospitalario para el seguimiento y gestión de cirugías, con panel web administrativo y app móvil.
 
@@ -17,8 +17,8 @@ Sistema hospitalario para el seguimiento y gestión de cirugías, con panel web 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/TU_USUARIO/SSC-Sistema-de-Seguimiento-de-Cirugias.git
-cd SSC-Sistema-de-Seguimiento-de-Cirugias
+git clone https://github.com/nico0105/MediQs.git
+cd MediQs
 ```
 
 ### 2. Base de datos: crear el usuario y la base
@@ -26,10 +26,10 @@ cd SSC-Sistema-de-Seguimiento-de-Cirugias
 **Opción A — Docker (recomendada, un solo comando):**
 
 ```bash
-docker run -d --name ssc-postgres \
-  -e POSTGRES_USER=ssc_user \
-  -e POSTGRES_PASSWORD=ssc_pass_segura \
-  -e POSTGRES_DB=ssc_db \
+docker run -d --name mediqs-postgres \
+  -e POSTGRES_USER=mediqs_user \
+  -e POSTGRES_PASSWORD=mediqs_pass_segura \
+  -e POSTGRES_DB=mediqs_db \
   -p 5432:5432 \
   postgres:16-alpine
 ```
@@ -37,8 +37,8 @@ docker run -d --name ssc-postgres \
 Crea el usuario, la base y las credenciales que el `.env.example` ya trae por defecto,
 sin instalar nada más. Si Docker Desktop no está corriendo, abrilo primero (tarda uno o
 dos minutos en levantar el motor la primera vez). Para pausar/reanudar entre sesiones:
-`docker stop ssc-postgres` / `docker start ssc-postgres`. Para confirmar que ya acepta
-conexiones: `docker exec ssc-postgres pg_isready -U ssc_user`.
+`docker stop mediqs-postgres` / `docker start mediqs-postgres`. Para confirmar que ya acepta
+conexiones: `docker exec mediqs-postgres pg_isready -U mediqs_user`.
 
 **Opción B — PostgreSQL instalado localmente:**
 
@@ -55,10 +55,10 @@ Password for user postgres: TU_PASSWORD
 Una vez dentro del prompt `postgres=#`, ejecutá:
 
 ```sql
-CREATE USER ssc_user WITH PASSWORD 'ssc_pass_segura';
-CREATE DATABASE ssc_db OWNER ssc_user;
-GRANT ALL PRIVILEGES ON DATABASE ssc_db TO ssc_user;
-ALTER USER ssc_user CREATEDB;
+CREATE USER mediqs_user WITH PASSWORD 'mediqs_pass_segura';
+CREATE DATABASE mediqs_db OWNER mediqs_user;
+GRANT ALL PRIVILEGES ON DATABASE mediqs_db TO mediqs_user;
+ALTER USER mediqs_user CREATEDB;
 \q
 ```
 
@@ -107,7 +107,7 @@ Abrí **dos terminales** y ejecutá una en cada una:
 cd backend
 npm run dev
 ```
-Deberías ver: `SSC backend escuchando en http://localhost:4000`
+Deberías ver: `MediQs backend escuchando en http://localhost:4000`
 
 **Terminal 2 — Frontend:**
 ```bash
@@ -118,13 +118,13 @@ Deberías ver la URL local, generalmente `http://localhost:3000`.
 
 > PostgreSQL debe estar corriendo antes de `npm run dev`. Si lo instalaste local en
 > Windows, arranca automáticamente con el sistema. Si usás la opción Docker, acordate
-> de `docker start ssc-postgres` (o dejar Docker Desktop abierto, que lo mantiene arriba).
+> de `docker start mediqs-postgres` (o dejar Docker Desktop abierto, que lo mantiene arriba).
 
 ---
 
 ## Credenciales de acceso por defecto
 
-`npm run seed` crea un usuario por rol. Administrador: `admin@mediqus.local` / `Admin123!`.
+`npm run seed` crea un usuario por rol. Administrador: `admin@mediqs.local` / `Admin123!`.
 La tabla completa (rol, email, contraseña y qué puede hacer cada uno) está en
 [`../CREDENCIALES.md`](../CREDENCIALES.md).
 
@@ -138,14 +138,14 @@ Archivo: `backend/.env`
 
 | Variable      | Descripción                          | Valor por defecto                                              |
 |---------------|--------------------------------------|----------------------------------------------------------------|
-| `DATABASE_URL`| Conexión a PostgreSQL                | `postgresql://ssc_user:ssc_pass_segura@localhost:5432/ssc_db` |
+| `DATABASE_URL`| Conexión a PostgreSQL                | `postgresql://mediqs_user:mediqs_pass_segura@localhost:5432/mediqs_db` |
 | `JWT_SECRET`  | Clave secreta para tokens JWT        | Cambiar por string aleatorio de al menos 32 caracteres        |
 | `PORT`        | Puerto del servidor backend          | `4000`                                                         |
 | `CORS_ORIGIN` | Origen permitido para CORS           | `http://localhost:3000`                                        |
 | `NODE_ENV`    | Entorno de ejecución                 | `development`                                                  |
 | `BREVO_API_KEY` | API key de Brevo (brevo.com → SMTP & API → API Keys). Vacía ⇒ emails auditados como "omitido" | *(vacía)* |
 | `EMAIL_FROM_ADDRESS` | Email remitente, verificado en Brevo (no requiere dominio propio) | *(vacía)* |
-| `EMAIL_FROM_NAME` | Nombre del remitente | `MediQ's` |
+| `EMAIL_FROM_NAME` | Nombre del remitente | `MediQs` |
 | `FIREBASE_SERVICE_ACCOUNT_BASE64` | Service account de Firebase en base64 (push FCM). Vacía ⇒ push deshabilitado | *(vacía)* |
 | `FIREBASE_SERVICE_ACCOUNT_PATH` | Alternativa: ruta a un .json local del service account | *(vacía)* |
 
@@ -157,7 +157,7 @@ Archivo: `backend/.env`
 ## Estructura del proyecto
 
 ```
-SSC-Sistema-de-Seguimiento-de-Cirugias/
+MediQs/
 ├── backend/
 │   ├── prisma/
 │   │   ├── schema.prisma
@@ -178,15 +178,15 @@ SSC-Sistema-de-Seguimiento-de-Cirugias/
 ## Solución de problemas frecuentes
 
 **`Authentication failed` al iniciar el backend**
-→ El usuario `ssc_user` no existe en PostgreSQL. Seguí el paso 2 de la configuración inicial.
+→ El usuario `mediqs_user` no existe en PostgreSQL. Seguí el paso 2 de la configuración inicial.
 
 **`connect ECONNREFUSED` / no conecta a la base**
-→ El servidor de PostgreSQL no está corriendo. Con Docker: `docker start ssc-postgres`
+→ El servidor de PostgreSQL no está corriendo. Con Docker: `docker start mediqs-postgres`
 (y si el contenedor no existe, volvé a correr el comando `docker run` del paso 2).
-Confirmá que ya acepta conexiones con `docker exec ssc-postgres pg_isready -U ssc_user`.
+Confirmá que ya acepta conexiones con `docker exec mediqs-postgres pg_isready -U mediqs_user`.
 
 **`P3014` — cannot create shadow database**
-→ El usuario no tiene permisos. Ejecutá en psql: `ALTER USER ssc_user CREATEDB;`
+→ El usuario no tiene permisos. Ejecutá en psql: `ALTER USER mediqs_user CREATEDB;`
 
 **`Failed to fetch` en el frontend**
 → El backend no está corriendo o está en un puerto distinto. Verificá que `npm run dev` en el backend muestre el puerto `4000`.

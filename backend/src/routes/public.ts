@@ -3,23 +3,16 @@
 // Endpoints SIN autenticación pensados para la pantalla
 // de familiares en la sala de espera.
 //
-// Privacidad: como el endpoint es público, el paciente se
-// identifica sólo por su código de seguimiento y un nombre
-// abreviado (nombre de pila + inicial del apellido, ej.
-// "Mateo R."). Nunca se envían el apellido completo, el
-// documento ni el procedimiento.
+// Privacidad (Ley 25.326 y Ley 26.529): como el endpoint es
+// público, el paciente se identifica ÚNICAMENTE por su código
+// de seguimiento (ej. "CAT-01"), que se le entrega impreso al
+// familiar en el ingreso. Nunca se envían nombre, apellido,
+// documento ni procedimiento.
 // ======================================================
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 
 const router = Router();
-
-/** "Mateo Rossi" → "Mateo R.": suficiente para que la familia lo reconozca. */
-function shortName(firstName: string, lastName: string): string {
-  const first = firstName.trim().split(/\s+/)[0] ?? "";
-  const initial = lastName.trim().charAt(0).toUpperCase();
-  return initial ? `${first} ${initial}.` : first;
-}
 
 /**
  * Etapas que se muestran en la sala de espera. Cuando el paciente pasa a
@@ -30,8 +23,8 @@ const BOARD_STATUSES = ["programada", "en_quirofano", "esperando_en_sala"] as co
 
 /**
  * Tablero del día: cirugías de hoy que siguen en el circuito, con su
- * estado en tiempo real. Devuelve código público, nombre abreviado,
- * estado, horarios y quirófano.
+ * estado en tiempo real. Devuelve sólo código de seguimiento, estado,
+ * horarios, quirófano y sala de espera (datos operativos, no personales).
  */
 router.get("/board", async (_req, res, next) => {
   try {
@@ -54,17 +47,10 @@ router.get("/board", async (_req, res, next) => {
         // Sala de espera post-quirófano: dato operativo, no identifica al paciente.
         waitingRoom: true,
         operatingRoom: { select: { code: true, name: true } },
-        // Sólo para armar el nombre abreviado; no se reenvía tal cual.
-        patient: { select: { firstName: true, lastName: true } },
       },
     });
 
-    res.json(
-      list.map(({ patient, ...surgery }) => ({
-        ...surgery,
-        patientName: shortName(patient.firstName, patient.lastName),
-      })),
-    );
+    res.json(list);
   } catch (e) { next(e); }
 });
 

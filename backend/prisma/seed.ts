@@ -1,6 +1,6 @@
 // ======================================================
 // Seed de datos iniciales (prisma/seed.ts)
-// Crea lo necesario para usar y probar MediQ's:
+// Crea lo necesario para usar y probar MediQs:
 //   - Un usuario por rol (credenciales en CREDENCIALES.md)
 //   - Un paciente de prueba vinculado al usuario "paciente",
 //     con una cirugía programada para mañana
@@ -13,18 +13,19 @@
 import "dotenv/config";
 import { PrismaClient, type AppRole } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { nextSurgeryCode } from "../src/lib/surgery-code.js";
 
 const prisma = new PrismaClient();
 
 /** Un usuario de prueba por rol. Mantener sincronizado con CREDENCIALES.md. */
 const DEMO_USERS: { email: string; password: string; fullName: string; role: AppRole }[] = [
-  { email: "admin@mediqus.local", password: "Admin123!", fullName: "Administración MediQ's", role: "admin" },
-  { email: "jefe@mediqus.local", password: "Jefe123!", fullName: "Laura Gómez (Jefa de quirófano)", role: "jefe_quirofano" },
-  { email: "medico@mediqus.local", password: "Medico123!", fullName: "Dr. Martín Ruiz", role: "medico" },
-  { email: "enfermero@mediqus.local", password: "Enfermero123!", fullName: "Sofía Díaz (Enfermería)", role: "enfermero" },
-  { email: "recepcion@mediqus.local", password: "Recepcion123!", fullName: "Carla Fernández (Recepción)", role: "recepcionista" },
-  { email: "administrativo@mediqus.local", password: "Administrativo123!", fullName: "Pablo Sosa (Administración)", role: "administrativo" },
-  { email: "paciente@mediqus.local", password: "Paciente123!", fullName: "Juan Pérez", role: "paciente" },
+  { email: "admin@mediqs.local", password: "Admin123!", fullName: "Administración MediQs", role: "admin" },
+  { email: "jefe@mediqs.local", password: "Jefe123!", fullName: "Laura Gómez (Jefa de quirófano)", role: "jefe_quirofano" },
+  { email: "medico@mediqs.local", password: "Medico123!", fullName: "Dr. Martín Ruiz", role: "medico" },
+  { email: "enfermero@mediqs.local", password: "Enfermero123!", fullName: "Sofía Díaz (Enfermería)", role: "enfermero" },
+  { email: "recepcion@mediqs.local", password: "Recepcion123!", fullName: "Carla Fernández (Recepción)", role: "recepcionista" },
+  { email: "administrativo@mediqs.local", password: "Administrativo123!", fullName: "Pablo Sosa (Administración)", role: "administrativo" },
+  { email: "paciente@mediqs.local", password: "Paciente123!", fullName: "Juan Pérez", role: "paciente" },
 ];
 
 /** Crea el usuario si no existe. No modifica usuarios ya existentes. */
@@ -66,7 +67,7 @@ async function main() {
       firstName: "Juan",
       lastName: "Pérez",
       documentId: "30111222",
-      email: "paciente@mediqus.local",
+      email: "paciente@mediqs.local",
       phone: "11 5555-0000",
       bloodType: "A+",
       userId: users.get("paciente")!.id,
@@ -81,7 +82,7 @@ async function main() {
     tomorrow.setHours(9, 0, 0, 0);
     await prisma.surgery.create({
       data: {
-        publicCode: "MQ-001",
+        publicCode: await nextSurgeryCode("Facoemulsificación"), // → "FAC-01"
         patientId: patient.id,
         operatingRoomId: q1.id,
         procedure: "Facoemulsificación (cataratas)",

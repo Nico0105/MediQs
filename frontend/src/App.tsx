@@ -25,6 +25,7 @@ const SurgeryDetail = lazy(() => import("./pages/SurgeryDetail"));
 const Appointments = lazy(() => import("./pages/Appointments"));
 const Users = lazy(() => import("./pages/Users"));
 const EmailLogs = lazy(() => import("./pages/EmailLogs"));
+const Alerts = lazy(() => import("./pages/Alerts"));
 const MyCare = lazy(() => import("./pages/MyCare"));
 const Board = lazy(() => import("./pages/Board"));
 
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/surgeries/:id" element={<RoleRoute permission="panel:ver"><SurgeryDetail /></RoleRoute>} />
           <Route path="/appointments" element={<RoleRoute permission="panel:ver"><Appointments /></RoleRoute>} />
           <Route path="/users" element={<RoleRoute permission="usuarios:gestionar"><Users /></RoleRoute>} />
+          <Route path="/alerts" element={<RoleRoute permission="clinica:ver"><Alerts /></RoleRoute>} />
           <Route path="/emails" element={<RoleRoute permission="emails:ver"><EmailLogs /></RoleRoute>} />
 
           {/* Portal del paciente */}

@@ -1,8 +1,8 @@
-# Informe de Auditoría Técnica — SSC
+# Informe de Auditoría Técnica — MediQs
 
 **Fecha:** Julio 2026
 **Alcance:** backend, frontend web, app móvil, base de datos y documentación del repositorio.
-**Fuente de verdad funcional:** Documento de Alcance y Documento Funcional del SSC.
+**Fuente de verdad funcional:** Documento de Alcance y Documento Funcional de MediQs.
 
 ---
 
@@ -41,7 +41,7 @@
 | 17 | **El build de producción estaba roto**: faltaba `src/vite-env.d.ts` y `tsc -b` fallaba con `Property 'env' does not exist on type 'ImportMeta'` | Se creó `vite-env.d.ts` con los tipos de las variables `VITE_*`; `npm run build` ahora compila |
 | 18 | Reloj de la pantalla pública congelado (se evaluaba una sola vez al render) | Hook `useClock` que actualiza cada segundo |
 | 19 | Si `auth.me()` fallaba (backend caído), `loading` quedaba `true` para siempre → "Cargando…" eterno | `catch` + `finally` en el `AuthProvider` |
-| 20 | Sin manejo de expiración del token: la app quedaba en estado zombie ante un 401 | El cliente HTTP limpia el token y emite `ssc:unauthorized`; el `AuthProvider` cierra la sesión y redirige al login |
+| 20 | Sin manejo de expiración del token: la app quedaba en estado zombie ante un 401 | El cliente HTTP limpia el token y emite `mediqs:unauthorized`; el `AuthProvider` cierra la sesión y redirige al login |
 | 21 | Cargas de datos sin `try/catch` ni estado de error en Patients, Surgeries, Appointments, Users; acciones (`changeStatus`, `toggleActive`, `remove`) sin manejo de error | Todas las páginas tienen loading, error visible (`ErrorAlert`) y estado "Guardando…" que evita doble submit |
 | 22 | `catch (e: any)` en todas las páginas | Helper tipado `getErrorMessage(error: unknown)` y clase `ApiError` |
 | 23 | Labels del formulario de pacientes en inglés crudo (`firstName`, `lastName`…) | Etiquetas en español |
@@ -61,7 +61,7 @@
 
 | # | Problema | Corrección |
 |---|----------|------------|
-| 30 | README del backend indicaba login `admin@ssc.com`, pero el seed crea `admin@ssc.local` | Unificado en `admin@ssc.local` |
+| 30 | README del backend indicaba login `admin@mediqs.com`, pero el seed crea `admin@mediqs.local` | Unificado en `admin@mediqs.local` |
 | 31 | README del frontend describía "registro público" y "el primer usuario es admin automáticamente" — funcionalidad inexistente | Documentado el flujo real: las cuentas las crea un administrador |
 | 32 | README raíz no mencionaba la app móvil ni el flujo de estados | Actualizado: arquitectura con mobile, diagrama del flujo de estados y matriz de roles/permisos |
 

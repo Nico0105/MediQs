@@ -44,7 +44,7 @@ export async function registerMobilePush(): Promise<void> {
     if (Platform.OS === 'android') {
       // Canal por defecto requerido por Android 8+.
       await Notifications.setNotificationChannelAsync('default', {
-        name: "Notificaciones MediQ's",
+        name: "Notificaciones MediQs",
         importance: Notifications.AndroidImportance.HIGH,
       });
     }

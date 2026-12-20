@@ -1,4 +1,4 @@
-# Notificaciones del SSC — Flujo completo
+# Notificaciones de MediQs — Flujo completo
 
 El sistema usa **tres canales**, cada uno con una responsabilidad clara:
 

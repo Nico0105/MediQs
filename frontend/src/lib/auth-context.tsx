@@ -4,7 +4,7 @@
 // a toda la app vía el hook `useAuth()`.
 // - Al montar, intenta restaurar la sesión desde el token
 //   guardado en localStorage.
-// - Escucha el evento global "ssc:unauthorized" (emitido por
+// - Escucha el evento global "mediqs:unauthorized" (emitido por
 //   api-client ante un 401) para cerrar sesión automáticamente
 //   cuando el token vence o el usuario es desactivado.
 // ======================================================
@@ -26,6 +26,8 @@ interface AuthCtx {
   /** true mientras se restaura la sesión inicial (evita parpadeos de login). */
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  /** Login del paciente con email + DNI. */
+  patientLogin: (email: string, documentId: string) => Promise<void>;
   signOut: () => void;
 }
 
@@ -64,6 +66,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void registerWebPush();
   }, []);
 
+  const patientLogin = useCallback(async (email: string, documentId: string) => {
+    const logged = await auth.patientLogin(email, documentId);
+    setUser(logged);
+    void registerWebPush();
+  }, []);
+
   const signOut = useCallback(() => {
     auth.signOut();
     setUser(null);
@@ -72,8 +80,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // useMemo evita recrear el objeto en cada render y re-renderizar
   // innecesariamente a todos los consumidores del contexto.
   const value = useMemo<AuthCtx>(
-    () => ({ user, loading, login, signOut }),
-    [user, loading, login, signOut],
+    () => ({ user, loading, login, patientLogin, signOut }),
+    [user, loading, login, patientLogin, signOut],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

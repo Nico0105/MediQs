@@ -8,15 +8,15 @@
 //     recibir eventos de tiempo real.
 // Si el backend responde 401 (token vencido o usuario
 // desactivado) se limpia la sesión y se notifica a la app
-// mediante el evento "ssc:unauthorized".
+// mediante el evento "mediqs:unauthorized".
 // ======================================================
 import { io, type Socket } from "socket.io-client";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
-const TOKEN_KEY = "ssc_token";
+const TOKEN_KEY = "mediqs_token";
 
 /** Evento global que dispara el cierre de sesión automático ante un 401. */
-export const UNAUTHORIZED_EVENT = "ssc:unauthorized";
+export const UNAUTHORIZED_EVENT = "mediqs:unauthorized";
 
 /** Error de API con el código HTTP y el mensaje devuelto por el backend. */
 export class ApiError extends Error {
@@ -96,6 +96,15 @@ export const auth = {
   /** Inicia sesión, guarda el token y devuelve el usuario. */
   async login(email: string, password: string) {
     const data = await api.post<{ token: string; user: User }>("/api/auth/login", { email, password });
+    setToken(data.token);
+    return data.user;
+  },
+  /**
+   * Login del PACIENTE: email registrado en su ficha + DNI (igual que en
+   * la app móvil). Si todavía no tenía cuenta, el backend la crea.
+   */
+  async patientLogin(email: string, documentId: string) {
+    const data = await api.post<{ token: string; user: User }>("/api/auth/patient-login", { email, documentId });
     setToken(data.token);
     return data.user;
   },

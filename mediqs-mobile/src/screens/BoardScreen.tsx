@@ -55,7 +55,7 @@ export default function BoardScreen() {
         <Text style={[base.subtitle, { marginBottom: 12 }]}>Seguimiento para familiares</Text>
         <TextInput
           style={base.input}
-          placeholder="Buscar por código (ej. A-123)"
+          placeholder="Buscar por código (ej. CAT-01)"
           placeholderTextColor={colors.textFaint}
           autoCapitalize="characters"
           value={query}

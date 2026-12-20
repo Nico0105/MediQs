@@ -11,6 +11,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 import { notifyNewPostopRecord } from "../lib/notifications.js";
+import { createAlertForPostopRecord } from "../lib/alerts.js";
 
 const router = Router();
 // Montado en /api: middleware acotado a su prefijo (ver checklists.ts).
@@ -58,6 +59,9 @@ router.post("/surgeries/:id/postop", requirePermission("postop:escribir"), async
       },
       include: { createdByUser: { select: { fullName: true } } },
     });
+
+    // "con_complicaciones" → alerta pendiente de validación médica.
+    await createAlertForPostopRecord({ ...created, surgery });
 
     // Aviso push al paciente (no bloquea la respuesta).
     void notifyNewPostopRecord(surgery.patientId, surgery.id);

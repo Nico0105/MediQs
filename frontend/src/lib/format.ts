@@ -85,7 +85,7 @@ export function formatRelative(value: string | Date, now: Date = new Date()): st
 }
 
 /**
- * Código público para mostrar. Los códigos generados ("MQ-0004") se muestran
+ * Código público para mostrar. Los códigos generados ("CAT-04") se muestran
  * tal cual; los antiguos puramente numéricos llevan "#" ("#12").
  */
 export function formatCode(code: string): string {

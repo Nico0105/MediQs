@@ -18,8 +18,8 @@ if (!to) {
 const result = await sendEmail({
   to,
   type: "prueba",
-  subject: "Prueba de envío — MediQ's",
-  html: `<p>Si estás leyendo esto, los emails de MediQ's funcionan correctamente.</p>
+  subject: "Prueba de envío — MediQs",
+  html: `<p>Si estás leyendo esto, los emails de MediQs funcionan correctamente.</p>
          <p style="color:#94a3b8;font-size:12px;">Enviado el ${new Date().toLocaleString("es-AR")}.</p>`,
 });
 

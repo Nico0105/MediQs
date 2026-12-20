@@ -1,5 +1,5 @@
 // ======================================================
-// Schema de Prisma — modelo de datos del SSC
+// Schema de Prisma — modelo de datos de MediQs
 // Núcleo: usuarios con roles, pacientes, quirófanos,
 // cirugías con timeline de estados y turnos.
 // Módulo de cuidado del paciente: checklist preoperatorio,
@@ -58,6 +58,7 @@ model User {
   fcmTokens      FcmToken[]
   patientMessages PatientMessage[] @relation("PatientMessageAuthor")
   answeredInquiries PatientInquiry[] @relation("InquiryAnsweredBy")
+  reviewedAlerts ClinicalAlert[]  @relation("AlertReviewedBy")
 }
 
 model UserRole {
@@ -94,6 +95,7 @@ model Patient {
   messages     PatientMessage[]
   inquiries    PatientInquiry[]
   emailLogs    EmailLog[]
+  alerts       ClinicalAlert[]
 
   @@index([lastName, firstName])
 }
@@ -136,6 +138,7 @@ model Surgery {
   postopRecords   PostopRecord[]
   inquiries       PatientInquiry[]
   emailLogs       EmailLog[]
+  alerts          ClinicalAlert[]
 
   @@index([scheduledAt])
   @@index([status])
@@ -227,6 +230,7 @@ model SymptomReport {
 
   patient Patient  @relation(fields: [patientId], references: [id])
   surgery Surgery? @relation(fields: [surgeryId], references: [id])
+  alerts  ClinicalAlert[]
 
   @@index([patientId, reportedAt])
 }
@@ -250,8 +254,57 @@ model PostopRecord {
 
   surgery       Surgery @relation(fields: [surgeryId], references: [id], onDelete: Cascade)
   createdByUser User?   @relation("PostopCreatedBy", fields: [createdBy], references: [id])
+  alerts        ClinicalAlert[]
 
   @@index([surgeryId, createdAt])
+}
+
+// ------------------------------------------------------
+// Alertas clínicas de complicaciones postoperatorias
+// ------------------------------------------------------
+
+/// Motivo que disparó la alerta.
+enum AlertType {
+  dolor_intenso   // dolor >= 8/10 en un reporte de síntomas
+  fiebre
+  sangrado
+  complicacion    // control postoperatorio "con_complicaciones"
+}
+
+/// Ciclo de vida: el sistema la crea "pendiente" y SÓLO un médico la
+/// valida: "confirmada" (requiere intervención) o "descartada".
+enum AlertStatus {
+  pendiente
+  confirmada
+  descartada
+}
+
+/// Alerta generada automáticamente a partir de un reporte de síntomas
+/// del paciente o de un control postoperatorio. El sistema no diagnostica:
+/// la alerta es una señal que el médico revisa y valida, quedando
+/// registrado quién, cuándo y con qué observación (trazabilidad, Ley 26.529).
+model ClinicalAlert {
+  id              String      @id @default(uuid())
+  patientId       String
+  surgeryId       String?
+  symptomReportId String?
+  postopRecordId  String?
+  type            AlertType
+  message         String
+  status          AlertStatus @default(pendiente)
+  reviewedById    String?
+  reviewedAt      DateTime?
+  reviewNote      String?
+  createdAt       DateTime    @default(now())
+
+  patient       Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  surgery       Surgery?       @relation(fields: [surgeryId], references: [id], onDelete: SetNull)
+  symptomReport SymptomReport? @relation(fields: [symptomReportId], references: [id], onDelete: SetNull)
+  postopRecord  PostopRecord?  @relation(fields: [postopRecordId], references: [id], onDelete: SetNull)
+  reviewedBy    User?          @relation("AlertReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([patientId, createdAt])
 }
 
 // ------------------------------------------------------

@@ -1,4 +1,6 @@
-# MediQ's — Sistema de Seguimiento de Cirugías Especializadas
+# MediQs — Sistema de Seguimiento de Cirugías Especializadas
+
+> Nombre oficial del proyecto: **MediQs** (anteriormente "SSC"). Tiempo real: **Socket.IO** (no se usa Pusher).
 
 Monorepo con tres proyectos independientes:
 
@@ -33,16 +35,16 @@ Elegí una opción:
 
 **Opción A — Docker (la más rápida, no requiere instalar PostgreSQL):**
 ```bash
-docker run -d --name ssc-postgres \
-  -e POSTGRES_USER=ssc_user \
-  -e POSTGRES_PASSWORD=ssc_pass_segura \
-  -e POSTGRES_DB=ssc_db \
+docker run -d --name mediqs-postgres \
+  -e POSTGRES_USER=mediqs_user \
+  -e POSTGRES_PASSWORD=mediqs_pass_segura \
+  -e POSTGRES_DB=mediqs_db \
   -p 5432:5432 \
   postgres:16-alpine
 ```
 Con esto el `DATABASE_URL` por defecto de `backend/.env.example` ya funciona sin editar nada.
-El contenedor persiste los datos mientras no se borre (`docker rm ssc-postgres`); para
-volver a arrancarlo en otra sesión alcanza con `docker start ssc-postgres`.
+El contenedor persiste los datos mientras no se borre (`docker rm mediqs-postgres`); para
+volver a arrancarlo en otra sesión alcanza con `docker start mediqs-postgres`.
 
 **Opción B — PostgreSQL instalado localmente:** ver el paso 2 de
 [`backend/README.md`](backend/README.md) (creación manual de usuario y base con `psql`).
@@ -70,7 +72,7 @@ npm run dev                # http://localhost:3000
 ```
 
 ### 5. Probar
-1. Abrí `http://localhost:3000/auth` y entrá con `admin@mediqus.local` / `Admin123!` (el resto de los usuarios por rol están en [`CREDENCIALES.md`](CREDENCIALES.md))
+1. Abrí `http://localhost:3000/auth` y entrá con `admin@mediqs.local` / `Admin123!` (el resto de los usuarios por rol están en [`CREDENCIALES.md`](CREDENCIALES.md))
 2. Cargá un paciente en `/patients`
 3. Creá una cirugía en `/surgeries`
 4. Abrí `/board` en otra ventana → avanzá el estado de la cirugía desde el detalle y verás la actualización en tiempo real.
@@ -83,7 +85,8 @@ npm start                  # Expo; escanear el QR con Expo Go
 ```
 > Usa **Expo SDK 58** (Expo Go de Play Store / App Store). El celular y la PC tienen que estar
 > en la misma red Wi‑Fi; la app detecta sola la IP de la PC y se conecta al backend en el
-> puerto 4000. El paciente ingresa con el **email de su ficha + su DNI**.
+> puerto 4000. El paciente ingresa con el **email de su ficha + su DNI** (igual que en la
+> web, pestaña "Soy paciente").
 > Detalle y solución de problemas: [`mediqs-mobile/README.md`](mediqs-mobile/README.md).
 
 ## Arquitectura
@@ -115,6 +118,8 @@ npm start                  # Expo; escanear el QR con Expo Go
 - `SymptomReport` (registro diario de síntomas del paciente)
 - `PostopRecord` (controles del seguimiento postoperatorio)
 - `PatientMessage` (mensajes del médico a cada paciente)
+- `ClinicalAlert` (alertas de complicaciones postoperatorias, validadas por el médico)
+- `PatientInquiry` (consultas del paciente a recepción)
 - `FcmToken` (dispositivos registrados para push) + `EmailLog` (auditoría de emails)
 
 ## Flujo de estados de una cirugía
@@ -151,6 +156,9 @@ Al entrar a quirófano se registra `startedAt`. Al salir, el paso a
 | Configurar plantilla de checklist |  ✔    |  ✔   |        |           |           |                |          |
 | Cargar control postoperatorio     |  ✔    |  ✔   |  ✔     |  ✔        |           |                |          |
 | Dejar mensajes al paciente (email)|  ✔    |      |  ✔     |           |           |                | los lee en su portal |
+| Ver alertas clínicas              |  ✔    |  ✔   |  ✔     |  ✔        |           |  ✔             |          |
+| **Validar alertas clínicas**      |       |      |  ✔     |           |           |                |          |
+| Responder consultas del paciente  |  ✔    |      |        |           |  ✔        |  ✔             | las envía desde la app |
 | Auditoría de emails               |  ✔    |  ✔   |        |           |           |  ✔             |          |
 | Gestión de usuarios               |  ✔    |      |        |           |           |                |          |
 
@@ -162,8 +170,39 @@ El **rol paciente** sólo accede a su portal (`/my-care` en web, la app móvil):
 ve sus datos, sus cirugías, su checklist (lectura), sus indicaciones y evolución,
 y registra síntomas. No administra pacientes ni edita cirugías.
 
-Los **familiares no tienen cuenta**: la pantalla `/board` y el tablero de la app móvil son públicos y sólo muestran el
-**código público anónimo** de cada cirugía (nunca datos del paciente).
+### Autenticación
+
+- **Personal del hospital:** email + contraseña (cuentas creadas por el administrador; no hay registro público).
+- **Paciente:** **email registrado en su ficha + DNI**, tanto en la app móvil como en la web
+  (`/auth` → "Soy paciente"). En el primer ingreso se le crea la cuenta con rol `paciente`.
+- Todos: JWT de 7 días, límite de 10 intentos cada 15 minutos, contraseñas con bcrypt.
+
+### Pantalla de la sala de espera (familiares)
+
+Los **familiares no tienen cuenta**: la pantalla `/board` y el tablero de la app móvil son públicos y
+muestran **únicamente el código de seguimiento** de cada cirugía (ej. `CAT-01`, impreso en el comprobante
+que se entrega al familiar en el ingreso), el quirófano o la sala y la etapa. **Nunca** se muestran
+nombre, apellido, DNI ni procedimiento (Ley 25.326).
+
+### Alertas de complicaciones postoperatorias: quién las valida
+
+El sistema genera automáticamente una alerta **pendiente** cuando el paciente reporta dolor ≥ 8/10,
+fiebre o sangrado, o cuando un control postoperatorio queda "con complicaciones". **Las valida el
+médico** (permiso `alertas:validar`, pantalla **Alertas** o pestaña Alertas de la historia clínica):
+la **confirma** (requiere intervención) o la **descarta**, con una observación obligatoria; queda
+registrado quién y cuándo. El sistema no diagnostica: sólo avisa.
+
+## Marco legal (datos de salud)
+
+- **Ley 25.326 de Protección de Datos Personales:** los datos de salud son *datos sensibles*. MediQs
+  aplica minimización (la pantalla pública sólo muestra el código), control de acceso por rol,
+  contraseñas con hash, JWT con vencimiento, HTTPS en producción y baja lógica de pacientes.
+- **Ley 26.529 de Derechos del Paciente e Historia Clínica:** confidencialidad e integridad de la
+  historia clínica y acceso del paciente a su información. MediQs registra quién y cuándo hace cada
+  cambio (historial de estados, checklist, controles, validación de alertas) y el paciente consulta
+  su propia información desde su portal.
+
+Detalle en [`docs/documentacion/MediQs - Marco legal.pdf`](docs/documentacion/).
 
 ## Funcionalidades principales
 
@@ -171,13 +210,14 @@ Los **familiares no tienen cuenta**: la pantalla `/board` y el tablero de la app
 - **Checklist preoperatorio configurable** por cirugía, con trazabilidad
 - **Registro de síntomas** diario del paciente (web y mobile)
 - **Seguimiento postoperatorio** con controles clínicos e historial cronológico
-- **Historial clínico consolidado** con alertas automáticas
+- **Historial clínico consolidado** con alertas automáticas **validadas por el médico**
 - **Mensajes del médico al paciente**: hilo individual en la historia de cada paciente; cada mensaje le llega por email y lo ve en su portal
 - **Portal del paciente** (web `/my-care` y app móvil con login JWT persistido)
 - Dashboard, pantalla pública para familiares y actualización en tiempo real (Socket.IO)
 - **Notificaciones push** (FCM) y **emails automáticos** (Brevo) con recordatorios 48/24 h
 
 ## Documentación adicional
+- [`docs/documentacion/`](docs/documentacion/) — documentación académica en PDF (propuesta PL04, viabilidad, casos de uso, RF/RNF, DER, clases, componentes, Gantt, FODA, mapa de empatía, marco legal) y diagramas como archivos sueltos.
 - [`docs/NOTIFICACIONES.md`](docs/NOTIFICACIONES.md) — flujo completo de Socket.IO + FCM + Brevo y su configuración.
 - [`docs/ACTUALIZACION_ALCANCE.md`](docs/ACTUALIZACION_ALCANCE.md) — anexo con los cambios a reflejar en el documento de alcance (tecnologías, casos de uso, modelo de datos).
 - [`docs/AUDITORIA.md`](docs/AUDITORIA.md) — informe de auditoría técnica de la primera etapa.

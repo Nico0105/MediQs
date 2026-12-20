@@ -56,7 +56,7 @@ export const env = {
   /** Email remitente: debe estar verificado como "sender" en Brevo. */
   emailFromAddress: process.env.EMAIL_FROM_ADDRESS || null,
   /** Nombre que ve el destinatario como remitente. */
-  emailFromName: process.env.EMAIL_FROM_NAME || "MediQ's",
+  emailFromName: process.env.EMAIL_FROM_NAME || "MediQs",
 
   // --- Notificaciones push (Firebase Cloud Messaging) ------------
   /**

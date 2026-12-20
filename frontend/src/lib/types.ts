@@ -76,8 +76,6 @@ export interface BoardItem {
   endedAt: string | null;
   waitingRoom: string | null;
   operatingRoom: { code: string; name: string } | null;
-  /** Nombre abreviado ("Mateo R."): el backend nunca envía el nombre completo. */
-  patientName: string;
 }
 
 export interface AppUser {
@@ -156,7 +154,23 @@ export interface PatientHistoryData {
     postopRecords: PostopRecord[];
   })[];
   symptoms: SymptomReport[];
-  alerts: string[];
+  alerts: ClinicalAlert[];
   medication: { procedure: string; medication: string | null }[];
   emails: EmailLog[];
+}
+
+/** Alerta de posible complicación postoperatoria (la valida un médico). */
+export type AlertStatus = "pendiente" | "confirmada" | "descartada";
+
+export interface ClinicalAlert {
+  id: string;
+  type: "dolor_intenso" | "fiebre" | "sangrado" | "complicacion";
+  message: string;
+  status: AlertStatus;
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+  patient: { id: string; firstName: string; lastName: string; documentId: string };
+  surgery: { id: string; procedure: string; publicCode: string } | null;
+  reviewedBy: { fullName: string } | null;
 }

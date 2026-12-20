@@ -49,7 +49,7 @@ export function LivePill({ label = "En vivo", live = true, className }: { label?
   );
 }
 
-/** Miga de pan: "Cirugías › MQ-0001". El último ítem no es link. */
+/** Miga de pan: "Cirugías › CAT-01". El último ítem no es link. */
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Ruta de navegación" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-400">

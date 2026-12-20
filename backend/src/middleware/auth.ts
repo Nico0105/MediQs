@@ -69,9 +69,11 @@ export const PERMISSIONS = {
   "mensajes:escribir": ["admin", "medico"],
   /** Bandeja de consultas que los pacientes envían desde la app. */
   "consultas:responder": ["admin", "recepcionista", "administrativo"],
-  "insumos:ver": CLINICAL_READERS,
-  "insumos:gestionar": ["admin", "jefe_quirofano", "enfermero"],
-  "insumos:consumir": ["admin", "jefe_quirofano", "medico", "enfermero"],
+  /**
+   * Validar (confirmar o descartar) alertas de complicaciones
+   * postoperatorias. Es una decisión clínica: SÓLO el médico.
+   */
+  "alertas:validar": ["medico"],
   "emails:ver": ["admin", "jefe_quirofano", "administrativo"],
   "usuarios:gestionar": ["admin"],
   /** Portal de autogestión: sólo ve su propia información. */

@@ -1,6 +1,6 @@
 // ======================================================
 // Piezas de identificación (components/ui/identity.tsx)
-//   - CodeChip: código de seguimiento ("MQ-0004") en
+//   - CodeChip: código de seguimiento ("CAT-04") en
 //     monoespaciada, como texto, sin caja.
 //   - RoomChip: código de quirófano ("Q2") en monoespaciada.
 //   - Avatar: iniciales sobre un gris neutro.

@@ -32,6 +32,7 @@ import historyRoutes from "./routes/history.js";
 import meRoutes from "./routes/me.js";
 import messageRoutes from "./routes/messages.js";
 import inquiryRoutes from "./routes/inquiries.js";
+import alertRoutes from "./routes/alerts.js";
 import fcmTokenRoutes from "./routes/fcm-tokens.js";
 import emailLogRoutes from "./routes/emails.js";
 import { startReminderScheduler } from "./lib/scheduler.js";
@@ -61,6 +62,7 @@ app.use("/api/surgeries", surgeryRoutes);
 app.use("/api/operating-rooms", roomRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/public", publicRoutes);
+app.use("/api/alerts", alertRoutes);
 // Módulo de cuidado del paciente (checklist, síntomas, seguimiento, historial).
 // Estas rutas definen sus paths completos internamente (ej. /surgeries/:id/checklist).
 app.use("/api", checklistRoutes);
@@ -88,7 +90,7 @@ io.on("connection", (socket) => {
 
 // --- Arranque y apagado ordenado --------------------------------
 httpServer.listen(env.port, () => {
-  console.log(`MediQ's backend escuchando en http://localhost:${env.port}`);
+  console.log(`MediQs backend escuchando en http://localhost:${env.port}`);
   // Recordatorios automáticos de cirugía (48 h / 24 h) por email + push.
   startReminderScheduler();
 });

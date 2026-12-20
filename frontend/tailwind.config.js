@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Paleta de marca + tokens semánticos de MediQ's. Se usan como colores
+// Paleta de marca + tokens semánticos de MediQs. Se usan como colores
 // planos de Tailwind (sin CSS variables ni dark mode: fuera de alcance)
 // para que toda la app use los mismos nombres en vez de "rose-600",
 // "emerald-100", etc. sueltos en cada componente.

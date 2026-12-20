@@ -145,13 +145,13 @@ function layout(title: string, body: string): string {
   return `
   <div style="font-family: Arial, Helvetica, sans-serif; max-width: 560px; margin: 0 auto; color: #1e293b;">
     <div style="background:#1d4ed8; color:#fff; padding:16px 24px; border-radius:12px 12px 0 0;">
-      <strong style="font-size:18px;">MediQ's — Seguimiento de Cirugías</strong>
+      <strong style="font-size:18px;">MediQs — Seguimiento de Cirugías</strong>
     </div>
     <div style="border:1px solid #e2e8f0; border-top:none; padding:24px; border-radius:0 0 12px 12px;">
       <h2 style="margin-top:0; font-size:18px;">${title}</h2>
       ${body}
       <p style="color:#94a3b8; font-size:12px; margin-top:24px;">
-        Este es un mensaje automático de MediQ's. No responder a este correo.
+        Este es un mensaje automático de MediQs. No responder a este correo.
       </p>
     </div>
   </div>`;
@@ -289,7 +289,7 @@ export function sendDoctorMessage(args: {
       <div style="background:#f8fafc; border-left:3px solid #1d4ed8; padding:12px 16px; margin:16px 0; white-space:normal;">
         ${esc(args.body).replace(/\r?\n/g, "<br>")}
       </div>
-      <p>También podés verlo en tu portal de MediQ's, en "Mi seguimiento".</p>`),
+      <p>También podés verlo en tu portal de MediQs, en "Mi seguimiento".</p>`),
   });
 }
 
@@ -312,6 +312,6 @@ export function sendInquiryReply(args: {
       <div style="background:#f8fafc; border-left:3px solid #1d4ed8; padding:12px 16px; margin:16px 0; white-space:normal;">
         ${esc(args.reply).replace(/\r?\n/g, "<br>")}
       </div>
-      <p>También podés verla en la app de MediQ's, en la pestaña "Mensajes".</p>`),
+      <p>También podés verla en la app de MediQs, en la pestaña "Mensajes".</p>`),
   });
 }

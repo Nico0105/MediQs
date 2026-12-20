@@ -1,7 +1,7 @@
-# Actualización del Documento de Alcance — SSC
+# Actualización del Documento de Alcance — MediQs
 
 Este documento registra los cambios que deben reflejarse en el **Documento de
-Alcance** y en el **Documento Funcional** del SSC (los PDF originales), tras la
+Alcance** y en el **Documento Funcional** de MediQs (los PDF originales), tras la
 segunda etapa de desarrollo. Sirve como anexo formal hasta regenerar los PDF.
 
 ---

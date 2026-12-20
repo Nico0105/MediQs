@@ -27,6 +27,7 @@ import { requireAuth, requirePermission } from "../middleware/auth.js";
 import { HttpError } from "../middleware/error.js";
 import { getOrCreateChecklist } from "./checklists.js";
 import { symptomSchema } from "./symptoms.js";
+import { createAlertsForSymptomReport } from "../lib/alerts.js";
 import { buildPatientHistory } from "./history.js";
 import { MESSAGE_INCLUDE } from "./messages.js";
 import { computeDueAt, emitNewInquiry, INQUIRY_INCLUDE, inquirySchema, RESPONSE_HOURS } from "./inquiries.js";
@@ -165,6 +166,8 @@ router.post("/me/symptoms", async (req, res, next) => {
         reportedAt: data.reportedAt ? new Date(data.reportedAt) : undefined,
       },
     });
+    // Dolor >= 8, fiebre o sangrado → alerta pendiente de validación médica.
+    await createAlertsForSymptomReport(created);
     res.status(201).json(created);
   } catch (e) { next(e); }
 });
@@ -186,7 +189,8 @@ router.get("/me/messages", async (req, res, next) => {
 router.get("/me/history", async (req, res, next) => {
   try {
     const patient = await getOwnPatient(req);
-    res.json(await buildPatientHistory(patient.id));
+    // Las alertas clínicas son de uso interno del equipo médico.
+    res.json(await buildPatientHistory(patient.id, { includeAlerts: false }));
   } catch (e) { next(e); }
 });
 

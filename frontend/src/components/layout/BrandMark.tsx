@@ -1,6 +1,6 @@
 // ======================================================
 // BrandMark (components/layout/BrandMark.tsx)
-// Logo de MediQ's: cuadrado con la cruz médica y el nombre.
+// Logo de MediQs: cuadrado con la cruz médica y el nombre.
 // Se repite en el encabezado, el login y la pantalla pública.
 // `inverted` lo adapta a fondos oscuros (barra superior azul).
 // ======================================================
@@ -41,7 +41,7 @@ export function BrandMark({
             size === "lg" ? "text-xl" : "text-base",
           )}
         >
-          MediQ's
+          MediQs
         </span>
         {subtitle && <span className={cn("block text-xs", inverted ? "text-white/60" : "text-slate-400")}>{subtitle}</span>}
       </span>

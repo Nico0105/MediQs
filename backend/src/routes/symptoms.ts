@@ -9,6 +9,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
+import { createAlertsForSymptomReport } from "../lib/alerts.js";
 
 const router = Router();
 // Montado en /api: middleware acotado a su prefijo (ver checklists.ts).
@@ -60,6 +61,8 @@ router.post("/patients/:id/symptoms", async (req, res, next) => {
         reportedAt: data.reportedAt ? new Date(data.reportedAt) : undefined,
       },
     });
+    // Dolor >= 8, fiebre o sangrado → alerta pendiente de validación médica.
+    await createAlertsForSymptomReport(created);
     res.status(201).json(created);
   } catch (e) { next(e); }
 });

@@ -1,4 +1,4 @@
-# SSC Frontend — React + Vite + Tailwind
+# MediQs Frontend — React + Vite + Tailwind
 
 Plataforma web administrativa del Sistema de Seguimiento de Cirugías.
 Consume el backend en `../backend`.
