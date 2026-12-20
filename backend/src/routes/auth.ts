@@ -19,10 +19,15 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-/** Máximo 10 intentos de login por IP cada 15 minutos. */
+/**
+ * Máximo 10 intentos FALLIDOS de login por IP cada 15 minutos (protección
+ * contra fuerza bruta). Los ingresos correctos no cuentan, así una demo o
+ * un consultorio con varias personas en la misma red no se bloquea.
+ */
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: "Demasiados intentos de inicio de sesión. Probá de nuevo en unos minutos." },

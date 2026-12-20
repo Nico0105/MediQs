@@ -15,7 +15,7 @@
 | 1 | `JWT_SECRET` con fallback inseguro (`dev-secret-change-me`) incluso en producción | Nueva capa `src/config/env.ts`: en producción la app **no arranca** sin un secreto válido; en desarrollo advierte por consola |
 | 2 | El manejador de errores devolvía `err.message` interno en los 500 (posible fuga de detalles de Prisma/SQL) | El 500 responde un mensaje genérico; el detalle queda sólo en el log del servidor |
 | 3 | Sin headers de seguridad HTTP | Se agregó `helmet` |
-| 4 | Login sin protección contra fuerza bruta | `express-rate-limit`: máx. 10 intentos por IP cada 15 minutos |
+| 4 | Login sin protección contra fuerza bruta | `express-rate-limit`: máx. 10 intentos fallidos por IP cada 15 minutos (detrás del proxy de Render, con `trust proxy`) |
 | 5 | CORS con fallback `"*"` (HTTP y Socket.io) | Origen por defecto `http://localhost:3000`; nunca `*` |
 | 6 | Errores de Prisma sin mapear: duplicados (P2002) y registros inexistentes (P2025) devolvían 500 | Mapeados a 409/404 con mensajes claros en `middleware/error.ts` |
 | 7 | Un admin podía desactivarse o quitarse su rol admin (sistema sin administradores) | Reglas de negocio en `routes/users.ts` (400 con mensaje explicativo) |

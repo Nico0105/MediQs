@@ -65,6 +65,10 @@ app.use(helmet({
     },
   },
 }));
+// Render (y cualquier hosting con proxy) reenvía la IP real del usuario en
+// X-Forwarded-For: se confía en un salto para que el límite de intentos de
+// login sea por usuario y no compartido por todos.
+app.set("trust proxy", 1);
 app.use(cors({ origin: env.corsOrigins }));
 app.use(express.json({ limit: "1mb" }));
 

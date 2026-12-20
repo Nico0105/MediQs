@@ -19,7 +19,7 @@ con el **email de su ficha + su DNI** (con o sin puntos) desde la app móvil. La
 es exclusiva del personal. Para el de prueba:
 `paciente@mediqs.local` / DNI `30111222`. Si el paciente todavía no tenía cuenta,
 se crea automáticamente en el primer ingreso (rol `paciente`). Hay un límite de 10
-intentos cada 15 minutos y la sesión (JWT) dura 7 días.
+intentos fallidos cada 15 minutos y la sesión (JWT) dura 7 días.
 
 **Familiares:** no tienen cuenta. Siguen la cirugía en la pantalla pública
 `http://localhost:3000/board` (o en la app móvil sin iniciar sesión) con el código

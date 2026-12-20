@@ -175,7 +175,7 @@ y registra síntomas. No administra pacientes ni edita cirugías.
 - **Personal del hospital:** email + contraseña (cuentas creadas por el administrador; no hay registro público).
 - **Paciente:** **email registrado en su ficha + DNI**, sólo desde la app móvil (la web es
   exclusiva del personal). En el primer ingreso se le crea la cuenta con rol `paciente`.
-- Todos: JWT de 7 días, límite de 10 intentos cada 15 minutos, contraseñas con bcrypt.
+- Todos: JWT de 7 días, límite de 10 intentos fallidos por IP cada 15 minutos, contraseñas con bcrypt.
 
 ### Pantalla de la sala de espera (familiares)
 
