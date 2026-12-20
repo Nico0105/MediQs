@@ -32,25 +32,28 @@ La matriz completa de permisos está en `backend/src/middleware/auth.ts`
 
 ## Datos de demostración
 
-Al iniciar, el servidor carga (una sola vez) 11 pacientes de prueba con 13 cirugías
-repartidas en todas las etapas, con fechas relativas al día de hoy:
+Al iniciar, el servidor carga 11 pacientes de prueba con 14 cirugías de
+**oftalmología** repartidas en todas las etapas. Todas tienen fecha desde el
+**21/12/2026** en adelante (el día de la presentación; si se reinician después,
+el día base pasa a ser el día del reinicio).
 
-| Código | Paciente | Estado |
-|---|---|---|
-| FAC-02 | Juan Pérez (`paciente@mediqs.local`) | Programada hoy 15:00, checklist 4/6 |
-| COL-01 | Ana Martínez | En quirófano |
-| SEP-01 | Carlos Rodríguez | En sala de recuperación (Sala 2) |
-| VIT-01 | María González | Postoperatorio (hoy) |
-| ART-01 | Roberto Fernández | Programada, checklist completo (se puede avanzar) |
-| RIN-01 | Lucía Romero | Programada, checklist incompleto (bloqueada) |
-| HER-01 | Jorge Silva | Postoperatorio, **2 alertas pendientes** (dolor 8/10 y fiebre) |
-| FAC-03 | Valeria Torres | Postoperatorio con complicaciones, consulta urgente |
-| AMI-01 | Diego López | Alta |
-| COR-01 / TIR-01 | Sofía Castro / Pablo Medina | Programadas próximos días |
+| Código | Paciente | Procedimiento | Estado (día base) |
+|---|---|---|---|
+| FAC-01 | Juan Pérez (`paciente@mediqs.local`) | Facoemulsificación ojo derecho | Programada 13:00, checklist 4/6 |
+| TRA-01 | Ana Martínez | Trabeculectomía | En quirófano |
+| PTE-01 | Carlos Rodríguez | Pterigión | En sala de recuperación (Sala 2) |
+| FAC-03 | Roberto Fernández | Facoemulsificación ojo izquierdo | Programada, checklist completo (se puede avanzar) |
+| CRO-01 | Lucía Romero | Cross-linking corneal | Programada, checklist incompleto (bloqueada) |
+| RET-01 | Jorge Silva | Retinopexia | Postoperatorio, **2 alertas pendientes** (dolor 8/10 y sangrado) |
+| FAC-02 | Valeria Torres | Facoemulsificación ojo izquierdo | Postoperatorio con complicaciones, consulta urgente |
+| VIT-01 | María González | Vitrectomía posterior | Postoperatorio |
+| CHA-01 | Diego López | Chalazión | Alta |
+| BLE-01 / QUE-01 / EST-01 | Sofía Castro / Pablo Medina | Blefaroplastia / Queratoplastia / Estrabismo | Próximos días (EST cancelada) |
+| CAP-01 | Juan Pérez | Capsulotomía YAG láser | Programada en un mes |
 
 Además hay turnos, mensajes del médico y consultas. Los mails a direcciones
 `@mediqs.local` no se envían (quedan como «omitido» en el registro).
 
-Para volver a dejar todo como al principio y acomodar las fechas al día actual,
-el administrador usa **Usuarios → Reiniciar datos de demostración**. No toca
-pacientes ni cirugías cargados a mano.
+Para volver a dejar todo como al principio, el administrador usa
+**Usuarios → Reiniciar datos de demostración**. No toca pacientes ni cirugías
+cargados a mano.

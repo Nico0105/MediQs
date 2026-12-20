@@ -6,8 +6,9 @@
 // clínicas (pendientes y ya validadas), controles postoperatorios,
 // turnos, mensajes del médico y consultas a recepción.
 //
-// Las fechas se calculan respecto del momento en que se ejecuta,
-// así que "hoy" siempre es el día en que se reinician los datos.
+// Todas las cirugías son de oftalmología y tienen fecha desde el día
+// de la presentación (21/12/2026) en adelante: "hoy" es el día en que se
+// reinician los datos, pero nunca antes de esa fecha.
 // Los pacientes de demostración se identifican por su DNI (lista
 // DEMO_PATIENTS); el reinicio borra sólo esos pacientes y todo lo
 // suyo, sin tocar datos cargados por los usuarios.
@@ -40,9 +41,19 @@ export const DEMO_PATIENTS: DemoPatient[] = [
   { dni: "26934118", firstName: "Pablo", lastName: "Medina", email: "pablo.medina@mediqs.local", phone: "11 3765-2208", birth: "1973-10-19", bloodType: "AB-", address: "Moreno 640, Tigre" },
 ];
 
-/** Fecha relativa a hoy: `day` días desde hoy, a la hora indicada (hora local del servidor). */
+/** Primer día en que puede haber cirugías de demostración (presentación del proyecto). */
+const FIRST_DEMO_DAY = new Date(2026, 11, 21);
+
+/** Día base del escenario: hoy, o el 21/12/2026 si todavía no llegó. */
+function baseDay(): Date {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today < FIRST_DEMO_DAY ? new Date(FIRST_DEMO_DAY) : today;
+}
+
+/** Fecha relativa al día base: `day` días después, a la hora indicada (hora local del servidor). */
 function at(day: number, hour: number, minute = 0): Date {
-  const d = new Date();
+  const d = baseDay();
   d.setDate(d.getDate() + day);
   d.setHours(hour, minute, 0, 0);
   return d;
@@ -51,6 +62,9 @@ const plusMin = (d: Date, min: number) => new Date(d.getTime() + min * 60_000);
 
 /** Orden en que se recorren los estados (cancelada aparte). */
 const FLOW: SurgeryStatus[] = ["programada", "en_quirofano", "esperando_en_sala", "postoperatorio", "alta"];
+
+/** Procedimiento que identifica la versión actual del escenario (ver ensureDemoData). */
+const DEMO_MARKER = "Trabeculectomía";
 
 type Staff = Record<Exclude<AppRole, "paciente">, string>;
 
@@ -112,7 +126,7 @@ async function createSurgery(spec: SurgerySpec, patientId: string, roomId: strin
   const advanced = spec.status !== "programada" && spec.status !== "cancelada";
   const checked = spec.checked ?? (advanced ? templates.length : 0);
   const start = plusMin(spec.scheduledAt, 10);
-  const end = plusMin(start, 75);
+  const end = plusMin(start, 45);
 
   // Historial: programada al crear (días antes) y luego cada paso hasta el estado actual.
   const history: { status: SurgeryStatus; changedBy: string; note?: string; createdAt: Date }[] = [
@@ -123,7 +137,7 @@ async function createSurgery(spec: SurgerySpec, patientId: string, roomId: strin
   } else {
     const steps = FLOW.slice(1, FLOW.indexOf(spec.status) + 1);
     const times: Record<string, Date> = {
-      en_quirofano: start, esperando_en_sala: end, postoperatorio: plusMin(end, 60), alta: plusMin(end, 60 * 24 * 2),
+      en_quirofano: start, esperando_en_sala: end, postoperatorio: plusMin(end, 30), alta: plusMin(end, 150),
     };
     for (const s of steps) {
       history.push({ status: s, changedBy: s === "alta" ? staff.medico : staff.enfermero, createdAt: times[s]! });
@@ -197,75 +211,74 @@ export async function resetDemoData() {
 
   const S = async (spec: SurgerySpec) => createSurgery(spec, pid[spec.dni]!, room[spec.room].id, staff);
   const DR = "Dr. Martín Ruiz";
+  const BEN = "Dra. Paula Benítez";
+  const VID = "Dr. Hernán Vidal";
 
-  // ---- Cirugías. Hoy: una en cada etapa del circuito (tablero de la sala con 5 códigos).
-  const juanPrev = await S({ dni: "30111222", procedure: "Facoemulsificación ojo izquierdo", surgeon: DR, room: "Q1", scheduledAt: at(-21, 9), status: "alta" });
-  const juanHoy = await S({ dni: "30111222", procedure: "Facoemulsificación ojo derecho", surgeon: DR, room: "Q1", scheduledAt: at(0, 15), status: "programada", checked: 4, patientChecked: 3, notes: "Segundo ojo. Lente intraocular +21,5 D." });
-  const maria = await S({ dni: "27444901", procedure: "Vitrectomía posterior", surgeon: "Dra. Paula Benítez", room: "Q2", scheduledAt: at(0, 8), status: "postoperatorio", priority: "alta" });
-  await S({ dni: "33918275", procedure: "Septoplastia", surgeon: "Dr. Hernán Vidal", room: "Q3", scheduledAt: at(0, 9, 30), status: "esperando_en_sala", waitingRoom: "2" });
-  await S({ dni: "29655013", procedure: "Colecistectomía laparoscópica", surgeon: "Dra. Paula Benítez", room: "Q2", scheduledAt: at(0, 10, 30), status: "en_quirofano" });
-  await S({ dni: "25102887", procedure: "Artroscopia de rodilla", surgeon: "Dr. Hernán Vidal", room: "Q3", scheduledAt: at(0, 12), status: "programada", checked: 6, notes: "Checklist completo: lista para ingresar al quirófano." });
-  await S({ dni: "38220764", procedure: "Rinoplastia", surgeon: "Dr. Hernán Vidal", room: "Q1", scheduledAt: at(0, 13, 30), status: "programada", checked: 2, notes: "Falta consentimiento firmado: el sistema no deja avanzar hasta completar el checklist." });
-  // Postoperatorios recientes con alertas.
-  const jorge = await S({ dni: "22871530", procedure: "Hernioplastia inguinal", surgeon: DR, room: "Q2", scheduledAt: at(-2, 9), status: "postoperatorio" });
-  const valeria = await S({ dni: "31507449", procedure: "Facoemulsificación ojo derecho", surgeon: DR, room: "Q1", scheduledAt: at(-5, 11), status: "postoperatorio" });
-  const diego = await S({ dni: "40118392", procedure: "Amigdalectomía", surgeon: "Dra. Paula Benítez", room: "Q3", scheduledAt: at(-10, 8, 30), status: "alta" });
-  // Próximas y cancelada.
-  await S({ dni: "35780261", procedure: "Corrección de hallux valgus", surgeon: "Dr. Hernán Vidal", room: "Q2", scheduledAt: at(1, 9), status: "programada", checked: 3, patientChecked: 5 });
-  await S({ dni: "26934118", procedure: "Tiroidectomía total", surgeon: "Dra. Paula Benítez", room: "Q1", scheduledAt: at(3, 8), status: "programada", priority: "alta" });
-  await S({ dni: "26934118", procedure: "Lipoma en espalda (exéresis)", surgeon: "Dr. Hernán Vidal", room: "Q3", scheduledAt: at(2, 14), status: "cancelada" });
+  // ---- Cirugías (todas de oftalmología, desde el día base en adelante).
+  // Día base: una en cada etapa del circuito; el tablero de la sala muestra 5 códigos.
+  const juanHoy = await S({ dni: "30111222", procedure: "Facoemulsificación ojo derecho", surgeon: DR, room: "Q1", scheduledAt: at(0, 13), status: "programada", checked: 4, patientChecked: 3, notes: "Catarata senil. Lente intraocular +21,5 D." });
+  const diego = await S({ dni: "40118392", procedure: "Chalazión (exéresis)", surgeon: BEN, room: "Q3", scheduledAt: at(0, 6, 30), status: "alta", notes: "Cirugía ambulatoria con anestesia local." });
+  const jorge = await S({ dni: "22871530", procedure: "Retinopexia por desprendimiento de retina", surgeon: DR, room: "Q1", scheduledAt: at(0, 6, 30), status: "postoperatorio", priority: "alta" });
+  const valeria = await S({ dni: "31507449", procedure: "Facoemulsificación ojo izquierdo", surgeon: DR, room: "Q2", scheduledAt: at(0, 6, 45), status: "postoperatorio" });
+  const maria = await S({ dni: "27444901", procedure: "Vitrectomía posterior", surgeon: BEN, room: "Q2", scheduledAt: at(0, 7, 45), status: "postoperatorio", priority: "alta" });
+  await S({ dni: "33918275", procedure: "Pterigión (exéresis con autoinjerto)", surgeon: VID, room: "Q3", scheduledAt: at(0, 7, 45), status: "esperando_en_sala", waitingRoom: "2" });
+  await S({ dni: "29655013", procedure: DEMO_MARKER, surgeon: BEN, room: "Q2", scheduledAt: at(0, 9), status: "en_quirofano", notes: "Glaucoma de ángulo abierto sin control con medicación." });
+  await S({ dni: "25102887", procedure: "Facoemulsificación ojo izquierdo", surgeon: VID, room: "Q3", scheduledAt: at(0, 10), status: "programada", checked: 6, notes: "Checklist completo: lista para ingresar al quirófano." });
+  await S({ dni: "38220764", procedure: "Cross-linking corneal", surgeon: VID, room: "Q1", scheduledAt: at(0, 11, 30), status: "programada", checked: 2, notes: "Queratocono. Falta consentimiento firmado: el sistema no deja avanzar hasta completar el checklist." });
+  // Próximos días y una cancelada.
+  await S({ dni: "35780261", procedure: "Blefaroplastia superior", surgeon: VID, room: "Q2", scheduledAt: at(1, 9), status: "programada", checked: 3, patientChecked: 5 });
+  await S({ dni: "26934118", procedure: "Queratoplastia penetrante", surgeon: BEN, room: "Q1", scheduledAt: at(3, 8), status: "programada", priority: "alta", notes: "Trasplante de córnea. Tejido asignado por el banco de ojos." });
+  await S({ dni: "26934118", procedure: "Estrabismo (corrección)", surgeon: VID, room: "Q3", scheduledAt: at(2, 14), status: "cancelada" });
+  await S({ dni: "30111222", procedure: "Capsulotomía YAG láser", surgeon: DR, room: "Q3", scheduledAt: at(30, 10), status: "programada", notes: "Control posterior a la cirugía de catarata del ojo izquierdo." });
 
   // ---- Controles postoperatorios
   await prisma.postopRecord.createMany({
     data: [
-      { surgeryId: juanPrev.id, status: "mejorando", evolution: "Agudeza visual 8/10. Sin inflamación.", medication: "Colirio antibiótico c/6 h por 7 días", compliance: true, createdBy: staff.medico, createdAt: at(-20, 10) },
-      { surgeryId: juanPrev.id, status: "alta", evolution: "Evolución favorable. Alta del primer ojo.", compliance: true, observations: "Programar el segundo ojo.", createdBy: staff.medico, createdAt: at(-14, 10) },
-      { surgeryId: maria.id, status: "estable", evolution: "Sale de quirófano sin complicaciones. Posición boca abajo 48 h.", medication: "Colirio combinado c/4 h", compliance: true, createdBy: staff.enfermero, createdAt: at(0, 10, 40) },
-      { surgeryId: jorge.id, status: "estable", evolution: "Herida limpia. Deambula sin ayuda.", medication: "Paracetamol 1 g c/8 h", compliance: true, createdBy: staff.enfermero, createdAt: at(-1, 12) },
-      { surgeryId: diego.id, status: "alta", evolution: "Cicatrización completa de lechos amigdalinos.", compliance: true, createdBy: staff.medico, createdAt: at(-3, 11) },
+      { surgeryId: maria.id, status: "estable", evolution: "Sale de quirófano sin complicaciones. Posición boca abajo 48 h.", medication: "Colirio combinado c/4 h", compliance: true, createdBy: staff.enfermero, createdAt: at(0, 9, 10) },
+      { surgeryId: jorge.id, status: "estable", evolution: "Retina aplicada. Gas intraocular, posición de cabeza indicada.", medication: "Colirio antibiótico y corticoide c/6 h", compliance: true, createdBy: staff.enfermero, createdAt: at(0, 8, 0) },
+      { surgeryId: diego.id, status: "alta", evolution: "Sin sangrado. Párpado con leve edema esperable.", medication: "Pomada antibiótica c/8 h por 5 días", compliance: true, createdBy: staff.medico, createdAt: at(0, 9, 30) },
     ],
   });
   const valeriaCtrl = await prisma.postopRecord.create({
-    data: { surgeryId: valeria.id, status: "con_complicaciones", evolution: "Presión intraocular elevada (28 mmHg).", medication: "Timolol 0,5% c/12 h", compliance: true, observations: "Edema corneal leve.", createdBy: staff.medico, createdAt: at(-3, 9, 30) },
+    data: { surgeryId: valeria.id, status: "con_complicaciones", evolution: "Presión intraocular elevada (28 mmHg).", medication: "Timolol 0,5% c/12 h", compliance: true, observations: "Edema corneal leve.", createdBy: staff.medico, createdAt: at(0, 8, 45) },
   });
 
   // ---- Síntomas reportados desde la app
   await prisma.symptomReport.createMany({
     data: [
-      { patientId: pid["30111222"]!, surgeryId: juanPrev.id, symptoms: ["ardor"], painLevel: 2, notes: "Un poco de ardor a la noche.", reportedAt: at(-19, 21), createdAt: at(-19, 21) },
-      { patientId: pid["30111222"]!, surgeryId: juanPrev.id, symptoms: ["vision_borrosa"], painLevel: 1, reportedAt: at(-17, 20), createdAt: at(-17, 20) },
-      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptoms: ["dolor", "inflamacion"], painLevel: 5, notes: "Molestia al caminar.", reportedAt: at(-1, 19), createdAt: at(-1, 19) },
-      { patientId: pid["40118392"]!, surgeryId: diego.id, symptoms: ["dolor"], painLevel: 6, notes: "Me cuesta tragar.", reportedAt: at(-8, 22), createdAt: at(-8, 22) },
+      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptoms: ["dolor", "vision_borrosa"], painLevel: 4, notes: "Veo borroso con el ojo operado.", reportedAt: at(0, 8, 20), createdAt: at(0, 8, 20) },
+      { patientId: pid["31507449"]!, surgeryId: valeria.id, symptoms: ["ardor"], painLevel: 3, notes: "Me arde un poco el ojo.", reportedAt: at(0, 8, 30), createdAt: at(0, 8, 30) },
     ],
   });
-  const jorgeHoy = await prisma.symptomReport.create({
-    data: { patientId: pid["22871530"]!, surgeryId: jorge.id, symptoms: ["dolor", "fiebre"], painLevel: 8, notes: "Tengo 38,4 °C y me duele mucho la herida.", reportedAt: at(0, 7, 45), createdAt: at(0, 7, 45) },
+  const jorgeAlerta = await prisma.symptomReport.create({
+    data: { patientId: pid["22871530"]!, surgeryId: jorge.id, symptoms: ["dolor", "sangrado"], painLevel: 8, notes: "Me duele mucho el ojo y tengo un poco de sangre en el párpado.", reportedAt: at(0, 9, 15), createdAt: at(0, 9, 15) },
   });
-  const diegoFiebre = await prisma.symptomReport.create({
-    data: { patientId: pid["40118392"]!, surgeryId: diego.id, symptoms: ["fiebre"], painLevel: 4, notes: "37,6 °C a la tarde.", reportedAt: at(-7, 18), createdAt: at(-7, 18) },
+  const diegoDolor = await prisma.symptomReport.create({
+    data: { patientId: pid["40118392"]!, surgeryId: diego.id, symptoms: ["dolor", "inflamacion"], painLevel: 8, notes: "Se me pasó la anestesia y me duele el párpado.", reportedAt: at(0, 8, 40), createdAt: at(0, 8, 40) },
   });
 
   // ---- Alertas clínicas: dos pendientes para validar en vivo y dos ya validadas por el médico.
   await prisma.clinicalAlert.createMany({
     data: [
-      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptomReportId: jorgeHoy.id, type: "dolor_intenso", message: "Dolor intenso reportado (8/10)", createdAt: at(0, 7, 45) },
-      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptomReportId: jorgeHoy.id, type: "fiebre", message: "Fiebre reportada por el paciente", createdAt: at(0, 7, 45) },
-      { patientId: pid["31507449"]!, surgeryId: valeria.id, postopRecordId: valeriaCtrl.id, type: "complicacion", message: "Control postoperatorio con complicaciones: Presión intraocular elevada (28 mmHg).", status: "confirmada", reviewedById: staff.medico, reviewedAt: at(-3, 10), reviewNote: "Se indica timolol y control en 48 h. Se llamó a la paciente.", createdAt: at(-3, 9, 30) },
-      { patientId: pid["40118392"]!, surgeryId: diego.id, symptomReportId: diegoFiebre.id, type: "fiebre", message: "Fiebre reportada por el paciente", status: "descartada", reviewedById: staff.medico, reviewedAt: at(-7, 19), reviewNote: "Febrícula esperable post amigdalectomía. Hidratación y control.", createdAt: at(-7, 18) },
+      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptomReportId: jorgeAlerta.id, type: "dolor_intenso", message: "Dolor intenso reportado (8/10)", createdAt: at(0, 9, 15) },
+      { patientId: pid["22871530"]!, surgeryId: jorge.id, symptomReportId: jorgeAlerta.id, type: "sangrado", message: "Sangrado reportado por el paciente", createdAt: at(0, 9, 15) },
+      { patientId: pid["31507449"]!, surgeryId: valeria.id, postopRecordId: valeriaCtrl.id, type: "complicacion", message: "Control postoperatorio con complicaciones: Presión intraocular elevada (28 mmHg).", status: "confirmada", reviewedById: staff.medico, reviewedAt: at(0, 9), reviewNote: "Se indica timolol y control mañana a primera hora. Se llamó a la paciente.", createdAt: at(0, 8, 45) },
+      { patientId: pid["40118392"]!, surgeryId: diego.id, symptomReportId: diegoDolor.id, type: "dolor_intenso", message: "Dolor intenso reportado (8/10)", status: "descartada", reviewedById: staff.medico, reviewedAt: at(0, 9, 5), reviewNote: "Dolor esperable al pasar la anestesia local. Paracetamol y compresas frías.", createdAt: at(0, 8, 40) },
     ],
   });
 
   // ---- Turnos
   await prisma.appointment.createMany({
     data: [
-      { patientId: pid["35780261"]!, scheduledAt: at(0, 11), type: "prequirurgica", status: "confirmado", notes: "Traer radiografías y análisis." },
-      { patientId: pid["31507449"]!, scheduledAt: at(0, 16), type: "control", status: "confirmado", notes: "Control de presión intraocular." },
-      { patientId: pid["22871530"]!, scheduledAt: at(1, 10), type: "control", status: "pendiente", notes: "Revisión de herida." },
-      { patientId: pid["26934118"]!, scheduledAt: at(1, 12), type: "estudio", status: "pendiente", notes: "Laboratorio prequirúrgico (TSH, calcio)." },
-      { patientId: pid["38220764"]!, scheduledAt: at(2, 9, 30), type: "consulta", status: "pendiente" },
-      { patientId: pid["30111222"]!, scheduledAt: at(1, 9), type: "control", status: "pendiente", notes: "Control del día siguiente (ojo derecho)." },
-      { patientId: pid["40118392"]!, scheduledAt: at(-3, 11), type: "control", status: "completado" },
-      { patientId: pid["27444901"]!, scheduledAt: at(-7, 9), type: "prequirurgica", status: "completado" },
+      { patientId: pid["35780261"]!, scheduledAt: at(0, 11), type: "prequirurgica", status: "confirmado", notes: "Traer estudios y fotos para la blefaroplastia." },
+      { patientId: pid["31507449"]!, scheduledAt: at(1, 8, 30), type: "control", status: "confirmado", notes: "Control de presión intraocular." },
+      { patientId: pid["27444901"]!, scheduledAt: at(1, 9), type: "control", status: "pendiente", notes: "Control del día siguiente (vitrectomía)." },
+      { patientId: pid["22871530"]!, scheduledAt: at(1, 10), type: "control", status: "pendiente", notes: "Fondo de ojo." },
+      { patientId: pid["30111222"]!, scheduledAt: at(1, 9, 30), type: "control", status: "pendiente", notes: "Control del día siguiente (ojo derecho)." },
+      { patientId: pid["26934118"]!, scheduledAt: at(1, 12), type: "estudio", status: "pendiente", notes: "Topografía corneal y recuento endotelial." },
+      { patientId: pid["38220764"]!, scheduledAt: at(2, 9, 30), type: "consulta", status: "pendiente", notes: "Reprogramar cross-linking si no se completa el checklist." },
+      { patientId: pid["40118392"]!, scheduledAt: at(7, 11), type: "control", status: "pendiente", notes: "Control de párpado." },
+      { patientId: pid["25102887"]!, scheduledAt: at(-6, 9), type: "prequirurgica", status: "completado", notes: "Biometría ocular." },
       { patientId: pid["26934118"]!, scheduledAt: at(-1, 15), type: "consulta", status: "cancelado", notes: "Reprogramado por el paciente." },
     ],
   });
@@ -273,16 +286,16 @@ export async function resetDemoData() {
   // ---- Mensajes del médico (se ven en la app del paciente)
   await prisma.patientMessage.createMany({
     data: [
-      { patientId: pid["30111222"]!, authorId: staff.medico, body: "Juan, recordá no comer ni tomar nada desde 8 horas antes de la cirugía y suspender la aspirina desde hoy.", emailStatus: "omitido", createdAt: at(-2, 12) },
+      { patientId: pid["30111222"]!, authorId: staff.medico, body: "Juan, el día de la cirugía vení en ayunas de 6 horas y empezá hoy con las gotas antibióticas cada 6 horas en el ojo derecho.", emailStatus: "omitido", createdAt: at(-2, 12) },
       { patientId: pid["30111222"]!, authorId: staff.medico, body: "Vení con un acompañante: después de la cirugía no vas a poder manejar.", emailStatus: "omitido", createdAt: at(-1, 9) },
-      { patientId: pid["22871530"]!, authorId: staff.medico, body: "Jorge, si la fiebre sigue en 38 °C o más, acercate a la guardia. Te llamamos hoy.", emailStatus: "omitido", createdAt: at(0, 8, 30) },
+      { patientId: pid["22871530"]!, authorId: staff.medico, body: "Jorge, por el dolor y el sangrado te esperamos en la guardia oftalmológica. No te frotes el ojo.", emailStatus: "omitido", createdAt: at(0, 9, 30) },
     ],
   });
 
   // ---- Consultas a recepción (normal: 48 h, urgente: 24 h)
   await prisma.patientInquiry.createMany({
     data: [
-      { patientId: pid["31507449"]!, surgeryId: valeria.id, subject: "Me sigue doliendo el ojo", body: "Desde anoche siento presión en el ojo operado, ¿tengo que ir antes del control?", urgency: "urgente", dueAt: at(1, 8), createdAt: at(0, 8) },
+      { patientId: pid["31507449"]!, surgeryId: valeria.id, subject: "Me sigue doliendo el ojo", body: "Siento presión en el ojo operado, ¿tengo que ir antes del control de mañana?", urgency: "urgente", dueAt: at(1, 9, 40), createdAt: at(0, 9, 40) },
       { patientId: pid["33918275"]!, subject: "Certificado para el trabajo", body: "¿Me pueden dar un certificado de reposo para presentar en mi trabajo?", urgency: "normal", dueAt: at(2, 9), createdAt: at(0, 9) },
       { patientId: pid["30111222"]!, surgeryId: juanHoy.id, subject: "¿Puedo tomar mi medicación de la presión?", body: "Tomo enalapril todas las mañanas, ¿lo tomo el día de la cirugía?", urgency: "normal", status: "respondida", dueAt: at(1, 10), reply: "Sí, tomalo con un sorbo de agua a la hora de siempre.", answeredById: staff.recepcionista, answeredAt: at(-1, 11), createdAt: at(-1, 10) },
     ],
@@ -296,7 +309,8 @@ export async function resetDemoData() {
 
 /** Crea los datos de demostración sólo si todavía no existen (lo usa el seed). */
 export async function ensureDemoData() {
-  const exists = await prisma.patient.count({ where: { documentId: DEMO_PATIENTS[1]!.dni } });
+  // Se regenera si falta o si es de una versión anterior del escenario.
+  const exists = await prisma.surgery.count({ where: { procedure: DEMO_MARKER, patient: { documentId: DEMO_PATIENTS[3]!.dni } } });
   if (exists > 0) return null;
   return resetDemoData();
 }

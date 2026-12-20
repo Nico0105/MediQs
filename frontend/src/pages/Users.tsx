@@ -308,7 +308,7 @@ export default function Users() {
         open={demoOpen}
         onOpenChange={setDemoOpen}
         title="Reiniciar datos de demostración"
-        description="Vuelve a crear los 11 pacientes de prueba con sus cirugías de hoy (una en cada etapa), alertas pendientes para el médico, turnos, mensajes y consultas. Las fechas se acomodan al día de hoy. No toca pacientes ni cirugías cargados por ustedes."
+        description="Vuelve a crear los 11 pacientes de prueba con sus cirugías de oftalmología (una en cada etapa), alertas pendientes para el médico, turnos, mensajes y consultas. Las fechas arrancan hoy (nunca antes del 21/12). No toca pacientes ni cirugías cargados por ustedes."
         confirmLabel="Reiniciar"
         busy={demoBusy}
         onConfirm={() => void resetDemo()}
