@@ -12,6 +12,7 @@ Mismo formato que los entregables de la carpeta «Mediqus - Tesis».
 | `MediQs - DER.pdf` | Diagrama entidad-relación y diccionario (generado desde `schema.prisma`) |
 | `MediQs - Diagrama de clases.pdf` | Clases del dominio y reglas de negocio |
 | `MediQs - Diagrama de componentes.pdf` | Componentes e interfaces |
+| `MediQs - Diseño de arquitectura.pdf` | Estilo arquitectónico, despliegue en Render, capas, decisiones, flujos y seguridad |
 | `MediQs - Diagrama de Gantt.pdf` | Planificación e hitos |
 | `MediQs - Marco legal.pdf` | Leyes 25.326 y 26.529 y cómo se cumplen |
 | `MediQs - FODA.pdf`, `MediQs - Mapa de Empatia.pdf` | Análisis estratégico y de usuario |

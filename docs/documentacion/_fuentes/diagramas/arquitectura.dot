@@ -1,0 +1,43 @@
+digraph A {
+  rankdir=LR; pad=0.3; nodesep=0.3; ranksep=0.7; bgcolor="white"; compound=true; newrank=true;
+  node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled", shape=box, fillcolor="#e9f3f4", color="#0a6a6e", fontcolor="#16323a"];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#5b7a80", fontcolor="#5b7a80", arrowsize=0.7];
+  subgraph cluster_cli {
+    label="Clientes"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded,dashed"; color="#9fc6c8";
+    nav [label="Navegador del personal\n(administrador, recepción, jefe de\nquirófano, enfermero, médico)"];
+    pac_web [label="Navegador del paciente\n(«Soy paciente»: email + DNI)"];
+    tv [label="Televisor de la sala de espera\n(/board, sin inicio de sesión)"];
+    cel [label="Celular del paciente o familiar\n(app React Native + Expo)"];
+  }
+  internet [label="Internet\nHTTPS / WSS", shape=ellipse, fillcolor="white", color="#5b7a80"];
+  subgraph cluster_render {
+    label="Render (nube) — proyecto MediQs, entorno Production"; fontname="DejaVu Sans"; fontcolor="#0a6a6e"; style="rounded"; color="#0a6a6e"; bgcolor="#f6fcfc";
+    subgraph cluster_ws {
+      label="Web service «mediqs» (Node.js 22)"; fontname="DejaVu Sans"; fontcolor="#16323a"; style="rounded"; color="#5b7a80"; bgcolor="white";
+      spa [label="Aplicación web compilada\n(React + Vite, archivos estáticos)"];
+      api [label="API REST /api\n(Express + TypeScript)"];
+      rt [label="Tiempo real\n(Socket.IO)"];
+      sch [label="Tareas programadas\n(recordatorios 48 h y 24 h,\nrevisión cada 15 min)"];
+    }
+    db [label="PostgreSQL administrado\n«mediqs-db»", shape=cylinder];
+  }
+  subgraph cluster_ext {
+    label="Servicios externos"; fontname="DejaVu Sans"; fontcolor="#b07d2a"; style="rounded,dashed"; color="#e3c48d";
+    fcm [label="Firebase Cloud Messaging\n(notificaciones push)", fillcolor="#fff7ea", color="#c99a4b"];
+    brevo [label="Brevo\n(envío de emails)", fillcolor="#fff7ea", color="#c99a4b"];
+  }
+  git [label="GitHub (repositorio)\ndespliegue automático en cada push", fillcolor="#f3f4f6", color="#9ca3af"];
+  {rank=same; spa; api; rt; sch;}
+  {rank=same; db; fcm; brevo;}
+  spa -> api -> rt -> sch [style=invis];
+  {nav pac_web tv cel} -> internet [arrowhead=none];
+  internet -> spa [label="HTML / JS"];
+  internet -> api [label="JSON + JWT"];
+  internet -> rt [label="WebSocket"];
+  api -> db [label="Prisma (SQL)"];
+  api -> fcm [label="HTTPS"];
+  api -> brevo [label="HTTPS"];
+  sch -> brevo [style=dashed]; sch -> fcm [style=dashed];
+  git -> sch [style=dotted, lhead=cluster_ws, label="build + inicio"];
+  {rank=same; internet; git;}
+}

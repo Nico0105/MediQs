@@ -1,0 +1,11 @@
+digraph L {
+  rankdir=TB; pad=0.3; nodesep=0.3; ranksep=0.35; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", color="#0a6a6e", fontcolor="#16323a", width=7.2];
+  edge [color="#5b7a80", arrowsize=0.7];
+  p [label="Capa de presentación\nAplicación web (páginas, navegación por permiso, cliente de la API)  ·  App móvil (pantallas, sesión segura, push)  ·  Pantalla de sala", fillcolor="#e9f3f4"];
+  a [label="Capa de API (servidor Express)\nRutas por recurso: autenticación, pacientes, cirugías, quirófanos, turnos, checklist, síntomas,\npostoperatorio, historia, alertas, mensajes, consultas, portal del paciente y tablero público", fillcolor="#dcecee"];
+  s [label="Capa de seguridad\nHelmet (cabeceras y CSP)  ·  CORS  ·  límite de intentos de login  ·  verificación de JWT  ·  permisos por rol  ·  validación con Zod", fillcolor="#f2f8f8", style="filled,dashed"];
+  n [label="Capa de lógica de negocio (librerías)\nFlujo de estados de la cirugía  ·  códigos de seguimiento  ·  alertas clínicas  ·  notificaciones (Socket.IO, FCM, Brevo)  ·  recordatorios", fillcolor="#cfe3e4"];
+  d [label="Capa de datos\nPrisma ORM  →  PostgreSQL (migraciones versionadas)", fillcolor="#bcd9db"];
+  p -> a [label="  HTTPS / WebSocket", fontname="DejaVu Sans", fontsize=8.5, fontcolor="#5b7a80"]; a -> s -> n -> d;
+}

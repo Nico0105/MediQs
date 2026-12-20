@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MediQs - Diseño de arquitectura</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.9in 0.8in 0.9in; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; font-size: 9.6pt; color: #1d2b2f; line-height: 1.75; margin: 0; }
+.brand { display:flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #d3e7e7; padding-bottom: 6px; margin-bottom: 18px; }
+.brand b { color: #0a6a6e; font-size: 12pt; font-weight: 700; }
+.brand span { color: #5b7a80; font-size: 8pt; }
+h1 { color: #0a6a6e; font-size: 20pt; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+h2 { color: #0a6a6e; font-size: 13.5pt; font-weight: 700; margin: 22px 0 8px; line-height: 1.3; break-after: avoid; }
+h3 { color: #16323a; font-size: 10.5pt; font-weight: 600; margin: 14px 0 4px; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin: 1px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.6pt; line-height: 1.55; }
+th { background: #0a6a6e; color: white; text-align: left; font-weight: 600; padding: 6px 7px; }
+td { border: 1px solid #d3e7e7; padding: 6px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6fbfb; }
+table.spec td:first-child { background: #e9f3f4; color: #0a6a6e; font-weight: 600; width: 48%; }
+tr { break-inside: avoid; }
+table.ids td:first-child, table.ids th:first-child { white-space: nowrap; width: 1%; }
+figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.bg { background: #f6fcfc; padding: 10px; }
+figcaption { font-style: italic; color: #5b7a80; font-size: 8pt; margin-top: 6px; }
+.note { background: #f2f8f8; border-left: 3px solid #0a6a6e; padding: 8px 12px; margin: 8px 0 12px; font-size: 9pt; }
+.pb { break-before: page; }
+.muted { color: #5b7a80; }
+.small { font-size: 8.4pt; }
+</style></head><body>
+<div class="brand"><b>MediQs</b><span>·</span><span>Sistema de Seguimiento de Cirugías Especializadas</span></div>
+<h1>Diseño de arquitectura</h1>
+<p>Este documento describe cómo está construido MediQs: qué piezas lo forman, cómo se comunican, dónde se
+ejecutan y por qué se eligió cada tecnología. Complementa al diagrama de componentes (estructura interna de cada
+aplicación) con la vista de despliegue, la vista en capas y los flujos principales.</p>
+
+<h2>1. Estilo arquitectónico</h2>
+<p>MediQs sigue una arquitectura <b>cliente-servidor en capas</b>. Hay tres clientes —la aplicación web del
+personal y del paciente, la app móvil y la pantalla de la sala de espera— que consumen un único servidor. El
+servidor es un <b>monolito modular</b>: un solo proceso Node.js organizado en rutas por recurso, una capa de
+seguridad y librerías de negocio, que accede a una base PostgreSQL. Para una institución mediana y un equipo de
+desarrollo de una persona, un único servidor es más simple de desplegar, probar y mantener que varios
+microservicios, sin perder la separación de responsabilidades.</p>
+<ul><li><b>Mismo origen:</b> en producción el servidor publica la API REST, el canal de tiempo real y la aplicación web compilada desde la misma dirección. No hace falta configurar CORS para la web y el WebSocket usa el mismo certificado HTTPS.</li><li><b>API sin estado:</b> cada pedido lleva su token JWT, así que el servidor no guarda sesiones en memoria.</li><li><b>Tiempo real por eventos:</b> cuando cambia una cirugía o aparece una alerta, el servidor emite un evento por Socket.IO y los clientes actualizan sus datos sin recargar.</li></ul>
+
+<h2>2. Vista de despliegue</h2>
+<p>El sistema corre en <b>Render</b>, dentro del proyecto MediQs (entorno Production), con dos recursos: un
+<i>web service</i> que ejecuta el servidor Node.js y una base PostgreSQL administrada. Cada vez que se sube un
+cambio a la rama del repositorio en GitHub, Render compila la aplicación web y el servidor, aplica las
+migraciones de la base y vuelve a publicar el sistema.</p>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/arquitectura.png" style="width:100%"><figcaption>Figura 1. Arquitectura y despliegue de MediQs.</figcaption></figure>
+<table class=""><thead><tr><th>Nodo</th><th>Tecnología</th><th>Responsabilidad</th></tr></thead><tbody><tr><td>Navegador (personal y paciente)</td><td>React 18 + Vite + Tailwind CSS</td><td>Panel de gestión por rol y portal «Mi seguimiento» del paciente.</td></tr><tr><td>Televisor de la sala de espera</td><td>Navegador en pantalla completa (/board)</td><td>Muestra código de seguimiento, ubicación y etapa. Sin inicio de sesión ni datos personales.</td></tr><tr><td>Celular</td><td>App React Native + Expo</td><td>Tablero público para familiares y portal del paciente con notificaciones push.</td></tr><tr><td>Web service «mediqs»</td><td>Node.js 22 + Express + TypeScript + Socket.IO</td><td>API REST, tiempo real, tareas programadas y publicación de la web.</td></tr><tr><td>Base «mediqs-db»</td><td>PostgreSQL administrado (Prisma ORM)</td><td>Persistencia de todos los datos, con migraciones versionadas.</td></tr><tr><td>Firebase Cloud Messaging</td><td>Servicio de Google</td><td>Entrega de notificaciones push a la web y a la app.</td></tr><tr><td>Brevo</td><td>API de emails transaccionales</td><td>Avisos de cambio de estado, alta, recordatorios y mensajes del médico.</td></tr></tbody></table>
+
+<h2>3. Vista en capas</h2>
+<figure class=""><img src="file:///home/user/MediQs/docs/documentacion/diagramas/capas.png" style="width:92%"><figcaption>Figura 2. Capas del sistema.</figcaption></figure>
+<table class=""><thead><tr><th>Capa</th><th>Qué hace</th><th>Dónde está en el código</th></tr></thead><tbody><tr><td>Presentación</td><td>Pantallas, navegación protegida por permiso, formularios y consumo de la API.</td><td>frontend/src (pages, components, lib) · mediqs-mobile/src (screens)</td></tr><tr><td>API</td><td>Recibe los pedidos HTTP, valida los datos de entrada y arma las respuestas.</td><td>backend/src/routes</td></tr><tr><td>Seguridad</td><td>Cabeceras seguras, CORS, límite de intentos de login, verificación del JWT y permisos por rol.</td><td>backend/src/server.ts · backend/src/middleware</td></tr><tr><td>Lógica de negocio</td><td>Reglas del flujo de estados, códigos de seguimiento, alertas clínicas, notificaciones y recordatorios.</td><td>backend/src/lib</td></tr><tr><td>Datos</td><td>Modelo de datos, consultas y migraciones.</td><td>backend/prisma (schema.prisma, migrations)</td></tr></tbody></table>
+
+<h2>4. Decisiones de diseño</h2>
+<table class=""><thead><tr><th>Decisión</th><th>Alternativa considerada</th><th>Motivo</th></tr></thead><tbody><tr><td>Un único servidor Express (monolito modular)</td><td>Microservicios</td><td>Menor complejidad de despliegue y de pruebas para el alcance del MVP; los módulos ya están separados por recurso.</td></tr><tr><td>PostgreSQL + Prisma</td><td>MongoDB</td><td>Los datos son relacionales (paciente → cirugías → checklist, controles, alertas); Prisma da tipos y migraciones versionadas.</td></tr><tr><td>Socket.IO para tiempo real</td><td>Pusher</td><td>Corre dentro del mismo servidor, sin costo ni dependencia de un servicio externo, y reconecta solo.</td></tr><tr><td>JWT con vencimiento de 7 días</td><td>Sesiones en servidor</td><td>API sin estado, igual para la web y para la app móvil.</td></tr><tr><td>Web y API en el mismo origen</td><td>Sitio estático separado</td><td>Un solo servicio en Render, sin CORS para la web y con WebSocket por el mismo HTTPS.</td></tr><tr><td>React Native + Expo</td><td>App nativa por plataforma</td><td>Un único código para Android e iOS, con la misma lógica de API que la web.</td></tr><tr><td>Firebase Cloud Messaging y Brevo</td><td>Servidor de correo propio</td><td>Servicios con plan gratuito, confiables y con auditoría de envíos (registro de emails).</td></tr></tbody></table>
+
+<h2>5. Flujos principales</h2>
+<h3>5.1 Cambio de estado en tiempo real</h3>
+<ol><li>El jefe de quirófano o el enfermero pide el cambio desde la web (<code>PATCH /api/surgeries/:id/status</code>).</li><li>La capa de seguridad verifica el token y el permiso <i>cirugias:cambiar_estado</i>; la lógica de negocio valida que la transición sea posible y que el checklist esté completo.</li><li>Se guarda el nuevo estado y una fila en el historial de estados (quién y cuándo).</li><li>El servidor emite el evento <code>surgery:update</code> por Socket.IO, sin datos personales.</li><li>El panel interno y la pantalla de la sala de espera vuelven a pedir sus datos; la pantalla sólo recibe código de seguimiento, ubicación y etapa.</li><li>Si corresponde, se envía email (Brevo) y notificación push (FCM) al paciente.</li></ol>
+<h3>5.2 Alerta clínica validada por el médico</h3>
+<ol><li>El paciente reporta síntomas desde la app o la web; si informa dolor ≥ 8/10, fiebre o sangrado, el servidor crea una alerta <i>pendiente</i>. Lo mismo ocurre si un control postoperatorio queda «con complicaciones».</li><li>Se emite <code>alert:new</code> y la alerta aparece en la pantalla Alertas y en la historia clínica.</li><li>Sólo un usuario con rol médico (permiso <i>alertas:validar</i>) puede confirmarla o descartarla, con una observación obligatoria (<code>PATCH /api/alerts/:id/review</code>).</li><li>Se registran médico, fecha y nota, y se emite <code>alert:reviewed</code>. Si otro médico ya la había validado, el servidor responde 409.</li></ol>
+<h3>5.3 Ingreso del paciente</h3>
+<ol><li>El paciente elige «Soy paciente» en la web o abre la app e ingresa su email y su DNI (<code>POST /api/auth/patient-login</code>).</li><li>El servidor busca la ficha con ese email y DNI; en el primer ingreso crea la cuenta con rol paciente y la vincula a la ficha.</li><li>Devuelve un JWT; la web lo guarda en el navegador y la app en el almacenamiento seguro del dispositivo (SecureStore).</li><li>El paciente sólo puede consultar su propia información (rutas <code>/api/me</code>).</li></ol>
+
+<h2>6. Seguridad y privacidad</h2>
+<table class=""><thead><tr><th>Aspecto</th><th>Medida</th></tr></thead><tbody><tr><td>Transporte</td><td>HTTPS en todo el sistema (certificado de Render); WebSocket seguro (WSS).</td></tr><tr><td>Autenticación</td><td>Contraseñas con hash bcrypt; JWT firmado con un secreto generado por Render; vencimiento de 7 días; máximo 10 intentos de login por IP cada 15 minutos.</td></tr><tr><td>Autorización</td><td>Matriz de permisos por rol validada en el servidor en cada ruta; la web oculta las opciones que el rol no puede usar.</td></tr><tr><td>Cabeceras</td><td>Helmet con política de seguridad de contenido (CSP) que sólo permite el propio origen, Google Fonts y Firebase.</td></tr><tr><td>Validación</td><td>Los datos de entrada se validan con Zod antes de llegar a la base.</td></tr><tr><td>Privacidad</td><td>La pantalla pública y los eventos de tiempo real nunca llevan nombre, DNI ni procedimiento (Ley 25.326). La historia clínica conserva trazabilidad y baja lógica (Ley 26.529).</td></tr></tbody></table>
+
+<h2>7. Atributos de calidad</h2>
+<table class=""><thead><tr><th>Atributo</th><th>Cómo se cubre</th></tr></thead><tbody><tr><td>Rendimiento</td><td>Actualización por eventos en lugar de recargas; consultas con índices por estado y fecha; la web se sirve compilada y optimizada por Vite.</td></tr><tr><td>Disponibilidad</td><td>Render reinicia el servicio si falla y controla su salud con <code>/health</code>. En el plan gratuito el servicio se suspende sin uso y tarda unos segundos en volver.</td></tr><tr><td>Escalabilidad</td><td>El servidor no guarda sesiones, por lo que puede pasar a un plan con más instancias; la base puede crecer de plan sin cambiar el código.</td></tr><tr><td>Mantenibilidad</td><td>TypeScript en todo el sistema, módulos separados por recurso, esquema único en Prisma y migraciones versionadas.</td></tr><tr><td>Portabilidad</td><td>Configuración por variables de entorno; el mismo código corre en local (PostgreSQL instalado o en Docker) y en Render.</td></tr></tbody></table>
+
+<h2>8. Organización del repositorio</h2>
+<table class="ids"><thead><tr><th>Carpeta</th><th>Contenido</th></tr></thead><tbody><tr><td>backend/</td><td>Servidor: server.ts, rutas, middleware, librerías, esquema y migraciones de Prisma, datos de prueba.</td></tr><tr><td>frontend/</td><td>Aplicación web: páginas, componentes, cliente de la API, permisos y navegación.</td></tr><tr><td>mediqs-mobile/</td><td>App móvil: pantallas, cliente de la API, notificaciones push y configuración de compilación (eas.json).</td></tr><tr><td>docs/documentacion/</td><td>Documentación del proyecto y diagramas.</td></tr><tr><td>render.yaml</td><td>Definición del despliegue en Render (web service y base de datos).</td></tr></tbody></table>
+</body></html>

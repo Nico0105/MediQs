@@ -20,7 +20,7 @@ cover = f"""
 <li>Exploración de ideas</li><li>SCAMPER</li><li>Validación de la propuesta (viabilidad y reflexión)</li>
 <li>Documento de alcance (idea, flujo, roles, pantalla de sala, autenticación, alertas)</li>
 <li>Tecnologías y APIs</li><li>Alcance del proyecto y MVP</li><li>Marco legal</li>
-<li>Requisitos, modelos y planificación (RF/RNF, casos de uso, DER, clases, componentes, Gantt)</li>
+<li>Requisitos, modelos y planificación (RF/RNF, casos de uso, DER, clases, componentes, arquitectura, Gantt)</li>
 </ol>
 <div class="pb"></div>"""
 
@@ -226,6 +226,7 @@ independientes (PDF y PNG/SVG en la carpeta <i>diagramas</i>):</p>
  ("DER","MediQs - DER.pdf · diagramas/der.png"),
  ("Diagrama de clases","MediQs - Diagrama de clases.pdf · diagramas/clases.png"),
  ("Diagrama de componentes","MediQs - Diagrama de componentes.pdf · diagramas/componentes.png"),
+ ("Diseño de arquitectura","MediQs - Diseño de arquitectura.pdf · diagramas/arquitectura.png · diagramas/capas.png"),
  ("Diagrama de Gantt","MediQs - Diagrama de Gantt.pdf · diagramas/gantt.png"),
  ("Análisis de viabilidad, FODA, mapa de empatía, marco legal","PDF homónimos")])}
 <div class="pb"></div>
@@ -235,6 +236,8 @@ independientes (PDF y PNG/SVG en la carpeta <i>diagramas</i>):</p>
 {fig("clases.png","Figura 4. Diagrama de clases.")}
 <div class="pb"></div>
 {fig("componentes.png","Figura 5. Diagrama de componentes.", width="85%")}
-{fig("gantt.png","Figura 6. Diagrama de Gantt.")}
+<div class="pb"></div>
+{fig("arquitectura.png","Figura 6. Arquitectura y despliegue.")}
+{fig("gantt.png","Figura 7. Diagrama de Gantt.")}
 """
 write("MediQs - Propuesta de Proyecto PL04 v1.2", ficha("MediQs - Propuesta de Proyecto PL04 v1.2", body))
