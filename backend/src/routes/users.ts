@@ -13,6 +13,7 @@ import { prisma } from "../lib/prisma.js";
 import { hashPassword } from "../lib/auth.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 import { HttpError } from "../middleware/error.js";
+import { resetDemoData } from "../lib/demo-data.js";
 
 const router = Router();
 router.use(requireAuth, requirePermission("usuarios:gestionar"));
@@ -152,6 +153,17 @@ router.patch("/:id/password", async (req, res, next) => {
       data: { passwordHash: await hashPassword(password) },
     });
     res.status(204).end();
+  } catch (e) { next(e); }
+});
+
+/**
+ * Reinicia el escenario de demostración (pacientes de prueba, cirugías de hoy,
+ * alertas, turnos, mensajes y consultas) con fechas relativas al día actual.
+ * Sólo afecta a los pacientes de demostración; no toca datos reales.
+ */
+router.post("/demo-reset", async (_req, res, next) => {
+  try {
+    res.json(await resetDemoData());
   } catch (e) { next(e); }
 });
 

@@ -13,7 +13,7 @@ import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import { MoreHorizontal, UserPlus } from "lucide-react";
+import { MoreHorizontal, RotateCcw, UserPlus } from "lucide-react";
 import { api, getErrorMessage } from "../lib/api-client";
 import { useAuth } from "../lib/auth-context";
 import { ROLE_LABEL, can, type Role } from "../lib/permissions";
@@ -46,6 +46,23 @@ const FORM_ID = "new-user-form";
 export default function Users() {
   const { user: me } = useAuth();
   const queryClient = useQueryClient();
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+
+  /** Recrea el escenario de demostración y refresca todas las pantallas. */
+  async function resetDemo() {
+    setDemoBusy(true);
+    try {
+      const r = await api.post<{ pacientes: number; cirugias: number }>("/api/users/demo-reset");
+      await queryClient.invalidateQueries();
+      toast.success(`Datos de demostración listos: ${r.pacientes} pacientes y ${r.cirugias} cirugías`);
+      setDemoOpen(false);
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setDemoBusy(false);
+    }
+  }
   const { data: users = [], isLoading, error } = useQuery({
     queryKey: USERS_QUERY_KEY,
     queryFn: () => api.get<AppUser[]>("/api/users"),
@@ -232,9 +249,14 @@ export default function Users() {
         title="Usuarios"
         description={`${users.filter((u) => u.active).length} cuentas activas`}
         actions={
-          <Button onClick={() => { setFormErr(null); setForm(EMPTY_FORM); setSheetOpen(true); }}>
-            <UserPlus className="h-4 w-4" /> Nuevo usuario
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => setDemoOpen(true)}>
+              <RotateCcw className="h-4 w-4" /> Reiniciar datos de demostración
+            </Button>
+            <Button onClick={() => { setFormErr(null); setForm(EMPTY_FORM); setSheetOpen(true); }}>
+              <UserPlus className="h-4 w-4" /> Nuevo usuario
+            </Button>
+          </div>
         }
       />
 
@@ -282,6 +304,16 @@ export default function Users() {
       </Sheet>
 
       {/* Editar roles */}
+      <ConfirmDialog
+        open={demoOpen}
+        onOpenChange={setDemoOpen}
+        title="Reiniciar datos de demostración"
+        description="Vuelve a crear los 11 pacientes de prueba con sus cirugías de hoy (una en cada etapa), alertas pendientes para el médico, turnos, mensajes y consultas. Las fechas se acomodan al día de hoy. No toca pacientes ni cirugías cargados por ustedes."
+        confirmLabel="Reiniciar"
+        busy={demoBusy}
+        onConfirm={() => void resetDemo()}
+      />
+
       <ConfirmDialog
         open={rolesFor !== null}
         onOpenChange={(o) => !o && setRolesFor(null)}

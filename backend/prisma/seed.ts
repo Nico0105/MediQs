@@ -2,8 +2,8 @@
 // Seed de datos iniciales (prisma/seed.ts)
 // Crea lo necesario para usar y probar MediQs:
 //   - Un usuario por rol (credenciales en CREDENCIALES.md)
-//   - Un paciente de prueba vinculado al usuario "paciente",
-//     con una cirugía programada para mañana
+//   - Un paciente de prueba vinculado al usuario "paciente"
+//   - El escenario de demostración (lib/demo-data.ts) la primera vez
 //   - Dos quirófanos de ejemplo (Q1 y Q2)
 //   - Ítems por defecto del checklist preoperatorio
 // Es idempotente: puede ejecutarse varias veces sin duplicar
@@ -13,7 +13,7 @@
 import "dotenv/config";
 import { PrismaClient, type AppRole } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { nextSurgeryCode } from "../src/lib/surgery-code.js";
+import { ensureDemoData } from "../src/lib/demo-data.js";
 
 const prisma = new PrismaClient();
 
@@ -48,7 +48,7 @@ async function main() {
     users.set(u.role, await upsertUser(u));
   }
 
-  const q1 = await prisma.operatingRoom.upsert({
+  await prisma.operatingRoom.upsert({
     where: { code: "Q1" },
     update: {},
     create: { code: "Q1", name: "Quirófano 1", floor: "PB" },
@@ -60,7 +60,7 @@ async function main() {
   });
 
   // Paciente de prueba vinculado a la cuenta con rol "paciente".
-  const patient = await prisma.patient.upsert({
+  await prisma.patient.upsert({
     where: { documentId: "30111222" },
     update: {},
     create: {
@@ -73,26 +73,6 @@ async function main() {
       userId: users.get("paciente")!.id,
     },
   });
-
-  // Una cirugía programada para mañana, así el portal del paciente tiene datos.
-  const hasSurgery = await prisma.surgery.count({ where: { patientId: patient.id } });
-  if (hasSurgery === 0) {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(9, 0, 0, 0);
-    await prisma.surgery.create({
-      data: {
-        publicCode: await nextSurgeryCode("Facoemulsificación"), // → "FAC-01"
-        patientId: patient.id,
-        operatingRoomId: q1.id,
-        procedure: "Facoemulsificación (cataratas)",
-        surgeonName: "Dr. Martín Ruiz",
-        scheduledAt: tomorrow,
-        priority: "normal",
-        history: { create: { status: "programada", changedBy: users.get("admin")!.id } },
-      },
-    });
-  }
 
   // Checklist preoperatorio por defecto (configurable luego desde la API).
   // Sólo se crea si la tabla está vacía, para no duplicar ni pisar cambios.
@@ -109,6 +89,11 @@ async function main() {
       ],
     });
   }
+
+  // Escenario de demostración (pacientes, cirugías de hoy, alertas, turnos…).
+  // Sólo se crea la primera vez; se reinicia desde Usuarios → «Reiniciar datos de demostración».
+  const demo = await ensureDemoData();
+  if (demo) console.log(`Datos de demostración creados: ${demo.pacientes} pacientes, ${demo.cirugias} cirugías.`);
 
   console.log("Seed completo. Usuarios de prueba (ver CREDENCIALES.md):");
   for (const u of DEMO_USERS) console.log(`  ${u.role.padEnd(15)} ${u.email} / ${u.password}`);

@@ -57,7 +57,13 @@ function missingConfig(): string | null {
  */
 export async function sendEmail({ to, subject, html, type, surgeryId, patientId }: SendArgs): Promise<SendResult> {
   // Sin destinatario o sin configuración: se audita como omitido.
-  const skipReason = !to ? "El destinatario no tiene email cargado" : missingConfig();
+  // Las direcciones de los datos de demostración (@mediqs.local) no existen:
+  // se auditan como omitidas para no gastar envíos ni generar rebotes.
+  const skipReason = !to
+    ? "El destinatario no tiene email cargado"
+    : /\.local$/i.test(to.trim())
+      ? "Dirección de prueba (datos de demostración)"
+      : missingConfig();
   if (!to || skipReason) {
     await logEmail(to ?? "(sin email)", subject, type, "omitido", { surgeryId, patientId }, skipReason ?? undefined);
     return { status: "omitido", detail: skipReason ?? undefined };

@@ -29,3 +29,28 @@ procedimiento), en cumplimiento de la Ley 25.326.
 
 La matriz completa de permisos está en `backend/src/middleware/auth.ts`
 (`PERMISSIONS`) y su espejo para la interfaz en `frontend/src/lib/permissions.ts`.
+
+## Datos de demostración
+
+Al iniciar, el servidor carga (una sola vez) 11 pacientes de prueba con 13 cirugías
+repartidas en todas las etapas, con fechas relativas al día de hoy:
+
+| Código | Paciente | Estado |
+|---|---|---|
+| FAC-02 | Juan Pérez (`paciente@mediqs.local`) | Programada hoy 15:00, checklist 4/6 |
+| COL-01 | Ana Martínez | En quirófano |
+| SEP-01 | Carlos Rodríguez | En sala de recuperación (Sala 2) |
+| VIT-01 | María González | Postoperatorio (hoy) |
+| ART-01 | Roberto Fernández | Programada, checklist completo (se puede avanzar) |
+| RIN-01 | Lucía Romero | Programada, checklist incompleto (bloqueada) |
+| HER-01 | Jorge Silva | Postoperatorio, **2 alertas pendientes** (dolor 8/10 y fiebre) |
+| FAC-03 | Valeria Torres | Postoperatorio con complicaciones, consulta urgente |
+| AMI-01 | Diego López | Alta |
+| COR-01 / TIR-01 | Sofía Castro / Pablo Medina | Programadas próximos días |
+
+Además hay turnos, mensajes del médico y consultas. Los mails a direcciones
+`@mediqs.local` no se envían (quedan como «omitido» en el registro).
+
+Para volver a dejar todo como al principio y acomodar las fechas al día actual,
+el administrador usa **Usuarios → Reiniciar datos de demostración**. No toca
+pacientes ni cirugías cargados a mano.
