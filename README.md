@@ -186,8 +186,10 @@ nombre, apellido, DNI ni procedimiento (Ley 25.326).
 
 ### Alertas de complicaciones postoperatorias: quién las valida
 
-El sistema genera automáticamente una alerta **pendiente** cuando el paciente reporta dolor ≥ 8/10,
-fiebre o sangrado, o cuando un control postoperatorio queda "con complicaciones". **Las valida el
+El sistema genera automáticamente una alerta **pendiente** por **cada reporte de síntomas** del
+paciente: si trae signos de alarma (dolor ≥ 8/10, fiebre o sangrado) genera una alerta por cada uno, y
+si no, una alerta de "síntomas reportados". También cuando un control postoperatorio queda "con
+complicaciones". Cuando el médico responde, al paciente le llega un mail y lo ve en la app. **Las valida el
 médico** (permiso `alertas:validar`, pantalla **Alertas** o pestaña Alertas de la historia clínica):
 la **confirma** (requiere intervención) o la **descarta**, con una observación obligatoria; queda
 registrado quién y cuándo. El sistema no diagnostica: sólo avisa.

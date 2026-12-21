@@ -164,7 +164,7 @@ export type AlertStatus = "pendiente" | "confirmada" | "descartada";
 
 export interface ClinicalAlert {
   id: string;
-  type: "dolor_intenso" | "fiebre" | "sangrado" | "complicacion";
+  type: "dolor_intenso" | "fiebre" | "sangrado" | "complicacion" | "sintomas";
   message: string;
   status: AlertStatus;
   reviewNote: string | null;

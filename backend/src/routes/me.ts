@@ -176,7 +176,8 @@ router.post("/me/symptoms", async (req, res, next) => {
         reportedAt: data.reportedAt ? new Date(data.reportedAt) : undefined,
       },
     });
-    // Dolor >= 8, fiebre o sangrado → alerta pendiente de validación médica.
+    // Todo reporte genera una alerta pendiente de validación médica
+    // (con signos de alarma: dolor >= 8, fiebre o sangrado, una por cada uno).
     await createAlertsForSymptomReport(created);
     res.status(201).json(created);
   } catch (e) { next(e); }

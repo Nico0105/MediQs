@@ -269,6 +269,7 @@ enum AlertType {
   fiebre
   sangrado
   complicacion    // control postoperatorio "con_complicaciones"
+  sintomas        // reporte de síntomas sin signos de alarma (igual lo revisa el médico)
 }
 
 /// Ciclo de vida: el sistema la crea "pendiente" y SÓLO un médico la

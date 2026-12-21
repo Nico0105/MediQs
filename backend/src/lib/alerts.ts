@@ -2,8 +2,10 @@
 // Alertas clínicas (lib/alerts.ts)
 // Genera alertas de posibles complicaciones postoperatorias a
 // partir de:
-//   - un reporte de síntomas del paciente (dolor >= 8/10,
-//     fiebre o sangrado), o
+//   - TODO reporte de síntomas del paciente: con signos de
+//     alarma (dolor >= 8/10, fiebre o sangrado) genera una
+//     alerta por cada uno; sin ellos, una alerta de
+//     "síntomas reportados" para que el médico igual lo revise, o
 //   - un control postoperatorio "con_complicaciones".
 // Las alertas nacen "pendiente" y SÓLO las valida un médico
 // (permiso "alertas:validar"): las confirma (requiere
@@ -14,6 +16,12 @@
 import type { AlertType } from "@prisma/client";
 import { prisma } from "./prisma.js";
 import { emit } from "./realtime.js";
+
+/** Nombre legible de cada síntoma del catálogo. */
+const SYMPTOM_TEXT: Record<string, string> = {
+  dolor: "dolor", ardor: "ardor", vision_borrosa: "visión borrosa", fiebre: "fiebre",
+  inflamacion: "inflamación", sangrado: "sangrado", otros: "otros",
+};
 
 /** Umbral de dolor (escala 0–10) a partir del cual se genera alerta. */
 export const PAIN_ALERT_THRESHOLD = 8;
@@ -37,7 +45,11 @@ export async function createAlertsForSymptomReport(report: {
   }
   if (report.symptoms.includes("fiebre")) alerts.push({ type: "fiebre", message: "Fiebre reportada por el paciente" });
   if (report.symptoms.includes("sangrado")) alerts.push({ type: "sangrado", message: "Sangrado reportado por el paciente" });
-  if (alerts.length === 0) return;
+  // Sin signos de alarma: igual llega al médico para que lo revise y responda.
+  if (alerts.length === 0) {
+    const list = report.symptoms.map((s) => SYMPTOM_TEXT[s] ?? s).join(", ");
+    alerts.push({ type: "sintomas", message: `Síntomas reportados: ${list} (dolor ${report.painLevel}/10)` });
+  }
 
   await prisma.clinicalAlert.createMany({
     data: alerts.map((a) => ({

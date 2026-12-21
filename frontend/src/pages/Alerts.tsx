@@ -2,7 +2,8 @@
 // Alertas clínicas (pages/Alerts.tsx)
 // Bandeja de alertas de posibles complicaciones
 // postoperatorias, generadas automáticamente a partir de los
-// síntomas que reporta el paciente (dolor >= 8/10, fiebre,
+// síntomas que reporta el paciente: todo reporte llega acá
+// (con signos de alarma: dolor >= 8/10, fiebre,
 // sangrado) o de un control "con complicaciones".
 // Quién valida: el MÉDICO. Confirma (requiere intervención) o
 // descarta cada alerta con una observación; queda registrado
@@ -44,7 +45,7 @@ export default function Alerts() {
     <>
       <PageHeader
         title="Alertas clínicas"
-        description="Posibles complicaciones postoperatorias detectadas automáticamente. Las valida el médico: las confirma o las descarta con una observación."
+        description="Cada reporte de síntomas de los pacientes y las posibles complicaciones postoperatorias. Las valida el médico: las confirma o las descarta con una observación, y al paciente le llega su respuesta por mail y en la app."
       />
       {error && <ErrorAlert message={getErrorMessage(error)} />}
       <FilterPills options={options} value={filter} onChange={setFilter} className="mb-6" ariaLabel="Filtrar alertas" />

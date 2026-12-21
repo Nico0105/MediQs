@@ -143,9 +143,13 @@ export default function SymptomsScreen() {
           />
         </View>
 
-        {alarm && (
+        {alarm ? (
           <Notice tone="warning" icon="alert-outline">
             Tu médico va a recibir una alerta. Si empeora, acudí a la guardia o llamá al 107.
+          </Notice>
+        ) : (
+          <Notice tone="info" icon="stethoscope">
+            Tu médico va a revisar tu reporte y te va a responder por la app y por mail.
           </Notice>
         )}
         <ErrorText message={error} />
