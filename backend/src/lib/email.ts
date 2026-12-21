@@ -28,6 +28,7 @@ export type EmailType =
   | "confirmacion_control"
   | "mensaje_medico"
   | "respuesta_consulta"
+  | "respuesta_alerta"
   | "prueba";
 
 interface SendArgs {
@@ -319,5 +320,34 @@ export function sendInquiryReply(args: {
         ${esc(args.reply).replace(/\r?\n/g, "<br>")}
       </div>
       <p>También podés verla en la app de MediQs, en la pestaña "Mensajes".</p>`),
+  });
+}
+
+/** Respuesta del médico a una alerta generada por los síntomas que reportó el paciente. */
+export function sendAlertReview(args: {
+  patientId: string;
+  patientEmail: string | null;
+  patientName: string;
+  doctorName: string;
+  alertMessage: string;
+  decision: "confirmada" | "descartada";
+  note: string;
+}) {
+  const verdict = args.decision === "confirmada"
+    ? "Tu médico indicó que <strong>requiere seguimiento</strong>. Seguí sus indicaciones y, si empeorás, acudí a la guardia o llamá al 107."
+    : "Tu médico lo revisó y <strong>no requiere intervención</strong> por ahora. Seguí registrando tus síntomas en la app.";
+  return sendEmail({
+    to: args.patientEmail,
+    type: "respuesta_alerta",
+    patientId: args.patientId,
+    subject: `${args.doctorName} revisó los síntomas que reportaste`,
+    html: layout("Tu médico respondió tu reporte de síntomas", `
+      <p>Hola ${esc(args.patientName)},</p>
+      <p><strong>${esc(args.doctorName)}</strong> revisó tu reporte (<em>${esc(args.alertMessage)}</em>).</p>
+      <p>${verdict}</p>
+      <div style="background:#f8fafc; border-left:3px solid #1d4ed8; padding:12px 16px; margin:16px 0; white-space:normal;">
+        ${esc(args.note).replace(/\r?\n/g, "<br>")}
+      </div>
+      <p>También podés verlo en la app de MediQs, en la pestaña "Síntomas".</p>`),
   });
 }

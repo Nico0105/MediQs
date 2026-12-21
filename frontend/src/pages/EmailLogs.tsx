@@ -33,6 +33,8 @@ const TYPE_LABEL: Record<string, string> = {
   alta_medica: "Alta médica",
   confirmacion_control: "Confirmación de turno",
   mensaje_medico: "Mensaje del médico",
+  respuesta_consulta: "Respuesta a consulta",
+  respuesta_alerta: "Respuesta a alerta",
   prueba: "Prueba de envío",
 };
 
