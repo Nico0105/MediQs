@@ -35,6 +35,7 @@ const TYPE_LABEL: Record<string, string> = {
   mensaje_medico: "Mensaje del médico",
   respuesta_consulta: "Respuesta a consulta",
   respuesta_alerta: "Respuesta a alerta",
+  control_postoperatorio: "Control postoperatorio",
   prueba: "Prueba de envío",
 };
 

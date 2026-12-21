@@ -29,6 +29,7 @@ export type EmailType =
   | "mensaje_medico"
   | "respuesta_consulta"
   | "respuesta_alerta"
+  | "control_postoperatorio"
   | "prueba";
 
 interface SendArgs {
@@ -349,5 +350,44 @@ export function sendAlertReview(args: {
         ${esc(args.note).replace(/\r?\n/g, "<br>")}
       </div>
       <p>También podés verlo en la app de MediQs, en la pestaña "Síntomas".</p>`),
+  });
+}
+
+const POSTOP_STATUS_TEXT: Record<string, string> = {
+  estable: "Estable", mejorando: "Mejorando", con_complicaciones: "Con complicaciones", alta: "Alta",
+};
+
+/** Control postoperatorio que el equipo médico cargó para el paciente. */
+export function sendPostopRecord(args: {
+  patientId: string;
+  surgeryId: string;
+  patientEmail: string | null;
+  patientName: string;
+  procedure: string;
+  authorName: string;
+  status: string;
+  evolution?: string | null;
+  medication?: string | null;
+  observations?: string | null;
+}) {
+  const row = (label: string, value?: string | null) =>
+    value ? `<p style="margin:8px 0;"><strong>${label}:</strong> ${esc(value).replace(/\r?\n/g, "<br>")}</p>` : "";
+  return sendEmail({
+    to: args.patientEmail,
+    type: "control_postoperatorio",
+    patientId: args.patientId,
+    surgeryId: args.surgeryId,
+    subject: `Nuevo control postoperatorio: ${args.procedure}`,
+    html: layout("Tu equipo médico cargó un nuevo control", `
+      <p>Hola ${esc(args.patientName)},</p>
+      <p><strong>${esc(args.authorName)}</strong> registró un control de tu <strong>${esc(args.procedure)}</strong>.</p>
+      <div style="background:#f8fafc; border-left:3px solid #1d4ed8; padding:12px 16px; margin:16px 0;">
+        ${row("Estado", POSTOP_STATUS_TEXT[args.status] ?? args.status)}
+        ${row("Evolución", args.evolution)}
+        ${row("Medicación indicada", args.medication)}
+        ${row("Observaciones", args.observations)}
+      </div>
+      <p>Si tenés dudas o te sentís peor, registrá tus síntomas en la app o acudí a la guardia (107).</p>
+      <p>También podés verlo en la app de MediQs, en "Controles".</p>`),
   });
 }

@@ -11,6 +11,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 import { notifyNewPostopRecord } from "../lib/notifications.js";
+import { sendPostopRecord } from "../lib/email.js";
 import { createAlertForPostopRecord } from "../lib/alerts.js";
 
 const router = Router();
@@ -44,7 +45,10 @@ router.get("/surgeries/:id/postop", async (req, res, next) => {
 router.post("/surgeries/:id/postop", requirePermission("postop:escribir"), async (req, res, next) => {
   try {
     const data = recordSchema.parse(req.body);
-    const surgery = await prisma.surgery.findUnique({ where: { id: req.params.id } });
+    const surgery = await prisma.surgery.findUnique({
+      where: { id: req.params.id },
+      include: { patient: { select: { firstName: true, email: true } } },
+    });
     if (!surgery) return res.status(404).json({ error: "Cirugía no encontrada" });
 
     const created = await prisma.postopRecord.create({
@@ -65,6 +69,19 @@ router.post("/surgeries/:id/postop", requirePermission("postop:escribir"), async
 
     // Aviso push al paciente (no bloquea la respuesta).
     void notifyNewPostopRecord(surgery.patientId, surgery.id);
+    // Y por mail, con el detalle del control.
+    void sendPostopRecord({
+      patientId: surgery.patientId,
+      surgeryId: surgery.id,
+      patientEmail: surgery.patient.email,
+      patientName: surgery.patient.firstName,
+      procedure: surgery.procedure,
+      authorName: created.createdByUser?.fullName ?? "Tu equipo médico",
+      status: created.status,
+      evolution: created.evolution,
+      medication: created.medication,
+      observations: created.observations,
+    });
 
     res.status(201).json(created);
   } catch (e) { next(e); }
