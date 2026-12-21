@@ -16,6 +16,7 @@ import { toast } from "../lib/toast";
 import { cn } from "../lib/cn";
 import { Button } from "./ui/button";
 import { FIELD_CLASSES } from "./ui/input";
+import { SYMPTOM_LABEL } from "../lib/symptoms";
 import type { ClinicalAlert } from "../lib/types";
 
 const STATUS_STYLE: Record<ClinicalAlert["status"], { label: string; className: string }> = {
@@ -62,6 +63,20 @@ function AlertItem({ alert, showPatient, onReviewed }: { alert: ClinicalAlert; s
         )}
         {alert.surgery && <> · {alert.surgery.procedure} ({formatCode(alert.surgery.publicCode)})</>}
       </p>
+
+      {alert.symptomReport && (
+        <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+          <p>
+            <span className="font-medium">Reporte del paciente:</span>{" "}
+            {alert.symptomReport.symptoms.map((sym) => SYMPTOM_LABEL[sym] ?? sym).join(", ")} · Dolor {alert.symptomReport.painLevel}/10
+          </p>
+          {alert.symptomReport.notes ? (
+            <p className="mt-1 italic text-slate-600">“{alert.symptomReport.notes}”</p>
+          ) : (
+            <p className="mt-1 text-xs text-slate-400">Sin comentarios del paciente.</p>
+          )}
+        </div>
+      )}
 
       {alert.status !== "pendiente" && (
         <p className="mt-3 text-sm text-slate-600">

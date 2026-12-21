@@ -173,4 +173,5 @@ export interface ClinicalAlert {
   patient: { id: string; firstName: string; lastName: string; documentId: string };
   surgery: { id: string; procedure: string; publicCode: string } | null;
   reviewedBy: { fullName: string } | null;
+  symptomReport: { symptoms: string[]; painLevel: number; notes: string | null; reportedAt: string } | null;
 }

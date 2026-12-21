@@ -10,7 +10,7 @@ import { RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } f
 import { api, getErrorMessage } from '../api';
 import { base, colors, fmtDateTime, mono } from '../theme';
 import { Badge, Button, ErrorText, Notice, PageTitle } from '../components/ui';
-import { SYMPTOM_LABEL, SYMPTOM_OPTIONS, type SymptomReport } from '../types';
+import { SYMPTOM_LABEL, SYMPTOM_OPTIONS, type SymptomAlert, type SymptomReport } from '../types';
 
 /** Color de la insignia de dolor según la intensidad. */
 function painTone(level: number) {
@@ -172,9 +172,38 @@ export default function SymptomsScreen() {
             </View>
             {r.notes && <Text style={[base.meta, { marginTop: 6 }]}>{r.notes}</Text>}
             <Text style={[base.monoMeta, { fontSize: 12, marginTop: 6 }]}>{fmtDateTime(r.reportedAt)}</Text>
+            <DoctorReply alerts={r.alerts ?? []} />
           </View>
         );
       })}
     </ScrollView>
+  );
+}
+
+/** Respuesta del médico a las alertas que generó un reporte. */
+function DoctorReply({ alerts }: { alerts: SymptomAlert[] }) {
+  if (alerts.length === 0) return null;
+  const reviewed = alerts.filter((a) => a.status !== 'pendiente');
+  if (reviewed.length === 0) {
+    return (
+      <View style={{ marginTop: 10 }}>
+        <Notice tone="warning" icon="clock-outline">Tu médico todavía está revisando este reporte.</Notice>
+      </View>
+    );
+  }
+  return (
+    <View style={{ marginTop: 10, gap: 8 }}>
+      {reviewed.map((a) => (
+        <Notice key={a.id} tone={a.status === 'confirmada' ? 'danger' : 'info'} icon="stethoscope">
+          <Text style={{ fontWeight: '700' }}>
+            {a.reviewedBy?.fullName ?? 'Tu médico'}
+            {a.status === 'confirmada' ? ' · Requiere seguimiento' : ' · Revisado, sin intervención'}
+            {'\n'}
+          </Text>
+          {a.reviewNote}
+          {a.reviewedAt ? <Text style={{ color: colors.textMuted, fontSize: 12 }}>{'\n'}{fmtDateTime(a.reviewedAt)}</Text> : null}
+        </Notice>
+      ))}
+    </View>
   );
 }

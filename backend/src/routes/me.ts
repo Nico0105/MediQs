@@ -11,7 +11,7 @@
 //   PATCH /me/checklist-items/:id   → marcar "Lo hice" (marca propia,
 //                                     no reemplaza la verificación del staff)
 //   GET  /me/postop                 → sus controles/indicaciones
-//   GET  /me/symptoms               → sus reportes de síntomas
+//   GET  /me/symptoms               → sus reportes de síntomas (con la respuesta del médico)
 //   POST /me/symptoms               → registrar síntomas del día
 //   GET  /me/messages               → mensajes que le dejó su médico
 //   GET  /me/history                → su historial consolidado
@@ -136,7 +136,17 @@ router.get("/me/symptoms", async (req, res, next) => {
     const list = await prisma.symptomReport.findMany({
       where: { patientId: patient.id },
       orderBy: { reportedAt: "desc" },
-      include: { surgery: { select: { procedure: true } } },
+      include: {
+        surgery: { select: { procedure: true } },
+        // Respuesta del médico a las alertas que generó el reporte.
+        alerts: {
+          orderBy: { createdAt: "asc" },
+          select: {
+            id: true, type: true, status: true, reviewNote: true, reviewedAt: true,
+            reviewedBy: { select: { fullName: true } },
+          },
+        },
+      },
     });
     res.json(list);
   } catch (e) { next(e); }

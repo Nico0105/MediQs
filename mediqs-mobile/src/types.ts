@@ -54,6 +54,17 @@ export interface SymptomReport {
   painLevel: number;
   notes: string | null;
   reportedAt: string;
+  /** Alertas que generó el reporte, con la respuesta del médico. */
+  alerts?: SymptomAlert[];
+}
+
+/** Alerta generada por un reporte de síntomas, vista por el paciente. */
+export interface SymptomAlert {
+  id: string;
+  status: 'pendiente' | 'confirmada' | 'descartada';
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  reviewedBy: { fullName: string } | null;
 }
 
 /** Cirugía anonimizada del tablero público (pantalla sin login). */

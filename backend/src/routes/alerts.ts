@@ -14,6 +14,7 @@ import { prisma } from "../lib/prisma.js";
 import { emit } from "../lib/realtime.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 import { HttpError } from "../middleware/error.js";
+import { notifyAlertReviewed } from "../lib/notifications.js";
 
 const router = Router();
 router.use(requireAuth);
@@ -22,6 +23,8 @@ export const ALERT_INCLUDE = {
   patient: { select: { id: true, firstName: true, lastName: true, documentId: true } },
   surgery: { select: { id: true, procedure: true, publicCode: true } },
   reviewedBy: { select: { fullName: true } },
+  // Lo que reportó el paciente (síntomas, dolor y su comentario).
+  symptomReport: { select: { symptoms: true, painLevel: true, notes: true, reportedAt: true } },
 } as const;
 
 const listSchema = z.object({
@@ -61,6 +64,8 @@ router.patch("/:id/review", requirePermission("alertas:validar"), async (req, re
       include: ALERT_INCLUDE,
     });
     emit("alert:reviewed", { id: updated.id });
+    // El paciente ve la respuesta en la app (Síntomas) y recibe una push.
+    void notifyAlertReviewed(updated.patientId, updated.reviewedBy?.fullName ?? "Tu médico");
     res.json(updated);
   } catch (e) { next(e); }
 });

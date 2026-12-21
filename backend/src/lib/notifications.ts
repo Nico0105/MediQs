@@ -97,3 +97,13 @@ export function notifyInquiryReply(patientId: string, inquiryId: string, subject
     { inquiryId, type: "inquiry_reply" },
   );
 }
+
+/** Push cuando el médico responde una alerta generada por sus síntomas. */
+export function notifyAlertReviewed(patientId: string, doctorName: string) {
+  return notifyPatient(
+    patientId,
+    `${doctorName} revisó tus síntomas`,
+    "Mirá su respuesta en la sección Síntomas de la app.",
+    { type: "alert_reviewed" },
+  );
+}
